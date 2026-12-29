@@ -3,18 +3,17 @@
  * --------------------------------------------------------
  * Bound to Spreadsheet: "CCtrl — Leads & Enrollments"
  *
- * Handles:
+ * Includes:
  *  1. CORS-safe POST requests (Content-Type: text/plain;charset=utf-8 JSON)
- *     from /workshop, /cohort, /community (and future /docs)
- *  2. Auto-routing into Master_Log + offer-specific tab (auto-creates new tabs
- *     whenever you change BATCH_TAB_ID for a future Sunday session)
+ *  2. Auto-routing into Master_Log + offer tab (auto-creates tabs for new batches)
  *  3. Deduplication (prevents duplicate confirmation/reminder emails)
- *  4. Daily email quota guard (MailApp.getRemainingDailyQuota()) logged cleanly
- *     into Settings!B16 so you never silently lose an email
- *  5. Instant confirmation email + instant admin lead alert email
- *  6. Hourly scheduled trigger for 24h before, 1h before, and post-session emails
+ *  4. Daily email quota guard (logged to Settings!REMAINING_EMAIL_QUOTA)
+ *  5. Branded CCtrl HTML + plain-text confirmation emails + .ics attachment
+ *  6. Preserves leading '+' on WhatsApp numbers in Google Sheets
+ *  7. Instant admin lead alert + hourly 24h / 1h / follow-up reminder triggers
  *
- * How to deploy: see apps-script/SETUP.md
+ * NOTE: After editing Code.gs, use Deploy -> Manage deployments -> Edit ->
+ *       Version: "New version" -> Deploy so your existing /exec URL stays the same!
  */
 
 const MASTER_TAB = 'Master_Log';
@@ -48,7 +47,7 @@ const COMMUNITY_HEADERS = [
   'Duplicate_Flag', 'Notes'
 ];
 
-/** Health check endpoint (visit the Web App URL in browser to verify) */
+/** Health check endpoint */
 function doGet() {
   const quota = safeRemainingQuota();
   updateQuotaCell(quota);
@@ -73,13 +72,13 @@ function doPost(e) {
     const now = new Date();
     const ts = Utilities.formatDate(now, TIMEZONE, 'yyyy-MM-dd HH:mm:ss');
 
-    // Normalize incoming fields
     const offerType = String(data.offer_type || 'Workshop').trim();
     const batchTabId = sanitizeTabName(String(data.batch_tab_id || offerType));
     const seatRefId = String(data.seat_ref_id || ('CCTRL-' + Date.now())).trim();
     const name = String(data.name || '').trim();
     const email = String(data.email || '').trim().toLowerCase();
     const whatsapp = String(data.whatsapp || '').trim();
+    const whatsappCell = whatsapp ? ("'" + whatsapp.replace(/^'+/, '')) : '';
     const seatTier = String(data.seat_tier || 'Free').trim();
     const amountInr = Number(data.amount_inr || 0);
     const paymentStatus = String(data.payment_status || (amountInr > 0 ? 'PENDING' : 'FREE')).trim().toUpperCase();
@@ -90,17 +89,14 @@ function doPost(e) {
       return jsonOut({ status: 'error', message: 'Invalid name or email' });
     }
 
-    // Ensure Master_Log and target offer tab exist
     const masterSheet = ensureTab(ss, MASTER_TAB, MASTER_HEADERS);
     const targetHeaders = getHeadersForOffer(offerType);
     const targetSheet = ensureTab(ss, batchTabId, targetHeaders);
 
-    // Dedupe inside target tab by email
-    const emailColIdx = getHeaderIndex(targetHeaders, 'Email'); // 1-based
+    const emailColIdx = getHeaderIndex(targetHeaders, 'Email');
     const isDuplicate = emailExistsInSheet(targetSheet, emailColIdx, email);
     const dupFlag = isDuplicate ? 'YES' : 'NO';
 
-    // Decide confirmation email
     const reserve = Math.max(0, Number(settings.DAILY_EMAIL_RESERVE || 10));
     let confirmStatus = 'SKIPPED_DUPLICATE';
 
@@ -116,37 +112,34 @@ function doPost(e) {
       }
     }
 
-    // Append row to target offer tab
     if (offerType === 'Workshop') {
       targetSheet.appendRow([
-        ts, seatRefId, name, email, whatsapp,
+        ts, seatRefId, name, email, whatsappCell,
         seatTier, boolLabel(emailOptIn), boolLabel(whatsappOptIn), confirmStatus,
         '', '', '', '', dupFlag, ''
       ]);
     } else if (offerType === 'Cohort') {
       targetSheet.appendRow([
-        ts, seatRefId, name, email, whatsapp,
+        ts, seatRefId, name, email, whatsappCell,
         seatTier, amountInr, paymentStatus, String(data.razorpay_payment_id || ''),
         boolLabel(emailOptIn), boolLabel(whatsappOptIn), confirmStatus,
         '', '', dupFlag, ''
       ]);
     } else {
       targetSheet.appendRow([
-        ts, seatRefId, name, email, whatsapp,
+        ts, seatRefId, name, email, whatsappCell,
         seatTier, boolLabel(emailOptIn), boolLabel(whatsappOptIn), confirmStatus,
         dupFlag, ''
       ]);
     }
 
-    // Append row to Master_Log
     masterSheet.appendRow([
       ts, offerType, batchTabId, seatRefId,
-      name, email, whatsapp, seatTier, amountInr,
+      name, email, whatsappCell, seatTier, amountInr,
       paymentStatus, boolLabel(emailOptIn), boolLabel(whatsappOptIn),
       dupFlag, confirmStatus
     ]);
 
-    // Optional instant admin lead alert email (skips duplicates and protects quota reserve)
     if (!isDuplicate && toBool(settings.SEND_ADMIN_ALERTS) && settings.ADMIN_EMAIL) {
       const remaining = safeRemainingQuota();
       if (remaining > 2) {
@@ -189,97 +182,331 @@ function doPost(e) {
   }
 }
 
-/** Sends confirmation email with quota guard */
+/** Sends branded CCtrl HTML + plain-text confirmation email (with .ics for Workshop) */
 function sendConfirmationEmail(settings, lead, reserve) {
   const remaining = safeRemainingQuota();
-  // Always prioritize transactional confirmation down to quota > 1
-  if (remaining <= 1) {
-    return 'QUOTA_EXHAUSTED_QUEUED';
-  }
+  if (remaining <= 1) return 'QUOTA_EXHAUSTED_QUEUED';
   if (lead.amountInr === 0 && remaining <= Math.max(2, Math.floor(reserve / 2))) {
     return 'QUOTA_LOW_QUEUED';
   }
 
   const senderName = settings.SENDER_NAME || 'CCtrl';
+  const firstName = getFirstName(lead.name);
   let subject = '';
-  let bodyLines = [];
+  let plainBody = '';
+  let htmlBody = '';
+  const attachments = [];
 
   if (lead.offerType === 'Workshop') {
     const title = settings.WS_TITLE || 'Creative Control Workshop';
     const dateLabel = settings.WS_DATE_LABEL || 'Sun, 10 Jan · 9 AM to 12 noon IST';
+    const dateParts = dateLabel.split(/[·|]/).map((s) => s.trim()).filter(Boolean);
+    const dateOnly = dateParts[0] || dateLabel;
+    const timeOnly = dateParts[1]
+      ? (dateParts[1].toLowerCase().includes('hr') ? dateParts[1] : `${dateParts[1]} (3 hrs)`)
+      : '9 AM to 12 noon IST (3 hrs)';
     const waUrl = (settings.WHATSAPP_WS_URL || '').trim();
     const liveLink = (settings.WS_LIVE_LINK || '').trim();
 
-    subject = `Seat Confirmed: ${title} (${lead.seatRefId})`;
-    bodyLines = [
-      `Hi ${lead.name},`,
+    subject = `You're in: ${title} — ${dateOnly}`;
+    plainBody = [
+      `Hi ${firstName},`,
       ``,
-      `Your free seat for the ${title} is confirmed.`,
+      `Your free seat for the ${title} is locked in.`,
       ``,
-      `Details:`,
-      `- Date & Time: ${dateLabel}`,
-      `- Reference ID: ${lead.seatRefId}`,
-      waUrl ? `- Join the WhatsApp Announcement Group: ${waUrl}` : `- WhatsApp Group link will be shared shortly.`,
-      liveLink ? `- Live Room Link: ${liveLink}` : `- The live room link will be emailed before we start.`,
+      `Date & Time: ${dateLabel}`,
+      `Format: Interactive live session (includes QnA)`,
+      `Ticket: ₹299 Free`,
+      `Reference ID: ${lead.seatRefId}`,
+      liveLink ? `Live Link: ${liveLink}` : `Live Link: Sent before Sunday 9 AM`,
+      waUrl ? `Join WhatsApp Announcement Group: ${waUrl}` : null,
       ``,
-      `Show up a few minutes early, ready to lock in for 3 hours.`,
+      `A calendar invite (.ics) is attached to lock Sunday morning in your calendar.`,
       ``,
-      `— Hardik Tippannawar`,
-      `CCtrl`
-    ];
+      `Before Sunday morning:`,
+      `1. Block 9 AM to 12 noon with zero multitasking.`,
+      `2. Join 5 minutes early so you don't miss the opening.`,
+      `3. Keep a notepad close — come ready to think, not just watch.`,
+      ``,
+      `See you Sunday,`,
+      `Hardik Tippannawar`,
+      `Host, CCtrl`
+    ].filter((l) => l !== null).join('\n');
+
+    htmlBody = buildConfirmationHtml({
+      preheader: `Your free seat is confirmed (${dateLabel}). Join the WhatsApp group for live updates.`,
+      topLabel: 'Seat Confirmed',
+      pill: `Confirmed · ${dateOnly}`,
+      headline: `You're in, ${firstName}.`,
+      introHtml: `Your free seat for the <strong style="color:#0F171A;">${escHtml(title)}</strong> is locked in. Three focused hours on Sunday to change how you think, decide, and handle your work.`,
+      rows: [
+        { label: 'Date', value: dateOnly },
+        { label: 'Time', value: timeOnly },
+        { label: 'Format', value: 'Interactive live session' },
+        { label: 'Ticket', valueHtml: '<span style="text-decoration:line-through;color:#64748B;font-weight:600;margin-right:6px;">&#8377;299</span>Free' },
+        { label: 'Reference ID', value: lead.seatRefId },
+        { label: 'Live Link', valueHtml: liveLink ? `<a href="${escHtml(liveLink)}" style="color:#0F171A;font-weight:700;text-decoration:underline;">Open Live Room</a>` : '<span style="color:#475569;font-weight:600;">Sent before Sunday 9 AM</span>' }
+      ],
+      ctaText: waUrl ? 'Join WhatsApp Announcement Group →' : '',
+      ctaUrl: waUrl,
+      ctaSubHtml: 'A calendar invite (<strong style="color:#0F171A;">.ics</strong>) is attached &mdash; open it to lock Sunday morning in your calendar.',
+      stepsHeading: 'Before Sunday Morning',
+      steps: [
+        'Block 9 AM to 12 noon with zero multitasking.',
+        "Join 5 minutes early so you don't miss the opening.",
+        'Keep a notepad close — come ready to think, not just watch.'
+      ],
+      signoffLead: 'See you Sunday,',
+      footerNote: 'You received this because you booked a seat for the Creative Control Workshop. Reply directly to this email if you have any question.'
+    });
+
+    const icsBlob = buildWorkshopIcs(settings, lead.seatRefId, title);
+    if (icsBlob) attachments.push(icsBlob);
+
   } else if (lead.offerType === 'Cohort') {
     const schedule = settings.COHORT_START_LABEL || 'Sun, 31 Jan · Sundays 9 AM to 12 noon IST';
     const waUrl = (settings.WHATSAPP_COHORT_URL || '').trim();
 
     subject = `Welcome to Creative Control Cohort (${lead.seatRefId})`;
-    bodyLines = [
-      `Hi ${lead.name},`,
+    plainBody = [
+      `Hi ${firstName},`,
       ``,
       `Your ${lead.seatTier} Seat is confirmed.`,
+      `Schedule: ${schedule}`,
+      `Amount: INR ${lead.amountInr}`,
+      `Reference ID: ${lead.seatRefId}`,
+      waUrl ? `Join Cohort WhatsApp Announcement Group: ${waUrl}` : null,
       ``,
-      `- Schedule: ${schedule}`,
-      `- Amount: INR ${lead.amountInr}`,
-      `- Reference ID: ${lead.seatRefId}`,
-      waUrl ? `- Join the Cohort WhatsApp Announcement Group: ${waUrl}` : ``,
-      ``,
-      `— Hardik Tippannawar`,
-      `CCtrl`
-    ].filter((l) => l !== '');
+      `See you inside,`,
+      `Hardik Tippannawar`,
+      `Host, CCtrl`
+    ].filter((l) => l !== null).join('\n');
+
+    htmlBody = buildConfirmationHtml({
+      preheader: `Welcome to the Creative Control Cohort (${lead.seatRefId}).`,
+      topLabel: 'Enrollment Confirmed',
+      pill: 'Confirmed · 6 Weeks Live',
+      headline: `Welcome in, ${firstName}.`,
+      introHtml: `Your <strong style="color:#0F171A;">${escHtml(lead.seatTier)} Seat</strong> for the Creative Control Cohort is confirmed.`,
+      rows: [
+        { label: 'Schedule', value: schedule },
+        { label: 'Seat', value: `${lead.seatTier} Seat` },
+        { label: 'Amount', value: `₹${Number(lead.amountInr).toLocaleString('en-IN')}` },
+        { label: 'Reference ID', value: lead.seatRefId }
+      ],
+      ctaText: waUrl ? 'Join Cohort WhatsApp Group →' : '',
+      ctaUrl: waUrl,
+      ctaSubHtml: '',
+      stepsHeading: '',
+      steps: [],
+      signoffLead: 'See you inside,',
+      footerNote: 'You received this because you enrolled in the Creative Control Cohort. Reply directly to this email if you need anything.'
+    });
+
   } else {
     const waUrl = (settings.WHATSAPP_COMMUNITY_URL || '').trim();
-    subject = `You are on the CCtrl Waitlist (${lead.seatRefId})`;
-    bodyLines = [
-      `Hi ${lead.name},`,
+    subject = `You're on the waitlist — CCtrl (${lead.seatRefId})`;
+    plainBody = [
+      `Hi ${firstName},`,
       ``,
       `You are on the waitlist. We will notify you first when seats open.`,
-      ``,
-      `- Reference ID: ${lead.seatRefId}`,
-      waUrl ? `- Updates on WhatsApp: ${waUrl}` : ``,
+      `Reference ID: ${lead.seatRefId}`,
+      waUrl ? `Updates on WhatsApp: ${waUrl}` : null,
       ``,
       `— Hardik Tippannawar`,
       `CCtrl`
-    ].filter((l) => l !== '');
+    ].filter((l) => l !== null).join('\n');
+
+    htmlBody = buildConfirmationHtml({
+      preheader: `You are on the CCtrl waitlist (${lead.seatRefId}).`,
+      topLabel: 'Waitlist Confirmed',
+      pill: 'On the List',
+      headline: `You're on the list, ${firstName}.`,
+      introHtml: 'You will hear directly from us as soon as seats open.',
+      rows: [
+        { label: 'Status', value: 'Waitlist' },
+        { label: 'Reference ID', value: lead.seatRefId }
+      ],
+      ctaText: waUrl ? 'Get Updates on WhatsApp →' : '',
+      ctaUrl: waUrl,
+      ctaSubHtml: '',
+      stepsHeading: '',
+      steps: [],
+      signoffLead: 'Talk soon,',
+      footerNote: 'You received this because you joined the CCtrl waitlist. Reply directly to opt out anytime.'
+    });
   }
 
   try {
-    MailApp.sendEmail({
+    const mailOpts = {
       to: lead.email,
       name: senderName,
       subject: subject,
-      body: bodyLines.join('\n')
-    });
+      body: plainBody,
+      htmlBody: htmlBody
+    };
+    if (attachments.length > 0) mailOpts.attachments = attachments;
+    MailApp.sendEmail(mailOpts);
     return 'SENT';
   } catch (err) {
     return 'ERROR: ' + String(err).slice(0, 80);
   }
 }
 
+/** Branded, email-client-safe inline HTML layout matching CCtrl's live palette */
+function buildConfirmationHtml(cfg) {
+  const rowsHtml = cfg.rows.map((r, idx) => {
+    const border = idx < cfg.rows.length - 1 ? 'border-bottom:1px solid #E2E8F0;' : '';
+    const valHtml = r.valueHtml ? r.valueHtml : escHtml(r.value || '');
+    return `
+      <tr>
+        <td style="padding:14px 18px;${border}">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td style="font-size:12.5px;font-weight:600;color:#64748B;">${escHtml(r.label)}</td>
+              <td align="right" style="font-size:13.5px;font-weight:700;color:#0F171A;">${valHtml}</td>
+            </tr>
+          </table>
+        </td>
+      </tr>`;
+  }).join('');
+
+  const ctaHtml = (cfg.ctaText && cfg.ctaUrl) ? `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
+      <tr>
+        <td align="center" bgcolor="#A3E635" style="border-radius:10px;">
+          <a href="${escHtml(cfg.ctaUrl)}" target="_blank" style="display:block;padding:15px 24px;font-size:15px;font-weight:800;color:#0F171A;text-decoration:none;border-radius:10px;line-height:1.2;">
+            ${escHtml(cfg.ctaText)}
+          </a>
+        </td>
+      </tr>
+    </table>` : '';
+
+  const ctaSub = cfg.ctaSubHtml ? `
+    <p style="margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#64748B;text-align:center;">
+      ${cfg.ctaSubHtml}
+    </p>` : '';
+
+  const stepsHtml = (cfg.steps && cfg.steps.length > 0) ? `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 22px;">
+      <tr><td style="border-top:1px solid #E2E8F0;font-size:1px;line-height:1px;">&nbsp;</td></tr>
+    </table>
+    <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#64748B;margin-bottom:12px;">
+      ${escHtml(cfg.stepsHeading)}
+    </div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      ${cfg.steps.map((s, i) => `
+        <tr>
+          <td width="24" valign="top" style="padding:0 0 ${i < cfg.steps.length - 1 ? 10 : 0}px;">
+            <span style="display:inline-block;width:18px;height:18px;border-radius:999px;background-color:#ECFCCB;color:#0F171A;font-size:11px;font-weight:800;text-align:center;line-height:18px;">${i + 1}</span>
+          </td>
+          <td valign="top" style="padding:0 0 ${i < cfg.steps.length - 1 ? 10 : 0}px 4px;font-size:14px;line-height:1.45;color:#0F171A;font-weight:600;">
+            ${escHtml(s)}
+          </td>
+        </tr>`).join('')}
+    </table>` : '';
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1.0" /></head>
+<body style="margin:0;padding:0;background-color:#F1F5F9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;">${escHtml(cfg.preheader)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1F5F9;padding:32px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
+          <tr>
+            <td style="padding:24px 28px 20px;border-bottom:1px solid #E2E8F0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left" valign="middle">
+                    <span style="display:inline-block;background-color:#0F171A;color:#FFFFFF;font-size:15px;font-weight:800;letter-spacing:-0.02em;padding:6px 13px;border-radius:7px;line-height:1;">
+                      <span style="color:#A3E635;">&#9679;</span>&nbsp;CCtrl
+                    </span>
+                  </td>
+                  <td align="right" valign="middle" style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;">
+                    ${escHtml(cfg.topLabel)}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:30px 28px 28px;">
+              <span style="display:inline-block;background-color:#ECFCCB;color:#0F171A;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;line-height:1.2;">
+                ${escHtml(cfg.pill)}
+              </span>
+              <h1 style="margin:16px 0 0;font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-0.025em;color:#0F171A;">
+                ${escHtml(cfg.headline)}
+              </h1>
+              <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#475569;">
+                ${cfg.introHtml}
+              </p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;">
+                ${rowsHtml}
+              </table>
+              ${ctaHtml}
+              ${ctaSub}
+              ${stepsHtml}
+              <p style="margin:26px 0 0;font-size:14.5px;line-height:1.6;color:#475569;">
+                ${escHtml(cfg.signoffLead)}<br />
+                <strong style="color:#0F171A;">Hardik Tippannawar</strong><br />
+                <span style="font-size:12.5px;color:#64748B;">Host, CCtrl</span>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:18px 28px;font-size:12px;line-height:1.55;color:#64748B;">
+              ${escHtml(cfg.footerNote)}<br />
+              <span style="color:#0F171A;font-weight:700;">&copy; ${new Date().getFullYear()} CCtrl</span> &nbsp;&middot;&nbsp; cctrl.in
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+/** Builds a 3-hour .ics attachment directly from Settings!WS_START_ISO */
+function buildWorkshopIcs(settings, seatRefId, title) {
+  try {
+    const startIso = String(settings.WS_START_ISO || '2027-01-10T09:00:00+05:30').trim();
+    const startMs = Date.parse(startIso);
+    if (!Number.isFinite(startMs)) return null;
+    const endMs = startMs + (3 * 60 * 60 * 1000);
+    const fmt = (ms) => Utilities.formatDate(new Date(ms), 'UTC', "yyyyMMdd'T'HHmmss'Z'");
+    const waUrl = (settings.WHATSAPP_WS_URL || '').trim();
+    const liveLink = (settings.WS_LIVE_LINK || '').trim();
+
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//CCtrl//Creative Control Workshop//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:${seatRefId}@cctrl.in`,
+      `DTSTAMP:${fmt(Date.now())}`,
+      `DTSTART:${fmt(startMs)}`,
+      `DTEND:${fmt(endMs)}`,
+      `SUMMARY:${title} (CCtrl)`,
+      `DESCRIPTION:3-hour live Sunday workshop (9 AM to 12 noon IST). Reference: ${seatRefId}.${waUrl ? ' WhatsApp Group: ' + waUrl : ''}`,
+      `LOCATION:${liveLink || 'Live Room (link sent before Sunday 9 AM IST)'}`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    return Utilities.newBlob(lines.join('\r\n'), 'text/calendar', 'creative-control-workshop.ics');
+  } catch (err) {
+    console.error('buildWorkshopIcs failed:', err);
+    return null;
+  }
+}
+
 /**
  * Hourly Time-Driven Trigger:
- * Checks active WS_BATCH_TAB_ID against Settings!WS_START_ISO and sends:
- *  - 24h reminder (between 20h and 26h before start)
- *  - 1h reminder  (between 0.25h and 2h before start)
- *  - Follow-up    (if Settings!SEND_FOLLOWUP_EMAIL == TRUE)
+ * Checks active WS_BATCH_TAB_ID against Settings!WS_START_ISO and sends 24h / 1h / follow-up emails.
  */
 function sendScheduledReminders() {
   const lock = LockService.getScriptLock();
@@ -292,22 +519,17 @@ function sendScheduledReminders() {
     const sheet = ss.getSheetByName(tabName);
     if (!sheet) return;
 
-    const startIso = String(settings.WS_START_ISO || '').trim();
-    const startMs = Date.parse(startIso);
+    const startMs = Date.parse(String(settings.WS_START_ISO || '').trim());
     if (!Number.isFinite(startMs)) return;
 
-    const nowMs = Date.now();
-    const hoursUntil = (startMs - nowMs) / (1000 * 60 * 60);
+    const hoursUntil = (startMs - Date.now()) / (1000 * 60 * 60);
     const sendFollowup = toBool(settings.SEND_FOLLOWUP_EMAIL);
 
     let mode = '';
-    if (hoursUntil > 20 && hoursUntil <= 26) {
-      mode = '24H';
-    } else if (hoursUntil > 0.25 && hoursUntil <= 2) {
-      mode = '1H';
-    } else if (sendFollowup && hoursUntil < -2) {
-      mode = 'FOLLOWUP';
-    } else {
+    if (hoursUntil > 20 && hoursUntil <= 26) mode = '24H';
+    else if (hoursUntil > 0.25 && hoursUntil <= 2) mode = '1H';
+    else if (sendFollowup && hoursUntil < -2) mode = 'FOLLOWUP';
+    else {
       updateQuotaCell(safeRemainingQuota());
       return;
     }
@@ -322,12 +544,12 @@ function sendScheduledReminders() {
     const liveLink = (settings.WS_LIVE_LINK || '').trim();
     const waUrl = (settings.WHATSAPP_WS_URL || '').trim();
     const senderName = settings.SENDER_NAME || 'CCtrl';
-
-    const colSent = mode === '24H' ? 10 : (mode === '1H' ? 11 : 12); // 1-based column (J, K, L)
+    const colSent = mode === '24H' ? 10 : (mode === '1H' ? 11 : 12);
 
     for (let i = 0; i < values.length; i++) {
       const row = values[i];
       const name = String(row[2] || '').trim();
+      const firstName = getFirstName(name);
       const email = String(row[3] || '').trim();
       const emailOptIn = String(row[6] || '').toUpperCase() === 'YES';
       const alreadySent = String(row[colSent - 1] || '').trim() !== '';
@@ -335,33 +557,31 @@ function sendScheduledReminders() {
 
       if (!email || !emailOptIn || alreadySent || isDup) continue;
 
-      const remaining = safeRemainingQuota();
-      if (remaining <= reserve) {
+      if (safeRemainingQuota() <= reserve) {
         sheet.getRange(i + 2, colSent).setValue('QUOTA_PAUSED');
         break;
       }
 
       let subject = '';
       let body = '';
-
       if (mode === '24H') {
         subject = `Tomorrow: ${title} (${dateLabel})`;
         body = [
-          `Hi ${name},`,
+          `Hi ${firstName},`,
           ``,
           `Quick reminder — we go live tomorrow: ${dateLabel}.`,
           liveLink ? `Live Room Link: ${liveLink}` : `Live Room Link: check your inbox or the WhatsApp group shortly.`,
-          waUrl ? `WhatsApp Group: ${waUrl}` : ``,
+          waUrl ? `WhatsApp Group: ${waUrl}` : null,
           ``,
           `Block the full 3 hours without distractions.`,
           ``,
           `— Hardik Tippannawar`,
           `CCtrl`
-        ].filter((l) => l !== '').join('\n');
+        ].filter((l) => l !== null).join('\n');
       } else if (mode === '1H') {
         subject = `Starting soon: ${title}`;
         body = [
-          `Hi ${name},`,
+          `Hi ${firstName},`,
           ``,
           `We start in about an hour (${dateLabel}).`,
           liveLink ? `Join here: ${liveLink}` : `Check the WhatsApp group for the live room link.`,
@@ -374,7 +594,7 @@ function sendScheduledReminders() {
       } else {
         subject = `Thanks for showing up — ${title}`;
         body = [
-          `Hi ${name},`,
+          `Hi ${firstName},`,
           ``,
           `Thanks for spending 3 focused hours live on Sunday.`,
           `Reply to this email if you want to share your biggest takeaway from the session.`,
@@ -398,21 +618,28 @@ function sendScheduledReminders() {
   }
 }
 
-/**
- * Run ONCE manually inside the Apps Script editor to install the hourly reminder timer.
- * Safe to re-run (clears old duplicates first).
- */
+/** Run ONCE manually inside Apps Script to install the hourly reminder timer */
 function setupTriggers() {
   ScriptApp.getProjectTriggers().forEach((t) => {
-    if (t.getHandlerFunction() === 'sendScheduledReminders') {
-      ScriptApp.deleteTrigger(t);
-    }
+    if (t.getHandlerFunction() === 'sendScheduledReminders') ScriptApp.deleteTrigger(t);
   });
-  ScriptApp.newTrigger('sendScheduledReminders')
-    .timeBased()
-    .everyHours(1)
-    .create();
+  ScriptApp.newTrigger('sendScheduledReminders').timeBased().everyHours(1).create();
   updateQuotaCell(safeRemainingQuota());
+}
+
+/** Optional quick preview test: run inside Apps Script to email yourself the new HTML design */
+function sendTestConfirmationToAdmin() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const settings = loadSettings(ss);
+  const status = sendConfirmationEmail(settings, {
+    offerType: 'Workshop',
+    seatRefId: 'CCTRL-WS-TEST',
+    name: 'Hardik Tippannawar',
+    email: settings.ADMIN_EMAIL || 'hardiktippannawar@gmail.com',
+    seatTier: 'Free',
+    amountInr: 0
+  }, 0);
+  Logger.log('Test email status: ' + status);
 }
 
 /** --- Helpers --- */
@@ -478,6 +705,20 @@ function emailExistsInSheet(sheet, emailCol1Based, email) {
     if (String(col[i][0] || '').trim().toLowerCase() === email) return true;
   }
   return false;
+}
+
+function getFirstName(fullName) {
+  const clean = String(fullName || '').trim();
+  return clean ? clean.split(/\s+/)[0] : 'there';
+}
+
+function escHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function sanitizeTabName(name) {

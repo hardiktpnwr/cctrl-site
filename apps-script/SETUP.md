@@ -15,6 +15,15 @@
    - Click **Deploy** → copy the **`Web app URL`** (ends in `/exec`).
 6. **Paste that `Web app URL` back in Antigravity chat** (along with your WhatsApp Announcement Group link if ready). I will wire it into `/workshop`, `/cohort`, and `/community`, push to GitHub, and verify a live test signup lands straight inside the Sheet!
 
+## Updating `Code.gs` Later (Keep the Same `/exec` URL!)
+Do **NOT** click *New deployment* after initial setup — that creates a brand-new URL. Instead:
+1. Open the Apps Script editor, select all inside `Code.gs`, paste the updated `apps-script/Code.gs`, and press **Ctrl+S** to save.
+2. *(Optional preview test)* In the top dropdown next to **Run**, pick **`sendTestConfirmationToAdmin`** and click **Run** to send yourself the live HTML confirmation email + `.ics` calendar invite in Gmail.
+3. Click **Deploy → Manage deployments**.
+4. Click the **Edit (pencil)** icon on the active Web app deployment.
+5. Change **Version** to **New version** and click **Deploy**.
+6. Your existing `/exec` URL stays identical — no website edits needed.
+
 ## Day-to-Day Control (No Code Needed)
 Edit the **`Settings`** tab inside your Google Sheet anytime:
 - `WS_LIVE_LINK` — paste your Zoom/Meet link before Saturday morning so the 24h and 1h reminders include it automatically.
