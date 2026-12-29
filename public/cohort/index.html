@@ -1,0 +1,4039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Control Cohort — cctrl</title>
+  <meta name="description" content="Take complete control of your creative career. A 6-week live cohort starting 31 Jan for working creatives across disciplines." />
+
+  <!-- Google Font: Plus Jakarta Sans with system-ui fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & RESET (PURE STANDARD CSS)
+    ========================================================= */
+    :root {
+      --obsidian: #0F171A;
+      --obsidian-card: #162126;
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --lime: #A3E635;
+      --lime-bright: #B7F34D;
+      --lime-wash: #D9F99D;
+      --lime-tint: #ECFCCB;
+      --lime-whisper: #F7FEE7;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--white);
+      color: var(--obsidian);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--obsidian);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    svg {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Layout Containers */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    .section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--slate-200);
+      opacity: 1;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-top: 84px;
+        padding-bottom: 84px;
+      }
+    }
+
+    .bg-white {
+      background-color: var(--white);
+    }
+
+    .bg-slate {
+      background-color: var(--slate-50);
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .section-title {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--obsidian);
+    }
+
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 36px;
+      }
+    }
+
+    .section-subtitle {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+
+    @media (min-width: 640px) {
+      .section-subtitle {
+        font-size: 16px;
+      }
+    }
+
+    .section-head {
+      max-width: 660px;
+    }
+
+    .section-head-center {
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    /* =========================================================
+       CONSISTENT BORDERLESS CTA BUTTONS
+    ========================================================= */
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #B7F34D 0%, #A3E635 100%);
+      color: #0F171A;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(163, 230, 53, 0.38);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(163, 230, 53, 0.52);
+    }
+
+    .cta-primary:active {
+      transform: translateY(0);
+    }
+
+    .cta-seat-standard {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 12px;
+      background-color: #0F171A;
+      color: #A3E635;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(15, 23, 26, 0.25);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .cta-seat-standard:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(15, 23, 26, 0.38);
+    }
+
+    .cta-seat-priority {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      color: #0F171A;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(163, 230, 53, 0.25);
+      transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    .cta-seat-priority:hover {
+      transform: translateY(-2px);
+      background-color: #F7FEE7;
+      box-shadow: 0 12px 28px rgba(163, 230, 53, 0.4);
+    }
+
+    /* Explicit SVG Size Utilities */
+    .icon-14 { width: 14px; height: 14px; }
+    .icon-16 { width: 16px; height: 16px; }
+    .icon-18 { width: 18px; height: 18px; }
+    .icon-20 { width: 20px; height: 20px; }
+    .icon-22 { width: 22px; height: 22px; }
+
+    /* =========================================================
+       1. STICKY TOP UTILITY BAR (ZERO NAV LINKS)
+    ========================================================= */
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .utility-bar-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--obsidian);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      display: block;
+      height: 29px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-sm {
+      display: block;
+      height: 23px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background-color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .brand-divider {
+      display: none;
+      width: 1px;
+      height: 16px;
+      background-color: var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .brand-divider {
+        display: inline-block;
+      }
+    }
+
+    .brand-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .utility-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .utility-meta {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) {
+      .utility-meta {
+        display: inline-block;
+      }
+    }
+
+    /* =========================================================
+       2. SPLIT HERO SECTION
+    ========================================================= */
+    .hero-section {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding-top: 32px;
+      padding-bottom: 56px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-section {
+        padding-top: 56px;
+        padding-bottom: 80px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero-h1 {
+      margin-top: 16px;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--obsidian);
+    }
+
+    @media (min-width: 640px) {
+      .hero-h1 {
+        font-size: 46px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-h1 {
+        font-size: 52px;
+      }
+    }
+
+    .hero-sub {
+      margin-top: 14px;
+      font-size: 15.5px;
+      color: var(--slate-600);
+      line-height: 1.6;
+      max-width: 540px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-sub {
+        font-size: 17px;
+      }
+    }
+
+    /* 4 Separate Unconnected Info Boxes */
+    .hero-info-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    @media (min-width: 560px) {
+      .hero-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .hero-info-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+
+    .hero-info-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .hero-info-value {
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+      line-height: 1.35;
+    }
+
+    /* Host Credit Row */
+    .hero-host-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--obsidian);
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .hero-host-text {
+      font-size: 13.5px;
+      color: var(--slate-600);
+      line-height: 1.4;
+    }
+
+    .hero-host-text strong {
+      color: var(--obsidian);
+      font-weight: 700;
+    }
+
+    /* Hero CTA Row */
+    .hero-cta-row {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .hero-cta-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+      }
+    }
+
+    .hero-price-note {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      text-align: center;
+    }
+
+    @media (min-width: 560px) {
+      .hero-price-note {
+        text-align: left;
+      }
+    }
+
+    .price-strike {
+      text-decoration: line-through;
+      color: var(--slate-500);
+      margin-right: 4px;
+    }
+
+    .price-strong {
+      color: var(--obsidian);
+      font-weight: 800;
+    }
+
+    /* Responsive Hero Video Card */
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: 20px;
+      background-color: var(--obsidian);
+      overflow: hidden;
+      box-shadow: 0 20px 44px -16px rgba(15, 23, 26, 0.28);
+    }
+
+    @media (max-width: 768px) {
+      .video-frame {
+        height: 54svh;
+        max-height: 440px;
+        width: auto;
+        aspect-ratio: 9 / 16;
+        max-width: 76vw;
+        margin: 0 auto;
+      }
+    }
+
+    .video-cover {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 82% 18%, rgba(163, 230, 53, 0.16) 0%, rgba(15, 23, 26, 0) 52%),
+                  linear-gradient(180deg, #162126 0%, #0F171A 100%);
+    }
+
+    .video-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .video-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .video-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #B7F34D 0%, #A3E635 100%);
+      color: var(--obsidian);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(163, 230, 53, 0.45);
+      transition: transform 180ms ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .video-headline {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .video-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .video-mount {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background-color: var(--obsidian);
+    }
+
+    .video-mount iframe,
+    .video-mount video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-preview-msg {
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      gap: 12px;
+    }
+
+    .video-preview-badge {
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background-color: var(--lime);
+      color: var(--obsidian);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .video-preview-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 260px;
+      line-height: 1.5;
+    }
+
+    .video-back-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       3. CAREER TRANSFORMATION (2x2 GRID)
+    ========================================================= */
+    .grid-2 {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .outcome-card {
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    .centered-cta-wrap {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    /* =========================================================
+       4. WHO IT'S FOR (PILL GRID)
+    ========================================================= */
+    .discipline-grid {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .discipline-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 18px;
+      border-radius: 9999px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .discipline-pill-highlight {
+      background-color: var(--lime-tint);
+      border-color: var(--lime-wash);
+    }
+
+    /* =========================================================
+       5. HOW IT WORKS (3-COLUMN GRID)
+    ========================================================= */
+    .grid-3 {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .feature-card {
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-card .card-title {
+      margin-top: 16px;
+    }
+
+    .footnote {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--slate-500);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       6. 6-WEEK CALENDAR (NO DESCRIPTIONS, NO BUILD/APPLY TAGS)
+    ========================================================= */
+    .rhythm-bar {
+      margin-top: 20px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .rhythm-arrow {
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    .calendar-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .week-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .week-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+    }
+
+    .week-card-stress {
+      border-top: 3px solid var(--lime);
+    }
+
+    .week-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .week-num {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--obsidian);
+    }
+
+    .week-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .week-time {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-500);
+      white-space: nowrap;
+    }
+
+    .stress-pill {
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .week-body {
+      padding: 22px 18px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .week-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1.35;
+    }
+
+    .wed-checkin {
+      margin-top: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wed-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .lime-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--lime);
+      flex-shrink: 0;
+    }
+
+    .wed-right {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      white-space: nowrap;
+    }
+
+    .week-spacer {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .week-spacer {
+        display: block;
+        margin-top: 8px;
+        height: 39px;
+      }
+    }
+
+    .calendar-cta-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+      margin-bottom: 14px;
+    }
+
+    /* =========================================================
+       7. COMPACT ABOUT THE HOST
+    ========================================================= */
+    .host-section {
+      padding-top: 56px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .host-card {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .host-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    .host-photo-slot {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      border-radius: 14px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 180ms ease;
+    }
+
+    .host-photo-slot:hover {
+      border-color: var(--obsidian);
+    }
+
+    .host-photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .host-initials {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1;
+    }
+
+    .host-upload-hint {
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .host-name {
+      margin-top: 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1.25;
+    }
+
+    .host-role {
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .host-bio {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    /* =========================================================
+       8. FROM WORKING CREATIVES (PLACEHOLDERS)
+    ========================================================= */
+    .quote-card {
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .quote-text {
+      font-size: 14.5px;
+      color: var(--obsidian);
+      line-height: 1.6;
+    }
+
+    .quote-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .quote-author {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .quote-placeholder {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--slate-500);
+    }
+
+    /* =========================================================
+       9. PRICING & COMPARISON TABLE
+    ========================================================= */
+    .pricing-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .pricing-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+    }
+
+    .price-card {
+      padding: 28px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .price-card {
+        padding: 34px;
+      }
+    }
+
+    .price-card-light {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 8px 24px -12px rgba(15, 23, 26, 0.08);
+    }
+
+    .price-card-dark {
+      background-color: var(--obsidian);
+      color: var(--white);
+      border: 1px solid var(--obsidian);
+      box-shadow: 0 18px 38px -14px rgba(15, 23, 26, 0.35);
+    }
+
+    .seat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .seat-badge-light {
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+    }
+
+    .seat-badge-dark {
+      background-color: var(--lime);
+      color: var(--obsidian);
+    }
+
+    .seat-name {
+      margin-top: 16px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .seat-price-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .seat-price-old {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--slate-500);
+      text-decoration: line-through;
+    }
+
+    .seat-price-main {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .seat-price-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .price-card-dark .seat-price-sub {
+      color: var(--lime-wash);
+    }
+
+    .seat-summary {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--slate-600);
+    }
+
+    .price-card-dark .seat-summary {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .seat-list {
+      list-style: none;
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-card-dark .seat-list {
+      border-top-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .seat-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .seat-cta-wrap {
+      margin-top: 28px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      margin-top: 44px;
+      border-radius: 16px;
+      border: 1px solid var(--slate-200);
+      overflow-x: auto;
+      background-color: var(--white);
+    }
+
+    .compare-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--slate-200);
+      font-size: 14px;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table thead th {
+      background-color: var(--slate-50);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--obsidian);
+    }
+
+    .compare-table .col-center {
+      text-align: center;
+      width: 165px;
+    }
+
+    .compare-table .col-priority {
+      background-color: var(--lime-whisper);
+    }
+
+    .compare-table .row-highlight td {
+      background-color: var(--lime-whisper);
+      font-weight: 700;
+    }
+
+    .dash-muted {
+      color: var(--slate-500);
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       10. THE CCTRL STANDARD
+    ========================================================= */
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================
+       11. FAQ ACCORDION
+    ========================================================= */
+    .faq-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-list {
+      margin-top: 36px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 20px 0;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .faq-chevron {
+      color: var(--slate-600);
+      transition: transform 200ms ease;
+    }
+
+    .faq-item.is-open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      display: none;
+      padding-bottom: 20px;
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.65;
+    }
+
+    .faq-item.is-open .faq-body {
+      display: block;
+    }
+
+    /* =========================================================
+       12. CLOSING DECISION BANNER (WEBVEDA-STYLE 2-COL OBSIDIAN)
+    ========================================================= */
+    .decision-banner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      border-radius: 24px;
+      background-color: var(--obsidian);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .decision-banner {
+        padding: 44px 40px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .decision-banner {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+        padding: 52px 48px;
+      }
+    }
+
+    .decision-eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .decision-title {
+      margin-top: 12px;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--white);
+    }
+
+    @media (min-width: 640px) {
+      .decision-title {
+        font-size: 36px;
+      }
+    }
+
+    .decision-copy {
+      margin-top: 16px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+
+    .decision-footnote {
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.58);
+      line-height: 1.5;
+    }
+
+    .glance-card {
+      background-color: var(--obsidian-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .glance-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .glance-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .glance-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.35;
+    }
+
+    .glance-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: rgba(163, 230, 53, 0.16);
+      color: var(--lime);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .glance-divider {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .glance-price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .glance-price-old {
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: line-through;
+    }
+
+    .glance-price-now {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .glance-pill {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background-color: rgba(163, 230, 53, 0.16);
+      color: var(--lime-wash);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       13. STICKY BOTTOM BAR
+    ========================================================= */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--slate-200);
+      box-shadow: 0 -8px 24px -10px rgba(15, 23, 26, 0.12);
+      transform: translateY(120%);
+      transition: transform 240ms ease;
+      pointer-events: none;
+    }
+
+    .sticky-bar.is-visible {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .sticky-bar-inner {
+      padding-top: 12px;
+      padding-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--obsidian);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 560px) {
+      .sticky-text {
+        display: none;
+      }
+      .sticky-bar-inner {
+        justify-content: center;
+      }
+      .sticky-bar .cta-primary {
+        width: 100%;
+      }
+    }
+
+    /* =========================================================
+       14. STATIC FOOTER (ZERO NAV LINKS)
+    ========================================================= */
+    .site-footer {
+      background-color: var(--obsidian);
+      color: rgba(255, 255, 255, 0.78);
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+      }
+    }
+
+    /* =========================================================
+       15. 3-STEP CHECKOUT MODAL
+    ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 23, 26, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 26, 0.45);
+    }
+
+    .modal-head {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background-color: var(--white);
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 24px 22px;
+    }
+
+    .seat-summary-bar {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .seat-summary-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--obsidian);
+    }
+
+    .seat-summary-sub {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1.25;
+    }
+
+    .form-stack {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background-color: var(--white);
+      color: var(--obsidian);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--obsidian);
+    }
+
+    .phone-group {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .phone-prefix {
+      padding: 11px 12px;
+      border: 1px solid var(--slate-200);
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      background-color: var(--slate-50);
+      color: var(--slate-600);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .phone-input {
+      flex: 1;
+      padding: 11px 13px;
+      border: 1px solid var(--slate-200);
+      border-radius: 0 8px 8px 0;
+      background-color: var(--white);
+      color: var(--obsidian);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .phone-input:focus {
+      border-color: var(--obsidian);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--slate-600);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .checkbox-row input {
+      margin-top: 3px;
+      accent-color: var(--obsidian);
+      width: 15px;
+      height: 15px;
+    }
+
+    .form-error {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--slate-100);
+      color: var(--obsidian);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .pay-note {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      text-align: center;
+    }
+
+    .processing-box {
+      padding: 44px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      border: 3px solid var(--slate-200);
+      border-top-color: var(--lime);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .confirmed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .confirm-grid {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .confirm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .confirm-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ics-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 12px;
+      background-color: var(--white);
+      color: var(--obsidian);
+      border: 1px solid var(--slate-200);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ics-btn:hover {
+      background-color: var(--slate-50);
+    }
+
+    .wa-note {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--lime-whisper);
+      border: 1px solid var(--lime-wash);
+      font-size: 12px;
+      color: var(--obsidian);
+      text-align: center;
+    }
+
+    /* =========================================================
+       ADDITIVE CONVERSION & POLISH ENHANCEMENTS
+    ========================================================= */
+    .announce-bar {
+      background-color: var(--obsidian);
+      color: var(--white);
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+
+    .announce-inner {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 100%;
+    }
+
+    .announce-lead {
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .announce-text {
+      color: rgba(255, 255, 255, 0.88);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .announce-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: rgba(163, 230, 53, 0.14);
+      color: var(--lime-wash);
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 639px) {
+      .announce-bar { font-size: 11px; padding: 8px 12px; }
+      .announce-text-desktop { display: none; }
+    }
+
+    .h1-mark {
+      background: linear-gradient(transparent 64%, var(--lime-tint) 64%);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      padding: 0 2px;
+    }
+
+    .trust-strip {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-600);
+      white-space: nowrap;
+    }
+
+    .trust-pill svg { color: var(--obsidian); }
+
+    /* Before / After Comparison + VS Badge */
+    .ba-wrap {
+      position: relative;
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .ba-wrap {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+    }
+
+    .ba-card {
+      border-radius: 20px;
+      padding: 28px 24px;
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) { .ba-card { padding: 32px; } }
+
+    .ba-card-before {
+      border: 1px solid var(--slate-200);
+    }
+
+    .ba-card-after {
+      border: 2px solid var(--obsidian);
+      box-shadow: 0 18px 40px -18px rgba(15, 23, 26, 0.22);
+      padding-top: 36px;
+    }
+
+    @media (min-width: 768px) {
+      .ba-card-after { padding-top: 32px; }
+    }
+
+    .ba-vs-badge {
+      position: relative;
+      z-index: 3;
+      width: 48px;
+      height: 48px;
+      margin: -12px auto -18px;
+      border-radius: 9999px;
+      background-color: var(--obsidian);
+      color: var(--lime);
+      border: 3px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: 0 8px 20px rgba(15, 23, 26, 0.25);
+    }
+
+    @media (min-width: 768px) {
+      .ba-vs-badge {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        margin: 0;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .ba-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .ba-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--obsidian);
+      letter-spacing: -0.015em;
+    }
+
+    .ba-chip {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ba-chip-muted {
+      background-color: var(--slate-100);
+      color: var(--slate-500);
+    }
+
+    .ba-chip-lime {
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+    }
+
+    .ba-list {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ba-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--slate-100);
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.5;
+    }
+
+    .ba-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .ba-card-after .ba-list li {
+      color: var(--obsidian);
+      font-weight: 600;
+    }
+
+    .ba-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ba-icon-no {
+      background-color: var(--slate-100);
+      color: var(--slate-500);
+    }
+
+    .ba-icon-yes {
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+    }
+
+    /* For You / Not For You Split */
+    .fit-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .fit-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .fit-card {
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--slate-200);
+      background-color: var(--white);
+    }
+
+    .fit-card-yes {
+      background-color: var(--lime-whisper);
+      border-color: var(--lime-wash);
+    }
+
+    .fit-card-no {
+      background-color: var(--slate-50);
+    }
+
+    .fit-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--obsidian);
+      margin-bottom: 14px;
+    }
+
+    .fit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--slate-600);
+      line-height: 1.45;
+    }
+
+    .fit-card-yes .fit-list li {
+      color: var(--obsidian);
+      font-weight: 600;
+    }
+
+    /* Obsidian Contrast Callout Strip */
+    .contrast-callout {
+      margin-top: 36px;
+      padding: 32px 24px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 86% 14%, rgba(163, 230, 53, 0.14) 0%, rgba(15, 23, 26, 0) 50%),
+                  var(--obsidian);
+      color: var(--white);
+      text-align: center;
+    }
+
+    @media (min-width: 640px) { .contrast-callout { padding: 40px 36px; } }
+
+    .contrast-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .contrast-title {
+      margin-top: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    @media (min-width: 640px) { .contrast-title { font-size: 30px; } }
+
+    .contrast-accent { color: var(--lime); }
+
+    .contrast-copy {
+      margin: 12px auto 0;
+      max-width: 620px;
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+    }
+
+    /* Host Credential Metrics */
+    .host-metrics {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--slate-200);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .host-metric-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .host-metric-lbl {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-500);
+      line-height: 1.3;
+    }
+
+    /* Editorial Pull-Quote */
+    .editorial-quote-wrap {
+      max-width: 760px;
+      margin: 40px auto 0;
+    }
+
+    .editorial-quote {
+      padding: 28px 24px 26px 28px;
+      border-radius: 16px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--obsidian);
+    }
+
+    @media (min-width: 640px) { .editorial-quote { padding: 32px 34px; } }
+
+    .editorial-quote-mark {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .editorial-quote-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--obsidian);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 640px) { .editorial-quote-text { font-size: 19px; } }
+
+    .editorial-quote-by {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+
+    .editorial-quote-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    /* 4-Box Countdown Module inside Dark Banner */
+    .countdown-block {
+      margin-top: 22px;
+    }
+
+    .countdown-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lime-wash);
+      margin-bottom: 10px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--lime);
+      flex-shrink: 0;
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(58px, 72px));
+      gap: 8px;
+    }
+
+    .cd-box {
+      padding: 10px 6px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+    }
+
+    .cd-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-unit {
+      margin-top: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    .sticky-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    @media (max-width: 560px) {
+      .sticky-left { display: none; }
+    }
+
+    .icon-12 { width: 12px; height: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP OBSIDIAN ANNOUNCEMENT BAR -->
+  <div class="announce-bar" id="announce-bar">
+    <div class="announce-inner">
+      <span class="announce-lead">Starts 31 Jan</span>
+      <span class="announce-text announce-text-desktop">&middot; Limited Seats for Working Creatives</span>
+      <span class="announce-timer hidden" id="top-countdown" aria-live="off"></span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. STICKY TOP UTILITY BAR (ZERO NAV LINKS)
+  ========================================================= -->
+  <header class="utility-bar">
+    <div class="container utility-bar-inner">
+      <div class="brand-lockup">
+        <img src="/assets/cctrl-logo.svg" alt="cctrl" class="brand-logo" width="76" height="29" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">Creative Control Cohort</span>
+      </div>
+
+      <div class="utility-right">
+        <span class="utility-meta">Starts 31 Jan &middot; Limited Seats</span>
+        <a href="#pricing" class="cta-primary tabular-nums">Join the Cohort &mdash; ₹2,999</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. SPLIT HERO
+    ========================================================= -->
+    <section id="hero-section" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div>
+            <span class="hero-pill">6-Week Live Cohort &middot; Starts 31 Jan</span>
+
+            <h1 class="hero-h1">Take <span class="h1-mark">Complete Control</span> of Your Creative Career.</h1>
+
+            <p class="hero-sub">
+              Stop operating on autopilot. Rebuild your mindset, creative judgment, and working standards over 6 live weeks.
+            </p>
+
+            <!-- 4 Separate Unconnected Info Boxes -->
+            <div class="hero-info-grid">
+              <div class="hero-info-box">
+                <div class="hero-info-label">NEXT COHORT</div>
+                <div class="hero-info-value">Starts 31 Jan</div>
+              </div>
+              <div class="hero-info-box">
+                <div class="hero-info-label">LIVE SCHEDULE</div>
+                <div class="hero-info-value">Sun 9AM&ndash;12PM &middot; Wed Check-In (30 min, evening)</div>
+              </div>
+              <div class="hero-info-box">
+                <div class="hero-info-label">FORMAT</div>
+                <div class="hero-info-value">Live Workshops &mdash; Learn &amp; Do</div>
+              </div>
+              <div class="hero-info-box">
+                <div class="hero-info-label">DURATION</div>
+                <div class="hero-info-value">6 Weeks &middot; Limited Seats</div>
+              </div>
+            </div>
+
+            <!-- Host Credit Row -->
+            <div class="hero-host-row">
+              <div class="hero-avatar">
+                <span id="hero-avatar-initials" class="hidden">HT</span>
+                <img id="hero-avatar-img" src="/assets/hardik-portrait.jpg" alt="Hardik Tippannawar" />
+              </div>
+              <p class="hero-host-text">
+                Led by <strong>Hardik Tippannawar</strong> &middot; Multidisciplinary Creative &middot; 8+ Years Experience
+              </p>
+            </div>
+
+            <!-- Primary CTA + Price Anchor -->
+            <div class="hero-cta-row">
+              <a href="#pricing" class="cta-primary tabular-nums">Join the Cohort &mdash; ₹2,999</a>
+              <div class="hero-price-note tabular-nums">
+                <span class="price-strike">₹3,999</span>
+                <span class="price-strong">₹2,999</span> &middot; Limited Seats
+              </div>
+            </div>
+
+            <!-- Honest Micro-Trust Strip -->
+            <div class="trust-strip">
+              <span class="trust-pill">
+                <svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>8+ Years Experience</span>
+              </span>
+              <span class="trust-pill">
+                <svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Live &amp; Interactive</span>
+              </span>
+              <span class="trust-pill">
+                <svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Zero Pre-Recorded Fluff</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Responsive Video Card -->
+          <div>
+            <div class="video-frame" id="hero-video-frame">
+              <div class="video-cover" id="video-cover">
+                <div class="video-top-row">
+                  <span class="video-tag">Cohort Intro &middot; 01:30</span>
+                  <span class="brand-logo-badge"><img src="/assets/cctrl-logo.svg" alt="cctrl" class="brand-logo-sm" width="60" height="23" /></span>
+                </div>
+
+                <div class="video-center">
+                  <button type="button" class="play-btn" id="play-video-btn" aria-label="Play Cohort Intro video">
+                    <svg class="icon-22" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+                    </svg>
+                  </button>
+                  <div class="video-headline">Watch 90-sec Cohort Intro</div>
+                </div>
+
+                <div class="video-footer">
+                  <span>Hardik Tippannawar</span>
+                  <span>Starts 31 Jan</span>
+                </div>
+              </div>
+
+              <div class="video-mount hidden" id="video-mount"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. CAREER TRANSFORMATION SECTION
+    ========================================================= -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">THE SHIFT</div>
+          <h2 class="section-title">A real shift in how you work, think, and grow.</h2>
+          <p class="section-subtitle">
+            Designed for full-time working creatives and independent freelancers alike.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Card 1 -->
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" />
+                <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Reclaim Hours for Better Work</h3>
+              <p class="card-desc">
+                Stop losing your best days to scattered focus and busywork. Free up real room for bigger projects and higher-value creative work.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L14.6 9.4L21 12L14.6 14.6L12 21L9.4 14.6L3 12L9.4 9.4L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Develop Taste You Can Defend</h3>
+              <p class="card-desc">
+                Move past guessing what looks right or mimicking trends. Build sharp creative judgment that earns trust, better roles, and higher fees.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L4.5 6.5V12C4.5 16.4 7.7 20.2 12 21.3C16.3 20.2 19.5 16.4 19.5 12V6.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">End Endless Revision Loops</h3>
+              <p class="card-desc">
+                Leave exhausting back-and-forth with clients or stakeholders behind. Present decisive work that gets approved faster and with less friction.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L9 12L13 15L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M15 7H20V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Lead Every Project With Authority</h3>
+              <p class="card-desc">
+                Stop being treated like a pair of hands taking orders. Operate like a creative partner inside any team or freelance engagement.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="centered-cta-wrap">
+          <a href="#pricing" class="cta-primary tabular-nums">Join the Cohort &mdash; ₹2,999</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3B. BEFORE / AFTER COMPARISON (ADDITIVE)
+    ========================================================= -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="section-head-center">
+          <div class="eyebrow">BEFORE &amp; AFTER</div>
+          <h2 class="section-title">Six weeks to shift how you operate every day.</h2>
+          <p class="section-subtitle">
+            From reactive habits to clear judgment, stronger boundaries, and calm authority.
+          </p>
+        </div>
+
+        <div class="ba-wrap">
+          <div class="ba-card ba-card-before">
+            <div class="ba-head">
+              <h3 class="ba-title">Right now</h3>
+              <span class="ba-chip ba-chip-muted">Autopilot</span>
+            </div>
+            <ul class="ba-list">
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Losing your sharpest hours to scattered tasks and busywork</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Second-guessing creative choices or mimicking passing trends</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Stuck in exhausting revision loops with unclear approvals</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Treated like an extra pair of hands instead of a creative partner</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Knowing what to improve but drifting back under deadline pressure</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ba-vs-badge" aria-hidden="true">VS</div>
+
+          <div class="ba-card ba-card-after">
+            <div class="ba-head">
+              <h3 class="ba-title">After 6 weeks</h3>
+              <span class="ba-chip ba-chip-lime">In Control</span>
+            </div>
+            <ul class="ba-list">
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Protected deep-work blocks for higher-value creative output</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Defensible taste and judgment you can articulate with calm clarity</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Decisive presentations that earn faster alignment and fewer loops</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Stronger boundaries and authority inside teams or client engagements</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Standards stress-tested across two live cycles so they actually stick</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="centered-cta-wrap">
+          <a href="#pricing" class="cta-primary tabular-nums">Join the Cohort &mdash; ₹2,999</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. WHO IT'S FOR
+    ========================================================= -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">WHO IT'S FOR</div>
+          <h2 class="section-title">Built for working creatives across disciplines.</h2>
+        </div>
+
+        <div class="discipline-grid">
+          <span class="discipline-pill">Graphic Designers</span>
+          <span class="discipline-pill">Motion Graphics Artists</span>
+          <span class="discipline-pill">Video Editors</span>
+          <span class="discipline-pill">Web Designers</span>
+          <span class="discipline-pill">UI/UX Designers</span>
+          <span class="discipline-pill">Copywriters</span>
+          <span class="discipline-pill discipline-pill-highlight">Creative Professionals of Any Kind</span>
+        </div>
+
+        <div class="fit-grid">
+          <div class="fit-card fit-card-yes">
+            <h3 class="fit-title">This cohort is for you if</h3>
+            <ul class="fit-list">
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You actively ship creative work full-time or independently</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You want sharper taste, clearer thinking, and stronger standards</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You are ready to show up live on Sundays and practice between calls</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="fit-card fit-card-no">
+            <h3 class="fit-title">This cohort is not for you if</h3>
+            <ul class="fit-list">
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>You are looking for beginner software tutorials or tool tricks</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>You want passive recorded videos to watch later</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>You prefer copy-paste shortcuts over changing how you operate</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. HOW IT WORKS
+    ========================================================= -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">HOW IT WORKS</div>
+          <h2 class="section-title">Structured to change how you operate, not just what you know.</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" stroke-width="2" />
+                <path d="M8 3V6.5M16 3V6.5M3.5 10H20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3 class="card-title">Live Learn-and-Do Workshops</h3>
+            <p class="card-desc">
+              Six 3-hour Sunday workshops (9AM&ndash;12PM) plus five 30-minute Wednesday evening check-ins to actively build and practice new standards.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4.5 6H19.5V15.5H10L6 19V15.5H4.5V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3 class="card-title">Live QnA &amp; Hot Seats</h3>
+            <p class="card-desc">
+              Bring your productivity, communication, and taste-development challenges for direct solutions&mdash;built to teach you how to think independently.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" />
+                <path d="M12 8V12L14.8 13.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3 class="card-title">Monthly 45-Min Catch-Up &amp; QnA</h3>
+            <p class="card-desc">
+              Continue after the 6 weeks with a 45-minute monthly session focused on keeping your creative mindset, attitude, and standards sharp.
+            </p>
+          </div>
+        </div>
+
+        <p class="footnote">
+          *Monthly 45-minute Catch-Up &amp; QnA sessions are included complimentary for current cohorts. Ongoing access terms may update in future cycles.
+        </p>
+
+        <div class="contrast-callout">
+          <div class="contrast-eyebrow">NO SHORTCUTS</div>
+          <h3 class="contrast-title">Six live weeks built for <span class="contrast-accent">permanent standards.</span></h3>
+          <p class="contrast-copy">
+            No passive video libraries, no tool tutorials, and no hype. Just structured live practice that changes how you think and deliver under real pressure.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. 6-WEEK CALENDAR
+    ========================================================= -->
+    <section id="calendar" class="section bg-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">6-WEEK SCHEDULE</div>
+          <h2 class="section-title">Two weeks of building and applying. One week to stress-test.</h2>
+          <div class="rhythm-bar">
+            <span>Build</span>
+            <span class="rhythm-arrow" aria-hidden="true">&rarr;</span>
+            <span>Apply</span>
+            <span class="rhythm-arrow" aria-hidden="true">&rarr;</span>
+            <span class="nowrap">Stress-Test</span>
+          </div>
+        </div>
+
+        <div class="calendar-grid">
+          <!-- WEEK 01 -->
+          <div class="week-stack">
+            <div class="week-card">
+              <div class="week-header">
+                <span class="week-num">WEEK 01</span>
+                <span class="week-time">Sun 9AM&ndash;12PM</span>
+              </div>
+              <div class="week-body">
+                <h3 class="week-title">Reset Your Attention &amp; Baseline</h3>
+              </div>
+            </div>
+            <div class="wed-checkin">
+              <span class="wed-left"><span class="lime-dot" aria-hidden="true"></span>Wednesday Check-In</span>
+              <span class="wed-right">30 min &middot; Evening</span>
+            </div>
+          </div>
+
+          <!-- WEEK 02 -->
+          <div class="week-stack">
+            <div class="week-card">
+              <div class="week-header">
+                <span class="week-num">WEEK 02</span>
+                <span class="week-time">Sun 9AM&ndash;12PM</span>
+              </div>
+              <div class="week-body">
+                <h3 class="week-title">Rewire Your Daily Creative Output</h3>
+              </div>
+            </div>
+            <div class="wed-checkin">
+              <span class="wed-left"><span class="lime-dot" aria-hidden="true"></span>Wednesday Check-In</span>
+              <span class="wed-right">30 min &middot; Evening</span>
+            </div>
+          </div>
+
+          <!-- WEEK 03 -->
+          <div class="week-stack">
+            <div class="week-card week-card-stress">
+              <div class="week-header">
+                <span class="week-num">WEEK 03</span>
+                <div class="week-header-right">
+                  <span class="week-time">Sun 9AM&ndash;12PM</span>
+                  <span class="stress-pill nowrap">Stress-Test</span>
+                </div>
+              </div>
+              <div class="week-body">
+                <h3 class="week-title">Cycle 01 <span class="nowrap">Stress-Test</span></h3>
+              </div>
+            </div>
+            <div class="wed-checkin">
+              <span class="wed-left"><span class="lime-dot" aria-hidden="true"></span>Wednesday Check-In</span>
+              <span class="wed-right">30 min &middot; Evening</span>
+            </div>
+          </div>
+
+          <!-- WEEK 04 -->
+          <div class="week-stack">
+            <div class="week-card">
+              <div class="week-header">
+                <span class="week-num">WEEK 04</span>
+                <span class="week-time">Sun 9AM&ndash;12PM</span>
+              </div>
+              <div class="week-body">
+                <h3 class="week-title">Sharpen Your Taste &amp; Judgment</h3>
+              </div>
+            </div>
+            <div class="wed-checkin">
+              <span class="wed-left"><span class="lime-dot" aria-hidden="true"></span>Wednesday Check-In</span>
+              <span class="wed-right">30 min &middot; Evening</span>
+            </div>
+          </div>
+
+          <!-- WEEK 05 -->
+          <div class="week-stack">
+            <div class="week-card">
+              <div class="week-header">
+                <span class="week-num">WEEK 05</span>
+                <span class="week-time">Sun 9AM&ndash;12PM</span>
+              </div>
+              <div class="week-body">
+                <h3 class="week-title">Upgrade Communication &amp; Boundaries</h3>
+              </div>
+            </div>
+            <div class="wed-checkin">
+              <span class="wed-left"><span class="lime-dot" aria-hidden="true"></span>Wednesday Check-In</span>
+              <span class="wed-right">30 min &middot; Evening</span>
+            </div>
+          </div>
+
+          <!-- WEEK 06 (No Wednesday Check-In) -->
+          <div class="week-stack">
+            <div class="week-card week-card-stress">
+              <div class="week-header">
+                <span class="week-num">WEEK 06</span>
+                <div class="week-header-right">
+                  <span class="week-time">Sun 9AM&ndash;12PM</span>
+                  <span class="stress-pill nowrap">Stress-Test</span>
+                </div>
+              </div>
+              <div class="week-body">
+                <h3 class="week-title">Cycle 02 <span class="nowrap">Stress-Test</span> &amp; Lock-In</h3>
+              </div>
+            </div>
+            <div class="week-spacer" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Standalone Centered CTA -->
+        <div class="centered-cta-wrap">
+          <div class="calendar-cta-eyebrow">Starts 31 Jan &middot; 6 Sundays + 5 Wednesday Check-Ins &middot; Limited Seats</div>
+          <a href="#pricing" class="cta-primary tabular-nums">Join the Cohort &mdash; ₹2,999</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. COMPACT ABOUT THE HOST
+    ========================================================= -->
+    <section class="host-section bg-slate">
+      <div class="container">
+        <div class="host-card">
+          <div class="host-photo-slot" id="host-photo-dropzone" title="Click or drag and drop your portrait photo">
+            <input type="file" id="host-photo-input" accept="image/*" class="hidden" />
+            <div id="host-photo-placeholder" class="hidden" style="text-align: center;">
+              <div class="host-initials">HT</div>
+              <div class="host-upload-hint">Add photo</div>
+            </div>
+            <img id="host-photo-img" src="/assets/hardik-portrait.jpg" alt="Hardik Tippannawar" />
+          </div>
+
+          <div>
+            <div class="eyebrow">YOUR HOST</div>
+            <h3 class="host-name">Hardik Tippannawar</h3>
+            <div class="host-role">Multidisciplinary Creative &middot; 8+ Years Experience</div>
+            <p class="host-bio">
+              Eight years working across prestigious Indian and international clients, leading and mentoring creative teams. Built this cohort so fellow creatives can do the right thing right away&mdash;instead of burning years, energy, and money on trial and error.
+            </p>
+            <div class="host-metrics">
+              <div>
+                <div class="host-metric-val">8+ Years</div>
+                <div class="host-metric-lbl">Hands-on experience</div>
+              </div>
+              <div>
+                <div class="host-metric-val">India &amp; Global</div>
+                <div class="host-metric-lbl">Client engagements</div>
+              </div>
+              <div>
+                <div class="host-metric-val">Teams Led</div>
+                <div class="host-metric-lbl">Mentored creatives</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. FROM WORKING CREATIVES
+    ========================================================= -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FROM WORKING CREATIVES</div>
+          <h2 class="section-title">What changes when the mindset clicks.</h2>
+        </div>
+
+        <div class="grid-3">
+          <blockquote class="quote-card">
+            <p class="quote-text">
+              &ldquo;My revision rounds dropped almost immediately once I changed how I framed decisions. I finally have space for higher-value work.&rdquo;
+            </p>
+            <footer class="quote-footer">
+              <div class="quote-author">Senior Brand Designer &middot; Bengaluru</div>
+              <div class="quote-placeholder">[Member note placeholder &mdash; updated after Cohort 01]</div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p class="quote-text">
+              &ldquo;Clear, direct, and grounded in real work. Having a sharper eye for my own decisions saved hours of second-guessing every week.&rdquo;
+            </p>
+            <footer class="quote-footer">
+              <div class="quote-author">Video Editor &amp; Motion Artist &middot; Mumbai</div>
+              <div class="quote-placeholder">[Member note placeholder &mdash; updated after Cohort 01]</div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p class="quote-text">
+              &ldquo;No fluff or generic productivity talk. It reshaped how I communicate with stakeholders and hold my standards under pressure.&rdquo;
+            </p>
+            <footer class="quote-footer">
+              <div class="quote-author">Independent UI/UX Designer &middot; Pune</div>
+              <div class="quote-placeholder">[Member note placeholder &mdash; updated after Cohort 01]</div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. PRICING & COMPARISON TABLE
+    ========================================================= -->
+    <section id="pricing" class="section bg-slate">
+      <div class="container">
+        <div class="pricing-wrap">
+          <div class="section-head-center">
+            <div class="eyebrow">ENROLLMENT</div>
+            <h2 class="section-title">Reserve your seat for 31 Jan.</h2>
+            <p class="section-subtitle">
+              Every seat includes the complete 6-week live cohort. Limited seats available.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Standard Seat -->
+            <div class="price-card price-card-light">
+              <div>
+                <span class="seat-badge seat-badge-light">MOST CHOSEN</span>
+                <h3 class="seat-name">Standard Seat</h3>
+                <div class="seat-price-row tabular-nums">
+                  <span class="seat-price-old">₹3,999</span>
+                  <span class="seat-price-main">₹2,999</span>
+                </div>
+                <div class="seat-price-sub">One-time payment</div>
+                <p class="seat-summary">
+                  Full access to the 6-week live cohort and post-cohort monthly catch-ups.
+                </p>
+
+                <ul class="seat-list">
+                  <li>
+                    <span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                    <span>6 live Sunday workshops (9AM&ndash;12PM IST)</span>
+                  </li>
+                  <li>
+                    <span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                    <span>5 Wednesday evening check-ins (30 min each)</span>
+                  </li>
+                  <li>
+                    <span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                    <span>Live QnA &amp; hot seats (productivity, communication &amp; taste)</span>
+                  </li>
+                  <li>
+                    <span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                    <span>2 structured <span class="nowrap">Stress-Test</span> weeks (Weeks 3 &amp; 6)</span>
+                  </li>
+                  <li>
+                    <span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                    <span>Monthly 45-min Catch-Up &amp; Live QnA post-cohort*</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="seat-cta-wrap">
+                <button type="button" class="cta-seat-standard tabular-nums" data-open-checkout="standard">
+                  Reserve Standard Seat &mdash; ₹2,999
+                </button>
+              </div>
+            </div>
+
+            <!-- Priority Seat -->
+            <div class="price-card price-card-dark">
+              <div>
+                <span class="seat-badge seat-badge-dark">LIMITED 1-ON-1 SPOTS</span>
+                <h3 class="seat-name">Priority Seat</h3>
+                <div class="seat-price-row tabular-nums">
+                  <span class="seat-price-main">₹3,999</span>
+                </div>
+                <div class="seat-price-sub">One-time payment</div>
+                <p class="seat-summary">
+                  Everything in the Standard Seat, plus two private 45-minute 1-on-1 sessions during the 6 weeks for direct clarity on your mindset, habits, and creative direction.
+                </p>
+
+                <ul class="seat-list">
+                  <li>
+                    <span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                    <span>Everything in the Standard Seat</span>
+                  </li>
+                  <li>
+                    <span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                    <span>Two private 45-minute 1-on-1 sessions during the 6 weeks</span>
+                  </li>
+                  <li>
+                    <span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                    <span>Focused 1-on-1 clarity on mindset, habits, and creative direction</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="seat-cta-wrap">
+                <button type="button" class="cta-seat-priority tabular-nums" data-open-checkout="priority">
+                  Reserve Priority Seat &mdash; ₹3,999
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Table -->
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>What's Included</th>
+                  <th class="col-center tabular-nums">Standard (₹2,999)</th>
+                  <th class="col-center col-priority tabular-nums">Priority (₹3,999)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>6 Live Sunday Workshops (9AM&ndash;12PM IST)</td>
+                  <td class="col-center"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                  <td class="col-center col-priority"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                </tr>
+                <tr>
+                  <td>5 Wednesday Evening Check-Ins (30 min)</td>
+                  <td class="col-center"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                  <td class="col-center col-priority"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                </tr>
+                <tr>
+                  <td>2 Structured <span class="nowrap">Stress-Test</span> Weeks (Weeks 3 &amp; 6)</td>
+                  <td class="col-center"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                  <td class="col-center col-priority"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Live QnA &amp; Hot Seats (Productivity, Communication &amp; Taste)</td>
+                  <td class="col-center"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                  <td class="col-center col-priority"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                </tr>
+                <tr>
+                  <td>Monthly 45-Min Catch-Up &amp; Live QnA (Post-Cohort)*</td>
+                  <td class="col-center"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                  <td class="col-center col-priority"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                </tr>
+                <tr class="row-highlight">
+                  <td>Two Private 1-on-1 Sessions (45 min each)</td>
+                  <td class="col-center"><span class="dash-muted">&mdash;</span></td>
+                  <td class="col-center"><span class="check-circle"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="footnote">
+            *Complimentary for current cohorts; ongoing access terms may update in future cycles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. THE CCTRL STANDARD
+    ========================================================= -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section-head-center">
+          <div class="eyebrow">THE CCTRL STANDARD</div>
+          <h2 class="section-title">Straightforward from day one.</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature-card">
+            <span class="step-badge">01</span>
+            <h3 class="card-title">Pay Once. Zero Upsells.</h3>
+            <p class="card-desc">
+              One transparent fee covers the entire 6-week cohort. No hidden add-ons, no surprise charges, no mid-program pitches.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <span class="step-badge">02</span>
+            <h3 class="card-title">Built to Teach You to Fish</h3>
+            <p class="card-desc">
+              No software tutorials or copy-paste shortcuts. You build the creative mindset, judgment, and standards you can rely on independently.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <span class="step-badge">03</span>
+            <h3 class="card-title">Small Room. Real Accountability.</h3>
+            <p class="card-desc">
+              Seats are kept limited so every Sunday workshop, Wednesday Check-In, and QnA hot seat stays candid, focused, and useful.
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-quote-wrap">
+          <div class="editorial-quote">
+            <span class="editorial-quote-mark">A note before you wait</span>
+            <p class="editorial-quote-text">
+              &ldquo;Waiting for a quieter month rarely fixes a noisy work week. If your calendar feels packed right now, that is usually the exact signal to rebuild your standards.&rdquo;
+            </p>
+            <div class="editorial-quote-by">
+              <img src="/assets/hardik-portrait.jpg" alt="Hardik Tippannawar" class="editorial-quote-avatar" width="30" height="30" />
+              <span>Hardik Tippannawar &middot; Host, cctrl</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         11. FAQ ACCORDION
+    ========================================================= -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="faq-wrap">
+          <div class="section-head-center">
+            <div class="eyebrow">QUESTIONS</div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>When does the next cohort start and what is the live schedule?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                Starts 31 Jan. Six Sunday live workshops from 9:00 AM&ndash;12:00 PM IST, plus five 30-minute Wednesday evening check-ins across Weeks 1&ndash;5; exact Wednesday evening time is finalized with the group.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Who is this cohort built for?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                Graphic designers, motion graphics artists, video editors, web designers, UI/UX designers, copywriters, and creative professionals of any kind&mdash;whether full-time or freelance.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Is this a software tutorial or mindset cohort?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                It is strictly about mindset, creative judgment, communication, and working standards&mdash;not software tutorials or tool shortcuts. You learn how to think and operate at a higher bar independently.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>How do the Live QnA, Hot Seats, and <span class="nowrap">Stress-Test</span> weeks work?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                Each Sunday workshop pairs hands-on learning with live QnA and hot seats where you bring productivity, communication, or taste-development challenges for practical solutions. Weeks 3 and 6 stress-test what you built over the prior two weeks.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>What is the difference between the Standard and Priority seat?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                Both seats get the exact same 6-week live cohort, 5 Wednesday Check-Ins, and monthly 45-minute catch-ups. The Priority Seat adds two private 45-minute 1-on-1 sessions during the 6 weeks for direct personal clarity&mdash;nothing else.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>What happens after the 6 weeks end?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                You are invited to the 45-minute Monthly Catch-Up &amp; Live QnA sessions to keep your creative mindset, attitude, and standards sharp. Complimentary for current cohorts; ongoing access terms may update in future cycles.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         12. CLOSING DECISION BANNER ("STILL DECIDING?")
+    ========================================================= -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="decision-banner">
+          <!-- Left Column -->
+          <div>
+            <div class="decision-eyebrow">STILL DECIDING?</div>
+            <h2 class="decision-title">
+              Six Sundays to change how you work for the rest of your career.
+            </h2>
+            <p class="decision-copy">
+              No pre-recorded fluff, no software tutorials, and no filler. Just six structured weeks of live workshops, Wednesday check-ins, and <span class="nowrap">Stress-Test</span> sessions built to make creative control permanent.
+            </p>
+            <p class="decision-footnote">
+              *Monthly 45-minute Catch-Up &amp; QnA sessions are included complimentary for current cohorts.
+            </p>
+
+            <div class="countdown-block hidden" id="banner-countdown">
+              <div class="countdown-label">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Cohort starts 31 Jan</span>
+              </div>
+              <div class="countdown-grid">
+                <div class="cd-box"><div class="cd-num" data-cd="d">00</div><div class="cd-unit">Days</div></div>
+                <div class="cd-box"><div class="cd-num" data-cd="h">00</div><div class="cd-unit">Hours</div></div>
+                <div class="cd-box"><div class="cd-num" data-cd="m">00</div><div class="cd-unit">Min</div></div>
+                <div class="cd-box"><div class="cd-num" data-cd="s">00</div><div class="cd-unit">Sec</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: AT A GLANCE Card -->
+          <div class="glance-card">
+            <div class="glance-eyebrow">AT A GLANCE</div>
+
+            <ul class="glance-list">
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Starts 31 Jan &middot; Sundays 9AM&ndash;12PM IST</span>
+              </li>
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>5 Wednesday evening check-ins (30 min)</span>
+              </li>
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>2 <span class="nowrap">Stress-Test</span> weeks (Weeks 3 &amp; 6)</span>
+              </li>
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Monthly 45-min Catch-Up &amp; Live QnA*</span>
+              </li>
+            </ul>
+
+            <div class="glance-divider">
+              <div class="glance-price-wrap tabular-nums">
+                <span class="glance-price-old">₹3,999</span>
+                <span class="glance-price-now">₹2,999</span>
+              </div>
+              <span class="glance-pill">Limited Seats</span>
+            </div>
+
+            <a href="#pricing" class="cta-primary tabular-nums" style="width: 100%;">
+              Join the Cohort &mdash; ₹2,999
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       14. STATIC FOOTER (ZERO NAV LINKS)
+  ========================================================= -->
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-lockup">
+        <span class="brand-logo-badge"><img src="/assets/cctrl-logo.svg" alt="cctrl" class="brand-logo-sm" width="60" height="23" /></span>
+        <span>Creative Control Cohort &middot; cctrl.in/cohort</span>
+      </div>
+      <div>&copy; 2026 cctrl</div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       13. STICKY BOTTOM BAR
+  ========================================================= -->
+  <div id="sticky-bar" class="sticky-bar" aria-hidden="true">
+    <div class="container sticky-bar-inner">
+      <div class="sticky-left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div class="sticky-text">Creative Control Cohort &middot; Starts 31 Jan &middot; Limited Seats</div>
+      </div>
+      <a href="#pricing" class="cta-primary tabular-nums">Join the Cohort &mdash; ₹2,999</a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       15. INTERACTIVE 3-STEP CHECKOUT MODAL
+  ========================================================= -->
+  <div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <img src="/assets/cctrl-logo.svg" alt="cctrl" class="brand-logo-sm" width="60" height="23" />
+          <span id="modal-step-label">Seat Reservation</span>
+        </div>
+        <button type="button" class="modal-close" id="close-modal-btn" aria-label="Close modal">
+          <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- STEP 1: DETAILS & OPT-IN -->
+      <div id="step-1" class="modal-body">
+        <div class="seat-summary-bar">
+          <div>
+            <div id="modal-seat-title" class="seat-summary-title tabular-nums">Standard Seat &mdash; ₹2,999</div>
+            <div class="seat-summary-sub">Starts 31 Jan &middot; Sundays 9AM&ndash;12PM IST</div>
+          </div>
+          <span class="hero-pill">6 Weeks</span>
+        </div>
+
+        <h3 id="modal-heading" class="modal-title">Enter Your Details</h3>
+
+        <form id="checkout-form" class="form-stack" novalidate>
+          <div>
+            <label for="f-name" class="field-label">Full Name</label>
+            <input id="f-name" type="text" class="field-input" required placeholder="Your full name" />
+          </div>
+
+          <div>
+            <label for="f-email" class="field-label">Email Address</label>
+            <input id="f-email" type="email" class="field-input" required placeholder="you@domain.com" />
+          </div>
+
+          <div>
+            <label for="f-whatsapp" class="field-label">WhatsApp Number</label>
+            <div class="phone-group">
+              <span class="phone-prefix">+91</span>
+              <input id="f-whatsapp" type="tel" inputmode="numeric" maxlength="10" class="phone-input" required placeholder="9876543210" />
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="f-opt-email" type="checkbox" checked />
+            <span>Send me email reminders and session links</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input id="f-opt-wa" type="checkbox" checked />
+            <span>Send me WhatsApp reminders</span>
+          </label>
+
+          <div id="form-error" class="form-error hidden">
+            Please enter your full name, a valid email address, and a 10-digit WhatsApp number.
+          </div>
+
+          <button type="submit" id="pay-btn" class="cta-primary tabular-nums" style="width: 100%;">
+            Proceed to Pay ₹2,999
+          </button>
+
+          <p class="pay-note">UPI &middot; Cards &middot; Netbanking &middot; Powered by Razorpay</p>
+        </form>
+      </div>
+
+      <!-- STEP 2: PAYMENT VERIFICATION -->
+      <div id="step-2" class="processing-box hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3 class="modal-title">Payment Verified</h3>
+        <p class="section-subtitle">Confirming your seat for the 31 Jan cohort...</p>
+      </div>
+
+      <!-- STEP 3: WELCOME SCREEN -->
+      <div id="step-3" class="modal-body hidden">
+        <span class="confirmed-pill">
+          <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Payment Confirmed</span>
+        </span>
+
+        <h3 class="modal-title">Payment Confirmed. Welcome to the Cohort.</h3>
+
+        <div class="confirm-grid">
+          <div class="confirm-row">
+            <span style="color: var(--slate-500);">Seat Reference ID</span>
+            <strong id="c-ref" class="tabular-nums">CCTRL-0000</strong>
+          </div>
+          <div class="confirm-row">
+            <span style="color: var(--slate-500);">Selected Seat</span>
+            <strong id="c-seat">Standard Seat</strong>
+          </div>
+          <div class="confirm-row">
+            <span style="color: var(--slate-500);">Amount Paid</span>
+            <strong id="c-amount" class="tabular-nums">₹2,999</strong>
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <button type="button" id="wa-join-btn" class="cta-primary" style="width: 100%;">
+            <span>Join Cohort WhatsApp Announcement Group</span>
+            <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div id="wa-note" class="wa-note hidden">
+            Preview Mode: paste your WhatsApp Announcement Group invite URL into CONFIG.WHATSAPP_GROUP_URL to enable direct redirect.
+          </div>
+
+          <button type="button" id="ics-download-btn" class="ics-btn">
+            <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5V10.5M8 10.5L4.8 7.3M8 10.5L11.2 7.3M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Download 6-Week Calendar (.ics)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONFIG & INTERACTIVE SCRIPT
+  ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* Quick-Edit Configuration (leave external URLs empty until ready) */
+      const CONFIG = {
+        OFFER_TYPE: 'Cohort',
+        BATCH_TAB_ID: 'Cohort_01_Jan31',
+        STANDARD_PRICE: 2999,
+        PRIORITY_PRICE: 3999,
+        WHATSAPP_GROUP_URL: '',
+        APPS_SCRIPT_URL: '',
+        RAZORPAY_KEY_ID: '',
+        YOUTUBE_VIDEO_ID: '',
+        MP4_VIDEO_URL: '',
+        ICS_FIRST_SESSION_START_UTC: '20270131T033000Z', // Sunday, 31 Jan 2027, 9:00 AM IST
+        ICS_FIRST_SESSION_END_UTC: '20270131T063000Z',   // Sunday, 31 Jan 2027, 12:00 PM IST
+      };
+
+      const formatINR = (n) => '\u20B9' + Number(n).toLocaleString('en-IN');
+
+      /* 0. Live Countdown to CONFIG.ICS_FIRST_SESSION_START_UTC */
+      try {
+        const parseIcsUtc = (s) => {
+          const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(s || '');
+          if (!m) return NaN;
+          return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+        };
+        const targetMs = parseIcsUtc(CONFIG.ICS_FIRST_SESSION_START_UTC);
+        const topCd = document.getElementById('top-countdown');
+        const bannerCd = document.getElementById('banner-countdown');
+        const pad2 = (n) => String(n).padStart(2, '0');
+
+        const tickCountdown = () => {
+          const diff = targetMs - Date.now();
+          if (!Number.isFinite(targetMs) || diff <= 0) {
+            if (topCd) topCd.classList.add('hidden');
+            if (bannerCd) bannerCd.classList.add('hidden');
+            return false;
+          }
+          const totalSec = Math.floor(diff / 1000);
+          const d = Math.floor(totalSec / 86400);
+          const h = Math.floor((totalSec % 86400) / 3600);
+          const m = Math.floor((totalSec % 3600) / 60);
+          const s = totalSec % 60;
+
+          if (topCd) {
+            topCd.textContent = `${d}D ${pad2(h)}H ${pad2(m)}M ${pad2(s)}S`;
+            topCd.classList.remove('hidden');
+          }
+          if (bannerCd) {
+            bannerCd.classList.remove('hidden');
+            const set = (k, v) => {
+              const el = bannerCd.querySelector(`[data-cd="${k}"]`);
+              if (el) el.textContent = v;
+            };
+            set('d', pad2(d));
+            set('h', pad2(h));
+            set('m', pad2(m));
+            set('s', pad2(s));
+          }
+          return true;
+        };
+
+        if (tickCountdown()) {
+          const cdInterval = setInterval(() => {
+            if (!tickCountdown()) clearInterval(cdInterval);
+          }, 1000);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      /* 1. Hero Video Player */
+      try {
+        const playBtn = document.getElementById('play-video-btn');
+        const cover = document.getElementById('video-cover');
+        const mount = document.getElementById('video-mount');
+
+        if (playBtn && cover && mount) {
+          playBtn.addEventListener('click', () => {
+            cover.classList.add('hidden');
+            mount.classList.remove('hidden');
+
+            if (CONFIG.YOUTUBE_VIDEO_ID.trim()) {
+              const id = encodeURIComponent(CONFIG.YOUTUBE_VIDEO_ID.trim());
+              mount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Cohort Intro" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            } else if (CONFIG.MP4_VIDEO_URL.trim()) {
+              mount.innerHTML = `<video controls autoplay playsinline><source src="${CONFIG.MP4_VIDEO_URL.trim()}" type="video/mp4" /></video>`;
+            } else {
+              mount.innerHTML = `
+                <div class="video-preview-msg">
+                  <span class="video-preview-badge">Video Slot Ready</span>
+                  <p class="video-preview-text">Add a YouTube video ID to CONFIG.YOUTUBE_VIDEO_ID or an MP4 path to CONFIG.MP4_VIDEO_URL to play your intro video here.</p>
+                  <button type="button" class="video-back-btn" id="video-back-btn">Back to Cover</button>
+                </div>
+              `;
+              const backBtn = document.getElementById('video-back-btn');
+              if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                  mount.innerHTML = '';
+                  mount.classList.add('hidden');
+                  cover.classList.remove('hidden');
+                });
+              }
+            }
+          });
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      /* 2. Host Portrait Upload (Synced with Hero Avatar) */
+      try {
+        const dropzone = document.getElementById('host-photo-dropzone');
+        const fileInput = document.getElementById('host-photo-input');
+        const hostImg = document.getElementById('host-photo-img');
+        const hostPlaceholder = document.getElementById('host-photo-placeholder');
+        const heroImg = document.getElementById('hero-avatar-img');
+        const heroInitials = document.getElementById('hero-avatar-initials');
+
+        const applyPhoto = (src) => {
+          hostImg.src = src;
+          hostImg.classList.remove('hidden');
+          hostPlaceholder.classList.add('hidden');
+          heroImg.src = src;
+          heroImg.classList.remove('hidden');
+          heroInitials.classList.add('hidden');
+        };
+
+        const readFile = (file) => {
+          if (!file || !file.type.startsWith('image/')) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => applyPhoto(ev.target.result);
+          reader.readAsDataURL(file);
+        };
+
+        if (dropzone && fileInput) {
+          dropzone.addEventListener('click', () => fileInput.click());
+          fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) readFile(e.target.files[0]);
+          });
+          dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.style.borderColor = '#0F171A';
+          });
+          dropzone.addEventListener('dragleave', () => {
+            dropzone.style.borderColor = '';
+          });
+          dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.style.borderColor = '';
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
+          });
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      /* 3. FAQ Accordion */
+      try {
+        const items = document.querySelectorAll('#faq-list .faq-item');
+        items.forEach((item) => {
+          const btn = item.querySelector('.faq-trigger');
+          if (!btn) return;
+          btn.addEventListener('click', () => {
+            const willOpen = !item.classList.contains('is-open');
+            items.forEach((other) => {
+              other.classList.remove('is-open');
+              const b = other.querySelector('.faq-trigger');
+              if (b) b.setAttribute('aria-expanded', 'false');
+            });
+            if (willOpen) {
+              item.classList.add('is-open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+      } catch (e) {
+        console.error(e);
+      }
+
+      /* 4. Sticky Bottom Bar & 3-Step Checkout Modal */
+      try {
+        const stickyBar = document.getElementById('sticky-bar');
+        const heroSection = document.getElementById('hero-section');
+        const pricingSection = document.getElementById('pricing');
+        const footerSection = document.getElementById('site-footer');
+
+        const modal = document.getElementById('checkout-modal');
+        const closeBtn = document.getElementById('close-modal-btn');
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const step3 = document.getElementById('step-3');
+        const stepLabel = document.getElementById('modal-step-label');
+        const seatTitleEl = document.getElementById('modal-seat-title');
+        const payBtn = document.getElementById('pay-btn');
+        const form = document.getElementById('checkout-form');
+        const errorBox = document.getElementById('form-error');
+
+        const cRef = document.getElementById('c-ref');
+        const cSeat = document.getElementById('c-seat');
+        const cAmount = document.getElementById('c-amount');
+        const waBtn = document.getElementById('wa-join-btn');
+        const waNote = document.getElementById('wa-note');
+        const icsBtn = document.getElementById('ics-download-btn');
+
+        let currentTier = 'standard';
+        let modalOpen = false;
+        let seatRef = 'CCTRL-0000';
+
+        const syncSticky = () => {
+          if (!stickyBar || !heroSection || !pricingSection || !footerSection) return;
+          if (modalOpen) {
+            stickyBar.classList.remove('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'true');
+            return;
+          }
+          const hRect = heroSection.getBoundingClientRect();
+          const pRect = pricingSection.getBoundingClientRect();
+          const fRect = footerSection.getBoundingClientRect();
+
+          const pastHero = hRect.bottom < 80;
+          const pricingVisible = pRect.top < window.innerHeight * 0.85 && pRect.bottom > 100;
+          const footerVisible = fRect.top < window.innerHeight;
+
+          if (pastHero && !pricingVisible && !footerVisible) {
+            stickyBar.classList.add('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'false');
+          } else {
+            stickyBar.classList.remove('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'true');
+          }
+        };
+
+        window.addEventListener('scroll', syncSticky, { passive: true });
+        window.addEventListener('resize', syncSticky, { passive: true });
+
+        const openModal = (tier) => {
+          currentTier = tier === 'priority' ? 'priority' : 'standard';
+          const price = currentTier === 'priority' ? CONFIG.PRIORITY_PRICE : CONFIG.STANDARD_PRICE;
+          const label = currentTier === 'priority' ? 'Priority Seat' : 'Standard Seat';
+
+          seatTitleEl.textContent = `${label} \u2014 ${formatINR(price)}`;
+          payBtn.textContent = `Proceed to Pay ${formatINR(price)}`;
+          stepLabel.textContent = 'Seat Reservation';
+          errorBox.classList.add('hidden');
+          waNote.classList.add('hidden');
+
+          step1.classList.remove('hidden');
+          step2.classList.add('hidden');
+          step3.classList.add('hidden');
+
+          modalOpen = true;
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+          syncSticky();
+        };
+
+        const closeModal = () => {
+          modalOpen = false;
+          modal.classList.remove('is-open');
+          document.body.style.overflow = '';
+          syncSticky();
+        };
+
+        document.querySelectorAll('[data-open-checkout]').forEach((btn) => {
+          btn.addEventListener('click', () => openModal(btn.getAttribute('data-open-checkout')));
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modalOpen) closeModal();
+        });
+
+        const makeRef = (name, email) => {
+          const seed = (name + '|' + email + '|' + Date.now()).toLowerCase();
+          let hash = 0;
+          for (let i = 0; i < seed.length; i++) {
+            hash = (hash * 31 + seed.charCodeAt(i)) % 9000;
+          }
+          return 'CCTRL-' + String(1000 + Math.abs(hash)).slice(0, 4);
+        };
+
+        const showWelcome = (payload) => {
+          cRef.textContent = payload.seat_ref_id;
+          cSeat.textContent = payload.seat_tier === 'Priority' ? 'Priority Seat (2 x 45-Min 1-on-1s)' : 'Standard Seat';
+          cAmount.textContent = formatINR(payload.amount_inr);
+          step1.classList.add('hidden');
+          step2.classList.add('hidden');
+          step3.classList.remove('hidden');
+          stepLabel.textContent = 'Payment Confirmed';
+        };
+
+        const postLead = (payload) => {
+          if (!CONFIG.APPS_SCRIPT_URL.trim()) return;
+          fetch(CONFIG.APPS_SCRIPT_URL.trim(), {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          }).catch(() => {});
+        };
+
+        const loadRazorpay = () => new Promise((resolve, reject) => {
+          if (window.Razorpay) return resolve();
+          const s = document.createElement('script');
+          s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+          s.onload = resolve;
+          s.onerror = reject;
+          document.body.appendChild(s);
+        });
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('f-name').value.trim();
+          const email = document.getElementById('f-email').value.trim();
+          const phone = document.getElementById('f-whatsapp').value.replace(/\D/g, '');
+          const optEmail = document.getElementById('f-opt-email').checked;
+          const optWa = document.getElementById('f-opt-wa').checked;
+
+          if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.length !== 10) {
+            errorBox.classList.remove('hidden');
+            return;
+          }
+
+          errorBox.classList.add('hidden');
+          const amount = currentTier === 'priority' ? CONFIG.PRIORITY_PRICE : CONFIG.STANDARD_PRICE;
+          seatRef = makeRef(name, email);
+
+          const payload = {
+            source: 'website_form',
+            offer_type: CONFIG.OFFER_TYPE,
+            batch_tab_id: CONFIG.BATCH_TAB_ID,
+            seat_ref_id: seatRef,
+            name,
+            email,
+            whatsapp: '+91' + phone,
+            seat_tier: currentTier === 'priority' ? 'Priority' : 'Standard',
+            email_optin: optEmail,
+            whatsapp_optin: optWa,
+            amount_inr: amount,
+            payment_status: 'PENDING',
+          };
+
+          postLead(payload);
+
+          if (CONFIG.RAZORPAY_KEY_ID.trim()) {
+            try {
+              await loadRazorpay();
+              const rzp = new window.Razorpay({
+                key: CONFIG.RAZORPAY_KEY_ID.trim(),
+                amount: amount * 100,
+                currency: 'INR',
+                name: 'cctrl',
+                description: `Creative Control Cohort — ${currentTier === 'priority' ? 'Priority Seat' : 'Standard Seat'}`,
+                prefill: { name, email, contact: '+91' + phone },
+                notes: {
+                  seat_ref_id: seatRef,
+                  batch_tab_id: CONFIG.BATCH_TAB_ID,
+                  seat_tier: payload.seat_tier,
+                },
+                theme: { color: '#0F171A' },
+                handler: () => {
+                  step1.classList.add('hidden');
+                  step2.classList.remove('hidden');
+                  stepLabel.textContent = 'Verifying Payment';
+                  setTimeout(() => showWelcome(payload), 2000);
+                },
+              });
+              rzp.open();
+            } catch (err) {
+              errorBox.textContent = 'Unable to load Razorpay Checkout. Please try again.';
+              errorBox.classList.remove('hidden');
+            }
+          } else {
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+            stepLabel.textContent = 'Verifying Payment';
+            setTimeout(() => showWelcome(payload), 2000);
+          }
+        });
+
+        waBtn.addEventListener('click', () => {
+          if (CONFIG.WHATSAPP_GROUP_URL.trim()) {
+            window.open(CONFIG.WHATSAPP_GROUP_URL.trim(), '_blank', 'noopener,noreferrer');
+          } else {
+            waNote.classList.remove('hidden');
+          }
+        });
+
+        icsBtn.addEventListener('click', () => {
+          const now = new Date();
+          const pad = (v) => String(v).padStart(2, '0');
+          const stamp =
+            now.getUTCFullYear() +
+            pad(now.getUTCMonth() + 1) +
+            pad(now.getUTCDate()) + 'T' +
+            pad(now.getUTCHours()) +
+            pad(now.getUTCMinutes()) +
+            pad(now.getUTCSeconds()) + 'Z';
+
+          const ics = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//cctrl//Creative Control Cohort//EN',
+            'CALSCALE:GREGORIAN',
+            'BEGIN:VEVENT',
+            `UID:${seatRef}@cctrl.in`,
+            `DTSTAMP:${stamp}`,
+            `DTSTART:${CONFIG.ICS_FIRST_SESSION_START_UTC}`,
+            `DTEND:${CONFIG.ICS_FIRST_SESSION_END_UTC}`,
+            'RRULE:FREQ=WEEKLY;COUNT=6',
+            'SUMMARY:Creative Control Cohort — Sunday Live Workshop (cctrl)',
+            `DESCRIPTION:6-week live cohort (Sundays 9:00 AM - 12:00 PM IST + 5 Wednesday evening check-ins). Seat Reference: ${seatRef}.`,
+            'LOCATION:Live Room (Link shared in Cohort WhatsApp Announcement Group)',
+            'END:VEVENT',
+            'END:VCALENDAR',
+          ].join('\r\n');
+
+          const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.setAttribute('download', 'creative-control-cohort.ics');
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    })();
+  </script>
+</body>
+</html>

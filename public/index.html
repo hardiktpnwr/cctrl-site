@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cctrl &mdash; Creative control for working creatives</title>
+  <meta name="description" content="Creative control for working creatives. An independent creative practice led by Hardik Tippannawar." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --obsidian: #0F171A;
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-200: #E2E8F0;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--slate-50);
+      color: var(--obsidian);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .holding-card {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 18px 44px -20px rgba(15, 23, 26, 0.14);
+    }
+
+    @media (max-width: 480px) {
+      .holding-card {
+        padding: 40px 24px;
+      }
+    }
+
+    .holding-logo {
+      display: block;
+      height: 36px;
+      width: auto;
+      margin: 0 auto;
+      filter: grayscale(100%) contrast(1.6) brightness(0.18);
+    }
+
+    .holding-divider {
+      width: 40px;
+      height: 1px;
+      background-color: var(--slate-200);
+      margin: 28px auto;
+    }
+
+    .holding-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--obsidian);
+    }
+
+    .holding-copy {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+
+    .holding-footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+  </style>
+</head>
+<body>
+  <main class="holding-card">
+    <img src="/assets/cctrl-logo.svg" alt="cctrl" class="holding-logo" width="94" height="36" />
+
+    <div class="holding-divider" aria-hidden="true"></div>
+
+    <h1 class="holding-title">Creative control for working creatives.</h1>
+
+    <p class="holding-copy">
+      An independent creative practice and live learning studio led by Hardik Tippannawar.
+    </p>
+
+    <div class="holding-footer">
+      <span>cctrl.in</span>
+      <span>&copy; 2026 cctrl</span>
+    </div>
+  </main>
+</body>
+</html>

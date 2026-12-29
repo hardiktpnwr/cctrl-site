@@ -1,0 +1,3108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Control Workshop &mdash; CCtrl</title>
+  <meta name="description" content="A 3-hour live Sunday workshop built to change how you think, work, and handle clients. No tutorials, no AI shortcuts, no band-aid solutions." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --obsidian: #0F171A;
+      --obsidian-card: #162126;
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --lime: #A3E635;
+      --lime-bright: #B7F34D;
+      --lime-wash: #D9F99D;
+      --lime-tint: #ECFCCB;
+      --lime-whisper: #F7FEE7;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--white);
+      color: var(--obsidian);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--obsidian);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    svg {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    .hidden { display: none !important; }
+    .nowrap { white-space: nowrap; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding-left: 32px; padding-right: 32px; }
+    }
+
+    .section {
+      padding-top: 68px;
+      padding-bottom: 68px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    @media (min-width: 768px) {
+      .section { padding-top: 84px; padding-bottom: 84px; }
+    }
+
+    .section-compact {
+      padding-top: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .bg-white { background-color: var(--white); }
+    .bg-slate { background-color: var(--slate-50); }
+
+    .bg-obsidian {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 82% 16%, rgba(163, 230, 53, 0.14) 0%, rgba(15, 23, 26, 0) 48%),
+                  var(--obsidian);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .section-title {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--obsidian);
+      text-wrap: balance;
+    }
+
+    @media (min-width: 640px) { .section-title { font-size: 38px; } }
+    .section-title-white { color: var(--white); }
+    .title-accent-lime { color: var(--lime); }
+
+    .section-subtitle {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+
+    @media (min-width: 640px) { .section-subtitle { font-size: 16px; } }
+    .section-subtitle-dark { color: rgba(255, 255, 255, 0.78); }
+
+    .section-head { max-width: 680px; }
+
+    .section-head-center {
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .h1-mark {
+      background: linear-gradient(transparent 64%, var(--lime-tint) 64%);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      padding: 0 2px;
+    }
+
+    .price-strike {
+      text-decoration: line-through;
+      color: var(--slate-500);
+      margin-right: 5px;
+      font-weight: 600;
+    }
+
+    .price-strike-dark {
+      text-decoration: line-through;
+      color: rgba(255, 255, 255, 0.5);
+      margin-right: 8px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .price-strong {
+      color: var(--obsidian);
+      font-weight: 800;
+    }
+
+    /* Borderless Electric Lime Primary CTA */
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #B7F34D 0%, #A3E635 100%);
+      color: #0F171A;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(163, 230, 53, 0.36);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(163, 230, 53, 0.5);
+    }
+
+    .cta-primary:active { transform: translateY(0); }
+
+    .cta-micro-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .icon-12 { width: 12px; height: 12px; }
+    .icon-14 { width: 14px; height: 14px; }
+    .icon-18 { width: 18px; height: 18px; }
+    .icon-20 { width: 20px; height: 20px; }
+    .icon-22 { width: 22px; height: 22px; }
+
+    /* Top Announcement Bar */
+    .announce-bar {
+      background-color: var(--obsidian);
+      color: var(--white);
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+
+    .announce-inner {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 100%;
+    }
+
+    .announce-lead {
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .announce-text {
+      color: rgba(255, 255, 255, 0.88);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .announce-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: rgba(163, 230, 53, 0.14);
+      color: var(--lime-wash);
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 639px) {
+      .announce-bar { font-size: 11px; padding: 8px 12px; }
+      .announce-text-desktop { display: none; }
+    }
+
+    /* Sticky Top Utility Bar */
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .utility-bar-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo { display: block; height: 29px; width: auto; flex-shrink: 0; }
+    .brand-logo-sm { display: block; height: 23px; width: auto; flex-shrink: 0; }
+
+    .brand-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background-color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .brand-divider {
+      display: none;
+      width: 1px;
+      height: 16px;
+      background-color: var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      display: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .brand-divider { display: inline-block; }
+      .brand-name { display: inline-block; }
+    }
+
+    .utility-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+
+    .utility-meta {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 900px) { .utility-meta { display: inline-block; } }
+
+    @media (max-width: 480px) {
+      .utility-bar .cta-primary { font-size: 13px; padding: 11px 16px; }
+      .utility-bar .brand-logo { height: 25px; }
+    }
+
+    /* Split Hero */
+    .hero-section {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding-top: 32px;
+      padding-bottom: 56px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-section { padding-top: 52px; padding-bottom: 76px; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 1.12fr 0.88fr; gap: 48px; }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero-h1 {
+      margin-top: 16px;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--obsidian);
+      text-wrap: balance;
+    }
+
+    @media (min-width: 640px) { .hero-h1 { font-size: 46px; } }
+    @media (min-width: 1024px) { .hero-h1 { font-size: 52px; } }
+
+    .hero-sub {
+      margin-top: 14px;
+      font-size: 15.5px;
+      color: var(--slate-600);
+      line-height: 1.6;
+      max-width: 540px;
+    }
+
+    @media (min-width: 640px) { .hero-sub { font-size: 17px; } }
+
+    .hero-info-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    @media (min-width: 560px) { .hero-info-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .hero-info-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+
+    .hero-info-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .hero-info-value {
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+      line-height: 1.35;
+    }
+
+    .hero-host-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .hero-host-text { font-size: 13.5px; color: var(--slate-600); line-height: 1.4; }
+    .hero-host-text strong { color: var(--obsidian); font-weight: 700; }
+
+    .hero-cta-row {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .hero-cta-row { flex-direction: row; align-items: center; gap: 16px; }
+    }
+
+    .hero-price-note {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      text-align: center;
+    }
+
+    @media (min-width: 560px) { .hero-price-note { text-align: left; } }
+
+    .qualify-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--obsidian);
+      background: transparent;
+      border: none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* High-Conversion Stakes Strip */
+    .stakes-strip {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-width: 560px;
+    }
+
+    @media (min-width: 560px) {
+      .stakes-strip { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    }
+
+    .stake-tile {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-left: 3px solid var(--lime);
+    }
+
+    .stake-top { font-size: 12.5px; font-weight: 800; color: var(--obsidian); line-height: 1.25; }
+    .stake-sub { margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--slate-500); line-height: 1.3; }
+
+    /* Composite Video + Single Open Date Strip (FOMO — No Next Session Mention) */
+    .hero-media-card {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 22px 48px -18px rgba(15, 23, 26, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .hero-media-card { padding: 10px; border-radius: 20px; }
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: 14px;
+      background-color: var(--obsidian);
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .video-frame {
+        height: 54svh;
+        max-height: 440px;
+        width: auto;
+        aspect-ratio: 9 / 16;
+        max-width: 76vw;
+        margin: 0 auto;
+      }
+    }
+
+    .video-cover {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 82% 18%, rgba(163, 230, 53, 0.16) 0%, rgba(15, 23, 26, 0) 52%),
+                  linear-gradient(180deg, #162126 0%, #0F171A 100%);
+    }
+
+    .video-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .video-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .video-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #B7F34D 0%, #A3E635 100%);
+      color: var(--obsidian);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(163, 230, 53, 0.45);
+      transition: transform 180ms ease;
+    }
+
+    .play-btn:hover { transform: scale(1.06); }
+    .video-headline { font-size: 15.5px; font-weight: 700; color: var(--white); }
+
+    .video-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .video-mount { position: absolute; inset: 0; z-index: 5; background-color: var(--obsidian); }
+    .video-mount iframe, .video-mount video { width: 100%; height: 100%; border: 0; display: block; }
+
+    .video-preview-msg {
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      gap: 12px;
+    }
+
+    .video-preview-badge {
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background-color: var(--lime);
+      color: var(--obsidian);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .video-preview-text { font-size: 13px; color: rgba(255, 255, 255, 0.84); max-width: 260px; line-height: 1.5; }
+
+    .video-back-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero-date-strip { margin-top: 10px; }
+
+    .date-chip-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background-color: var(--white);
+      border: 1.5px solid var(--obsidian);
+      cursor: pointer;
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+
+    .date-chip-btn:hover { background-color: var(--lime-whisper); transform: translateY(-1px); }
+
+    .date-chip-left { text-align: left; }
+    .date-chip-main { font-size: 14px; font-weight: 800; color: var(--obsidian); line-height: 1.2; }
+    .date-chip-sub { font-size: 11.5px; font-weight: 600; color: var(--slate-500); margin-top: 2px; }
+
+    .date-chip-status {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { margin-top: 36px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+    .grid-3 { margin-top: 36px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+
+    .outcome-card {
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-card {
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-card .card-title { margin-top: 16px; }
+    .card-title { font-size: 17px; font-weight: 800; color: var(--obsidian); line-height: 1.3; }
+    .card-desc { margin-top: 6px; font-size: 14px; color: var(--slate-600); line-height: 1.55; }
+    .centered-cta-wrap { margin-top: 40px; text-align: center; }
+
+    /* Plain 10-Year-Old Clear Takeaway Stack */
+    .leverage-stack {
+      margin: 36px auto 0;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .leverage-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 6px 18px -12px rgba(15, 23, 26, 0.12);
+    }
+
+    .leverage-text { font-size: 15.5px; font-weight: 700; color: var(--obsidian); line-height: 1.4; }
+
+    /* Before / After Comparison */
+    .ba-wrap {
+      position: relative;
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) { .ba-wrap { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
+    .ba-card { border-radius: 20px; padding: 28px 24px; background-color: var(--white); display: flex; flex-direction: column; }
+    @media (min-width: 640px) { .ba-card { padding: 32px; } }
+    .ba-card-before { border: 1px solid var(--slate-200); }
+    .ba-card-after { border: 2px solid var(--obsidian); box-shadow: 0 18px 40px -18px rgba(15, 23, 26, 0.22); padding-top: 36px; }
+    @media (min-width: 768px) { .ba-card-after { padding-top: 32px; } }
+
+    .ba-vs-badge {
+      position: relative;
+      z-index: 3;
+      width: 48px;
+      height: 48px;
+      margin: -12px auto -18px;
+      border-radius: 9999px;
+      background-color: var(--obsidian);
+      color: var(--lime);
+      border: 3px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: 0 8px 20px rgba(15, 23, 26, 0.25);
+    }
+
+    @media (min-width: 768px) {
+      .ba-vs-badge { position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); }
+    }
+
+    .ba-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--slate-200); }
+    .ba-title { font-size: 19px; font-weight: 800; color: var(--obsidian); letter-spacing: -0.015em; }
+    .ba-chip { padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .ba-chip-muted { background-color: var(--slate-100); color: var(--slate-500); }
+    .ba-chip-lime { background-color: var(--lime-tint); color: var(--obsidian); }
+    .ba-list { list-style: none; margin-top: 8px; display: flex; flex-direction: column; }
+
+    .ba-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--slate-100);
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.5;
+    }
+
+    .ba-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .ba-card-after .ba-list li { color: var(--obsidian); font-weight: 600; }
+
+    .ba-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ba-icon-no { background-color: var(--slate-100); color: var(--slate-500); }
+    .ba-icon-yes { background-color: var(--lime-tint); color: var(--obsidian); }
+
+    /* Discipline Pills + Fit Split */
+    .discipline-grid { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .discipline-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 18px;
+      border-radius: 9999px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .discipline-pill-highlight { background-color: var(--lime-tint); border-color: var(--lime-wash); }
+
+    .fit-grid { margin-top: 32px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .fit-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+    .fit-card { padding: 24px; border-radius: 16px; border: 1px solid var(--slate-200); background-color: var(--white); }
+    .fit-card-yes { background-color: var(--lime-whisper); border-color: var(--lime-wash); }
+    .fit-card-no { background-color: var(--slate-50); }
+    .fit-title { font-size: 15px; font-weight: 800; color: var(--obsidian); margin-bottom: 14px; }
+    .fit-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .fit-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--slate-600); line-height: 1.45; }
+    .fit-card-yes .fit-list li { color: var(--obsidian); font-weight: 600; }
+
+    .ai-clarify-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      font-size: 13.5px;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    .ai-clarify-note strong { color: var(--obsidian); }
+
+    /* Full-Width Obsidian Session Summary Card (No 3-Part Breakdown) */
+    .summary-feature {
+      margin-top: 36px;
+      padding: 32px 24px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 88% 12%, rgba(163, 230, 53, 0.14) 0%, rgba(15, 23, 26, 0) 48%),
+                  var(--obsidian);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 20px 44px -18px rgba(15, 23, 26, 0.34);
+    }
+
+    @media (min-width: 640px) { .summary-feature { padding: 38px 36px; } }
+
+    @media (min-width: 900px) {
+      .summary-feature {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 36px;
+        padding: 42px 44px;
+      }
+    }
+
+    .summary-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); }
+    .summary-title { margin-top: 8px; font-size: 24px; font-weight: 800; line-height: 1.2; color: var(--white); }
+    @media (min-width: 640px) { .summary-title { font-size: 28px; } }
+    .summary-copy { margin-top: 10px; font-size: 14.5px; color: rgba(255, 255, 255, 0.78); line-height: 1.6; max-width: 520px; }
+
+    .summary-pillars {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) { .summary-pillars { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+
+    .summary-pillar {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background-color: var(--obsidian-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .summary-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background-color: rgba(163, 230, 53, 0.14);
+      color: var(--lime);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .summary-pillar-title { font-size: 13.5px; font-weight: 800; color: var(--white); line-height: 1.25; }
+    .summary-pillar-sub { margin-top: 2px; font-size: 12px; color: rgba(255, 255, 255, 0.65); line-height: 1.35; }
+
+    .summary-action-box {
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--obsidian-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .summary-stat-val { font-size: 15.5px; font-weight: 800; color: var(--white); line-height: 1.2; }
+    .summary-stat-lbl { margin-top: 2px; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.58); }
+
+    /* Obsidian Contrast Callout: 3 "NO"s 40% smaller, what IS inside 20% bigger */
+    .contrast-callout {
+      margin-top: 40px;
+      padding: 40px 24px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 86% 14%, rgba(163, 230, 53, 0.16) 0%, rgba(15, 23, 26, 0) 52%),
+                  var(--obsidian);
+      color: var(--white);
+      text-align: center;
+    }
+
+    @media (min-width: 640px) { .contrast-callout { padding: 48px 40px; } }
+
+    .contrast-no-line {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.62);
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 640px) {
+      .contrast-no-line { font-size: 14px; }
+    }
+
+    .contrast-no-sep {
+      margin: 0 8px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .contrast-title {
+      margin: 14px auto 0;
+      max-width: 780px;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      text-wrap: balance;
+    }
+
+    @media (min-width: 640px) { .contrast-title { font-size: 40px; } }
+    .contrast-accent { color: var(--lime); }
+
+    /* Compact Host + Brand Logo Marquee */
+    .host-compact-card {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .host-compact-card { flex-direction: row; align-items: center; gap: 22px; padding: 22px 26px; }
+    }
+
+    .host-compact-photo {
+      width: 80px;
+      height: 80px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    .host-compact-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .host-compact-name { margin-top: 2px; font-size: 18px; font-weight: 800; color: var(--obsidian); line-height: 1.25; }
+    .host-compact-meta { font-size: 12.5px; font-weight: 600; color: var(--slate-500); margin-top: 1px; }
+    .host-compact-bio { margin-top: 8px; font-size: 13.5px; color: var(--slate-600); line-height: 1.5; }
+
+    .logo-marquee-wrap { max-width: 780px; margin: 20px auto 0; }
+
+    .logo-marquee-label {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      margin-bottom: 10px;
+    }
+
+    .logo-marquee-viewport {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 6px 0;
+      mask-image: linear-gradient(to right, transparent, #0F171A 10%, #0F171A 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #0F171A 10%, #0F171A 90%, transparent);
+    }
+
+    .logo-marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .logo-marquee-viewport:hover .logo-marquee-track { animation-play-state: paused; }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; }
+      .logo-slot-dup { display: none; }
+    }
+
+    .brand-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      min-width: 112px;
+      padding: 0 16px;
+      border-radius: 8px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-slot img { max-height: 22px; width: auto; opacity: 0.72; filter: grayscale(100%); }
+
+    /* Single-Date FOMO Card (Zero Next Session Mention) */
+    .single-date-wrap {
+      margin: 34px auto 0;
+      max-width: 520px;
+    }
+
+    .date-card-open {
+      padding: 28px;
+      border-radius: 20px;
+      background-color: var(--white);
+      border: 2px solid var(--obsidian);
+      box-shadow: 0 18px 36px -20px rgba(15, 23, 26, 0.25);
+      text-align: center;
+    }
+
+    .date-card-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .date-card-title { font-size: 28px; font-weight: 800; color: var(--obsidian); line-height: 1.15; margin-top: 14px; }
+    .date-card-sub { font-size: 14.5px; color: var(--slate-600); margin-top: 8px; margin-bottom: 22px; line-height: 1.5; }
+
+    /* Dark Obsidian Promise Stack */
+    .promise-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(163, 230, 53, 0.45);
+      background-color: rgba(163, 230, 53, 0.08);
+      color: var(--lime-wash);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .promise-stack {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 36px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .promise-card {
+      padding: 26px 28px;
+      border-radius: 16px;
+      background-color: var(--obsidian-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .promise-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: rgba(163, 230, 53, 0.12);
+      color: var(--lime);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .promise-title { font-size: 18px; font-weight: 800; color: var(--white); line-height: 1.3; }
+    .promise-desc { margin-top: 6px; font-size: 14px; color: rgba(255, 255, 255, 0.78); line-height: 1.55; }
+
+    /* Standalone Editorial Statement (No Quote Attribution) */
+    .statement-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .statement-line {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      color: var(--obsidian);
+      text-wrap: balance;
+    }
+
+    @media (min-width: 640px) { .statement-line { font-size: 26px; } }
+
+    /* FAQ Accordion */
+    .faq-wrap { max-width: 780px; margin: 0 auto; }
+    .faq-list { margin-top: 36px; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background-color: var(--white); border: 1px solid var(--slate-200); border-radius: 14px; overflow: hidden; }
+    .faq-item.is-open { border-color: var(--obsidian); }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 18px 22px;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .faq-chevron { color: var(--slate-600); transition: transform 200ms ease; }
+    .faq-item.is-open .faq-chevron { transform: rotate(180deg); color: var(--obsidian); }
+    .faq-body { display: none; padding: 0 22px 18px; font-size: 14px; color: var(--slate-600); line-height: 1.65; }
+    .faq-item.is-open .faq-body { display: block; }
+
+    /* Closing Decision Banner ("Still deciding?" thinner font weight 600) */
+    .decision-banner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 88% 12%, rgba(163, 230, 53, 0.14) 0%, rgba(15, 23, 26, 0) 48%),
+                  var(--obsidian);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) { .decision-banner { padding: 44px 40px; } }
+
+    @media (min-width: 900px) {
+      .decision-banner { grid-template-columns: 1.15fr 0.85fr; gap: 44px; padding: 52px 48px; }
+    }
+
+    .decision-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); }
+
+    .decision-title {
+      margin-top: 12px;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-wrap: balance;
+    }
+
+    @media (min-width: 640px) { .decision-title { font-size: 38px; } }
+    .decision-copy { margin-top: 14px; font-size: 15px; color: rgba(255, 255, 255, 0.8); line-height: 1.65; max-width: 520px; }
+
+    .skills-tray {
+      margin-top: 22px;
+      background-color: var(--white);
+      border-radius: 14px;
+      padding: 16px 18px;
+      color: var(--obsidian);
+    }
+
+    .skills-tray-label { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate-500); margin-bottom: 10px; }
+    .skills-pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .countdown-block { margin-top: 22px; }
+
+    .countdown-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lime-wash);
+      margin-bottom: 10px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--lime);
+      flex-shrink: 0;
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(58px, 72px)); gap: 8px; }
+
+    .cd-box {
+      padding: 10px 6px;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+    }
+
+    .cd-num { font-size: 20px; font-weight: 800; color: var(--white); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .cd-unit { margin-top: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.58); }
+
+    .glance-card {
+      background-color: var(--obsidian-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    .glance-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); }
+    .glance-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 11px; }
+
+    .glance-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.35;
+    }
+
+    .glance-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: rgba(163, 230, 53, 0.16);
+      color: var(--lime);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .glance-divider {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .glance-price-wrap { display: flex; align-items: baseline; }
+    .glance-price-now { font-size: 26px; font-weight: 800; color: var(--white); line-height: 1; }
+
+    .glance-pill {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background-color: rgba(163, 230, 53, 0.16);
+      color: var(--lime-wash);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Floating Glassmorphic Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--slate-200);
+      box-shadow: 0 -10px 30px -12px rgba(15, 23, 26, 0.18);
+      transform: translateY(140%);
+      transition: transform 240ms ease;
+      pointer-events: none;
+    }
+
+    .sticky-bar.is-visible { transform: translateY(0); pointer-events: auto; }
+    .sticky-bar-inner { padding: 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .sticky-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .sticky-text { font-size: 12.5px; font-weight: 700; color: var(--obsidian); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sticky-bar .cta-primary { width: 100%; }
+
+    @media (min-width: 768px) {
+      .sticky-bar {
+        left: 50%;
+        right: auto;
+        bottom: 18px;
+        width: min(820px, calc(100% - 40px));
+        border: 1px solid var(--slate-200);
+        border-radius: 18px;
+        box-shadow: 0 18px 42px -14px rgba(15, 23, 26, 0.25);
+        transform: translate(-50%, 160%);
+      }
+      .sticky-bar.is-visible { transform: translate(-50%, 0); }
+      .sticky-bar-inner { flex-direction: row; justify-content: space-between; padding: 10px 12px 10px 20px; }
+      .sticky-text { font-size: 13.5px; }
+      .sticky-bar .cta-primary { width: auto; }
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--obsidian);
+      color: rgba(255, 255, 255, 0.78);
+      padding-top: 32px;
+      padding-bottom: 108px;
+    }
+
+    @media (min-width: 768px) { .site-footer { padding-bottom: 92px; } }
+    .footer-inner { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; } }
+
+    /* Modal: "Do I qualify?" -> "You qualify" -> Exact 3-Field Form */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 23, 26, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 470px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 26, 0.45);
+    }
+
+    .modal-head {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head-left { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--obsidian); }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background-color: var(--white);
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-body { padding: 24px 22px; }
+
+    .seat-summary-bar {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .seat-summary-title { font-size: 14px; font-weight: 800; color: var(--obsidian); }
+    .seat-summary-sub { font-size: 12px; color: var(--slate-500); margin-top: 2px; }
+    .modal-title { font-size: 20px; font-weight: 800; color: var(--obsidian); line-height: 1.25; }
+    .modal-sub { margin-top: 6px; font-size: 13.5px; color: var(--slate-600); line-height: 1.5; }
+
+    .qual-list { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+    .qual-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+
+    .qual-q { font-size: 13px; font-weight: 700; color: var(--obsidian); line-height: 1.4; margin-bottom: 9px; }
+    .qual-choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .qual-btn {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-600);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qual-btn.is-selected {
+      background-color: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--lime);
+    }
+
+    .qual-feedback {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background-color: var(--slate-100);
+      color: var(--obsidian);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .qualify-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .form-stack { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .field-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--obsidian); margin-bottom: 6px; }
+
+    .field-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background-color: var(--white);
+      color: var(--obsidian);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field-input:focus { border-color: var(--obsidian); }
+    .phone-group { display: flex; align-items: stretch; }
+
+    .phone-prefix {
+      padding: 11px 12px;
+      border: 1px solid var(--slate-200);
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      background-color: var(--slate-50);
+      color: var(--slate-600);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .phone-input {
+      flex: 1;
+      padding: 11px 13px;
+      border: 1px solid var(--slate-200);
+      border-radius: 0 8px 8px 0;
+      background-color: var(--white);
+      color: var(--obsidian);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .phone-input:focus { border-color: var(--obsidian); }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--slate-600);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .checkbox-row input { margin-top: 3px; accent-color: var(--obsidian); width: 15px; height: 15px; }
+
+    .form-error {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--slate-100);
+      color: var(--obsidian);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .pay-note { font-size: 11.5px; color: var(--slate-500); text-align: center; }
+
+    .processing-box {
+      padding: 44px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      border: 3px solid var(--slate-200);
+      border-top-color: var(--lime);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .confirm-grid {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .confirm-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .confirm-actions { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+    .ics-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 12px;
+      background-color: var(--white);
+      color: var(--obsidian);
+      border: 1px solid var(--slate-200);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ics-btn:hover { background-color: var(--slate-50); }
+
+    .wa-note {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--lime-whisper);
+      border: 1px solid var(--lime-wash);
+      font-size: 12px;
+      color: var(--obsidian);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP OBSIDIAN ANNOUNCEMENT BAR -->
+  <div class="announce-bar" id="announce-bar">
+    <div class="announce-inner">
+      <span class="announce-lead">Sun, 10 Jan</span>
+      <span class="announce-text announce-text-desktop">&middot; 3-Hour Live Workshop &middot; Limited Seats</span>
+      <span class="announce-timer hidden" id="top-countdown" aria-live="off"></span>
+    </div>
+  </div>
+
+  <!-- STICKY TOP UTILITY BAR -->
+  <header class="utility-bar">
+    <div class="container utility-bar-inner">
+      <div class="brand-lockup">
+        <img src="/assets/cctrl-logo.svg" alt="CCtrl" class="brand-logo" width="76" height="29" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">Creative Control Workshop</span>
+      </div>
+
+      <div class="utility-right">
+        <span class="utility-meta tabular-nums">Sun, 10 Jan &middot; <span class="price-strike">₹299</span><span class="price-strong">Free</span></span>
+        <button type="button" class="cta-primary" data-open-modal>Book Your Free Seat</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. SPLIT HERO -->
+    <section id="hero-section" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>3-Hour Live Workshop &middot; Sun, 10 Jan</span>
+            </span>
+
+            <h1 class="hero-h1">Take Back <span class="h1-mark">Control</span> of Your Creative Work.</h1>
+
+            <p class="hero-sub">
+              Three focused hours on Sunday to stop repeating the same exhausting work week and rebuild how you think, decide, and lead your work.
+            </p>
+
+            <div class="hero-info-grid">
+              <div class="hero-info-box">
+                <div class="hero-info-label">SESSION DATE</div>
+                <div class="hero-info-value">Sun, 10 Jan &middot; 9 AM to 12 noon IST</div>
+              </div>
+              <div class="hero-info-box">
+                <div class="hero-info-label">FORMAT</div>
+                <div class="hero-info-value">Interactive Live Session (Includes QnA)</div>
+              </div>
+              <div class="hero-info-box">
+                <div class="hero-info-label">DURATION</div>
+                <div class="hero-info-value">3 Hours &middot; Live Online</div>
+              </div>
+              <div class="hero-info-box">
+                <div class="hero-info-label">ENTRY</div>
+                <div class="hero-info-value tabular-nums"><span class="price-strike">₹299</span><span class="price-strong">Free</span> &middot; Limited Seats</div>
+              </div>
+            </div>
+
+            <div class="hero-host-row">
+              <div class="hero-avatar">
+                <img src="/assets/hardik-portrait.jpg" alt="Hardik Tippannawar" width="40" height="40" />
+              </div>
+              <p class="hero-host-text">
+                Hosted by <strong>Hardik Tippannawar</strong> &middot; Multidisciplinary Creative &middot; 8+ Years Experience
+              </p>
+            </div>
+
+            <div class="hero-cta-row">
+              <button type="button" class="cta-primary" data-open-modal>Book Your Free Seat</button>
+              <div class="hero-price-note tabular-nums">
+                <span class="price-strike">₹299</span>
+                <span class="price-strong">Free</span> &middot; <button type="button" class="qualify-link" data-open-modal>Do I qualify?</button>
+              </div>
+            </div>
+
+            <div class="stakes-strip">
+              <div class="stake-tile">
+                <div class="stake-top">No Band-Aids</div>
+                <div class="stake-sub">Real systems that last</div>
+              </div>
+              <div class="stake-tile">
+                <div class="stake-top">Live Hot Seat</div>
+                <div class="stake-sub">Mock client &amp; manager calls</div>
+              </div>
+              <div class="stake-tile">
+                <div class="stake-top">Limited Room</div>
+                <div class="stake-sub">Only open seats count</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Composite Video (No Date) + Single Open Sunday Strip -->
+          <div class="hero-media-card">
+            <div class="video-frame" id="hero-video-frame">
+              <div class="video-cover" id="video-cover">
+                <div class="video-top-row">
+                  <span class="video-tag">02:30</span>
+                  <span class="brand-logo-badge"><img src="/assets/cctrl-logo.svg" alt="CCtrl" class="brand-logo-sm" width="60" height="23" /></span>
+                </div>
+
+                <div class="video-center">
+                  <button type="button" class="play-btn" id="play-video-btn" aria-label="Play: What is this workshop about?">
+                    <svg class="icon-22" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+                    </svg>
+                  </button>
+                  <div class="video-headline">What is this workshop about?</div>
+                </div>
+
+                <div class="video-footer">
+                  <span>Hardik Tippannawar</span>
+                  <span>2&ndash;3 Min Watch</span>
+                </div>
+              </div>
+
+              <div class="video-mount hidden" id="video-mount"></div>
+            </div>
+
+            <div class="hero-date-strip">
+              <button type="button" class="date-chip-btn" data-open-modal>
+                <div class="date-chip-left">
+                  <div class="date-chip-main">Sun, 10 Jan</div>
+                  <div class="date-chip-sub">9 AM to 12 noon IST &middot; Limited seats</div>
+                </div>
+                <span class="date-chip-status">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>Open</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE REALITY (DIRECTLY ADDRESSING "YOU") -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">THE REALITY</div>
+          <h2 class="section-title">What is draining you every single week.</h2>
+          <p class="section-subtitle">
+            You do not have a talent problem. You keep running into the same four walls.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" />
+                <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Busy Days, Flat Output</h3>
+              <p class="card-desc">
+                Your hours disappear into pings and rush work while your best ideas wait.
+              </p>
+            </div>
+          </div>
+
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L14.6 9.4L21 12L14.6 14.6L12 21L9.4 14.6L3 12L9.4 9.4L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Guesswork Over Taste</h3>
+              <p class="card-desc">
+                You copy trends because you are unsure how to trust and defend your own eye.
+              </p>
+            </div>
+          </div>
+
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L4.5 6.5V12C4.5 16.4 7.7 20.2 12 21.3C16.3 20.2 19.5 16.4 19.5 12V6.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Endless Revision Loops</h3>
+              <p class="card-desc">
+                You keep getting dragged into back-and-forth edits that drain your energy.
+              </p>
+            </div>
+          </div>
+
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L9 12L13 15L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M15 7H20V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Taking Orders, Not Leading</h3>
+              <p class="card-desc">
+                You end up following instructions instead of guiding the project forward.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="centered-cta-wrap">
+          <button type="button" class="cta-primary" data-open-modal>Book Your Free Seat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WHAT YOU WALK AWAY WITH (PLAIN, SHORT, FULL-CONFIDENCE) -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section-head-center">
+          <div class="eyebrow">WHAT YOU WALK AWAY WITH</div>
+          <h2 class="section-title">Leave with a <span class="h1-mark">clear plan</span> that changes how you work.</h2>
+          <p class="section-subtitle">
+            Four things you will take straight back to your desk on Monday morning.
+          </p>
+        </div>
+
+        <div class="leverage-stack">
+          <div class="leverage-item">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" />
+                <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <p class="leverage-text">You will know exactly what keeps slowing you down.</p>
+          </div>
+
+          <div class="leverage-item">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L14.6 9.4L21 12L14.6 14.6L12 21L9.4 14.6L3 12L9.4 9.4L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <p class="leverage-text">You will know how to judge your own work with confidence.</p>
+          </div>
+
+          <div class="leverage-item">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4.5 6H19.5V15.5H10L6 19V15.5H4.5V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <p class="leverage-text">You will handle tough client calls without losing your cool.</p>
+          </div>
+
+          <div class="leverage-item">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L4.5 6.5V12C4.5 16.4 7.7 20.2 12 21.3C16.3 20.2 19.5 16.4 19.5 12V6.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <p class="leverage-text">You will set simple rules that protect your best hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BEFORE / AFTER COMPARISON -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="section-head-center">
+          <div class="eyebrow">BEFORE &amp; AFTER</div>
+          <h2 class="section-title">Stop using small fixes for a big problem.</h2>
+          <p class="section-subtitle">
+            See what changes when you stop reacting and start leading your work.
+          </p>
+        </div>
+
+        <div class="ba-wrap">
+          <div class="ba-card ba-card-before">
+            <div class="ba-head">
+              <h3 class="ba-title">Right now</h3>
+              <span class="ba-chip ba-chip-muted">Stuck</span>
+            </div>
+            <ul class="ba-list">
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Chasing new apps and hacks hoping your work gets better</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Making tiny tweaks while staying stuck in the same week</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Blaming clients or managers for nonstop friction</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Looking for a quick reply to survive tomorrow's call</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ba-vs-badge" aria-hidden="true">VS</div>
+
+          <div class="ba-card ba-card-after">
+            <div class="ba-head">
+              <h3 class="ba-title">After Sunday</h3>
+              <span class="ba-chip ba-chip-lime">In Control</span>
+            </div>
+            <ul class="ba-list">
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You rely on sharp judgment instead of chasing trends</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You build clear standards that actually hold under pressure</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You lead meetings with calm, confident answers</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You think clearly on every project that comes next</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="centered-cta-wrap">
+          <button type="button" class="cta-primary" data-open-modal>Book Your Free Seat</button>
+          <p class="cta-micro-note tabular-nums"><span class="price-strike">₹299</span><span class="price-strong">Free</span> &middot; Limited seats</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHO IT'S FOR -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">WHO IT'S FOR</div>
+          <h2 class="section-title">Built for you if you make creative work for a living.</h2>
+        </div>
+
+        <div class="discipline-grid">
+          <span class="discipline-pill">Graphic Designers</span>
+          <span class="discipline-pill">Motion Graphics Artists</span>
+          <span class="discipline-pill">Video Editors</span>
+          <span class="discipline-pill">Web Designers</span>
+          <span class="discipline-pill">UI/UX Designers</span>
+          <span class="discipline-pill">Copywriters</span>
+          <span class="discipline-pill discipline-pill-highlight">Creative Professionals of Any Kind</span>
+        </div>
+
+        <div class="fit-grid">
+          <div class="fit-card fit-card-yes">
+            <h3 class="fit-title">This workshop works for you if</h3>
+            <ul class="fit-list">
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You know you need a real mindset shift to make a bigger leap.</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You want a system and change that lasts&mdash;not band-aid fixes.</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You can show up live for 3 hours and stay fully locked in.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="fit-card fit-card-no">
+            <h3 class="fit-title">This workshop is not for you if</h3>
+            <ul class="fit-list">
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>You believe an AI tool is the answer to all your problems.</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>You only want tutorials, hacks, or copy-paste templates.</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>You would rather blame clients than change how you handle them.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="ai-clarify-note">
+          <strong>On AI tools:</strong> Using AI is not off-limits. Useful tools have a place in your workflow&mdash;but they will not transform you as a creative on their own.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. HOW IT WORKS + 3-PART STRUCTURE + SCALED CONTRAST CALLOUT -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">HOW IT WORKS</div>
+          <h2 class="section-title">Three hours built to change how you work.</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" />
+                <path d="M12 8V12L14.8 13.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3 class="card-title">Spot What Blocks You</h3>
+            <p class="card-desc">
+              See the exact habits keeping your work stuck at the same level.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" stroke-width="2" />
+                <path d="M8 3V6.5M16 3V6.5M3.5 10H20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3 class="card-title">Live Hot Seat</h3>
+            <p class="card-desc">
+              Watch mock meetings and feedback sessions unfold live in real time.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4.5 6H19.5V15.5H10L6 19V15.5H4.5V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3 class="card-title">Big-Picture QnA</h3>
+            <p class="card-desc">
+              Get answers you can reuse across every project, not one-off fixes.
+            </p>
+          </div>
+        </div>
+
+        <!-- Full-Width Session Summary Panel (No 3-Part Breakdown) -->
+        <div class="summary-feature">
+          <div>
+            <div class="summary-eyebrow">SESSION SUMMARY</div>
+            <h3 class="summary-title">Creative Control Workshop</h3>
+            <p class="summary-copy">
+              Three focused hours on Sunday designed to shift how you think, decide, and carry yourself in every room&mdash;without scripts or fluff.
+            </p>
+
+            <div class="summary-pillars">
+              <div class="summary-pillar">
+                <span class="summary-icon">
+                  <svg class="icon-18" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="summary-pillar-title">3 Hours, Uninterrupted</div>
+                  <div class="summary-pillar-sub">9 AM to 12 noon IST &middot; Live online</div>
+                </div>
+              </div>
+
+              <div class="summary-pillar">
+                <span class="summary-icon">
+                  <svg class="icon-18" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M13 3L5 14H12L11 21L19 10H12L13 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="summary-pillar-title">Mock Meetings, Live</div>
+                  <div class="summary-pillar-sub">See sharper calls under pressure</div>
+                </div>
+              </div>
+
+              <div class="summary-pillar">
+                <span class="summary-icon">
+                  <svg class="icon-18" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3L14.6 9.4L21 12L14.6 14.6L12 21L9.4 14.6L3 12L9.4 9.4L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="summary-pillar-title">Answers That Last</div>
+                  <div class="summary-pillar-sub">Reusable thinking across projects</div>
+                </div>
+              </div>
+
+              <div class="summary-pillar">
+                <span class="summary-icon">
+                  <svg class="icon-18" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="9" cy="8.5" r="3" stroke="currentColor" stroke-width="2" />
+                    <path d="M4 18.5C4 15.8 6.2 14 9 14C11.8 14 14 15.8 14 18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="16.5" cy="9.5" r="2.2" stroke="currentColor" stroke-width="2" />
+                    <path d="M16 14.3C18.2 14.5 20 16.1 20 18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="summary-pillar-title">Limited Sunday Room</div>
+                  <div class="summary-pillar-sub">Capped seats &middot; Kept focused</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-action-box">
+            <div class="summary-stats">
+              <div>
+                <div class="summary-stat-val">3 Hours</div>
+                <div class="summary-stat-lbl">Live Online</div>
+              </div>
+              <div>
+                <div class="summary-stat-val">Sun, 10 Jan</div>
+                <div class="summary-stat-lbl">9 AM to 12 noon IST</div>
+              </div>
+              <div>
+                <div class="summary-stat-val tabular-nums"><span class="price-strike-dark" style="font-size:13px;">₹299</span>Free</div>
+                <div class="summary-stat-lbl">Limited Seats</div>
+              </div>
+              <div>
+                <div class="summary-stat-val">Interactive</div>
+                <div class="summary-stat-lbl">Includes Live QnA</div>
+              </div>
+            </div>
+            <button type="button" class="cta-primary" style="width: 100%;" data-open-modal>
+              Book Your Free Seat
+            </button>
+          </div>
+        </div>
+
+        <!-- Scaled Contrast Callout: 3 "NO"s 40% smaller, what IS inside 20% bigger -->
+        <div class="contrast-callout">
+          <div class="contrast-no-line">
+            No tutorials<span class="contrast-no-sep">&middot;</span>No AI shortcuts<span class="contrast-no-sep">&middot;</span>No band-aid solutions
+          </div>
+          <h3 class="contrast-title">
+            Three hours of real mindset shift, live mock meetings, and <span class="contrast-accent">standards that stick.</span>
+          </h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COMPACT HOST + BRANDS I'VE WORKED WITH MARQUEE -->
+    <section class="section-compact bg-white">
+      <div class="container">
+        <div class="host-compact-card">
+          <div class="host-compact-photo">
+            <img src="/assets/hardik-portrait.jpg" alt="Hardik Tippannawar" width="80" height="80" />
+          </div>
+          <div>
+            <div class="eyebrow">YOUR HOST</div>
+            <h3 class="host-compact-name">Hardik Tippannawar</h3>
+            <div class="host-compact-meta">Multidisciplinary Creative &middot; Indian &amp; International Clients &middot; Teams Led</div>
+            <p class="host-compact-bio">
+              Years of experience across client work and mentoring teams&mdash;hosted so you skip the slow trial-and-error phase and fix how you work now.
+            </p>
+          </div>
+        </div>
+
+        <div class="logo-marquee-wrap">
+          <div class="logo-marquee-label">Brands I've Worked With</div>
+          <div class="logo-marquee-viewport">
+            <div class="logo-marquee-track">
+              <!-- Swap each text slot with a monochrome logo image once brand assets are ready -->
+              <span class="brand-slot">Brand 01</span>
+              <span class="brand-slot">Brand 02</span>
+              <span class="brand-slot">Brand 03</span>
+              <span class="brand-slot">Brand 04</span>
+              <span class="brand-slot">Brand 05</span>
+              <span class="brand-slot">Brand 06</span>
+              <span class="brand-slot">Brand 07</span>
+              <span class="brand-slot">Brand 08</span>
+              <span class="brand-slot logo-slot-dup" aria-hidden="true">Brand 01</span>
+              <span class="brand-slot logo-slot-dup" aria-hidden="true">Brand 02</span>
+              <span class="brand-slot logo-slot-dup" aria-hidden="true">Brand 03</span>
+              <span class="brand-slot logo-slot-dup" aria-hidden="true">Brand 04</span>
+              <span class="brand-slot logo-slot-dup" aria-hidden="true">Brand 05</span>
+              <span class="brand-slot logo-slot-dup" aria-hidden="true">Brand 06</span>
+              <span class="brand-slot logo-slot-dup" aria-hidden="true">Brand 07</span>
+              <span class="brand-slot logo-slot-dup" aria-hidden="true">Brand 08</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FOMO SINGLE DATE CARD (NO NEXT SESSION MENTION) -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="section-head-center">
+          <div class="eyebrow">ONE LIVE ROOM</div>
+          <h2 class="section-title">Reserve your seat for Sunday.</h2>
+          <p class="section-subtitle">
+            Seats are capped so every hot seat and question gets real attention.
+          </p>
+        </div>
+
+        <div class="single-date-wrap">
+          <div class="date-card-open">
+            <span class="date-card-label">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Open Now</span>
+            </span>
+            <div class="date-card-title">Sun, 10 Jan</div>
+            <p class="date-card-sub tabular-nums">
+              9 AM to 12 noon IST &middot; 3 Hours Live &middot; <span class="price-strike">₹299</span><span class="price-strong">Free</span>
+            </p>
+            <button type="button" class="cta-primary" style="width: 100%;" data-open-modal>
+              Book Your Free Seat
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. DARK OBSIDIAN "THE CCTRL STANDARD" -->
+    <section class="section bg-obsidian">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="promise-pill">No BS by design</span>
+          <h2 class="section-title section-title-white" style="margin-top: 16px;">The CCtrl <span class="title-accent-lime">Standard</span></h2>
+          <p class="section-subtitle section-subtitle-dark">
+            Built to deliver real change, not another forgotten webinar.
+          </p>
+        </div>
+
+        <div class="promise-stack">
+          <div class="promise-card">
+            <span class="promise-icon">01</span>
+            <div>
+              <h3 class="promise-title">Built for Transformation</h3>
+              <p class="promise-desc">
+                Useful tips matter&mdash;band-aid fixes do not. Every minute focuses on lasting change in how you work.
+              </p>
+            </div>
+          </div>
+
+          <div class="promise-card">
+            <span class="promise-icon">02</span>
+            <div>
+              <h3 class="promise-title">Action Over Theory</h3>
+              <p class="promise-desc">
+                Watch mock client meetings and live feedback sessions so you see the shift work under pressure.
+              </p>
+            </div>
+          </div>
+
+          <div class="promise-card">
+            <span class="promise-icon">03</span>
+            <div>
+              <h3 class="promise-title">Independent Thinking</h3>
+              <p class="promise-desc">
+                Leave able to solve problems on your own across every role, team, or client that comes next.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. STANDALONE EDITORIAL LINE (NO QUOTE ATTRIBUTION) -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="statement-wrap">
+          <p class="statement-line">
+            Small tweaks feel safe because they never force you to think differently. Change your mindset and your standards, or next year looks just like this one&mdash;only busier.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ ACCORDION -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="faq-wrap">
+          <div class="section-head-center">
+            <div class="eyebrow">QUESTIONS</div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>Why is this workshop free?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                The ticket value is ₹299 and seats are currently free if you qualify. Show up live, do the work, and leave with a real shift in how you run your creative career.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Who is this workshop for?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                You, if you create for a living and know you need a real mindset shift instead of band-aid fixes&mdash;whether you work full-time or freelance.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Will you cover tutorials or AI shortcuts?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                No. Useful AI tools have a place in your workflow, but they will not fix your career on their own. These 3 hours focus strictly on mindset, attitude, and standards that last.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>What will I get out of the live QnA?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                You get clear answers on how to think, grow, and carry yourself across every project you take on&mdash;reusable principles that hold up long after Sunday, not a quick line for a single email.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>What happens in the Live Hot Seat?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                Volunteers step into mock client meetings and feedback sessions so everyone watches real judgment, framing, and confidence play out live.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. CLOSING DECISION BANNER ("STILL DECIDING?" THINNER WEIGHT 600) -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="decision-banner">
+          <div>
+            <div class="decision-eyebrow">BEFORE YOU CLOSE THIS TAB</div>
+            <h2 class="decision-title">
+              Still deciding? Here's the full picture.
+            </h2>
+            <p class="decision-copy">
+              Three focused hours this Sunday. No tutorials, no AI shortcuts, no band-aid fixes. Just the mindset shift, mock meetings, and standards that change how you work.
+            </p>
+
+            <div class="skills-tray">
+              <div class="skills-tray-label">What you'll sharpen</div>
+              <div class="skills-pill-row">
+                <span class="skill-chip">Daily Focus</span>
+                <span class="skill-chip">Creative Taste</span>
+                <span class="skill-chip">Clear Decisions</span>
+                <span class="skill-chip">Client Calls</span>
+                <span class="skill-chip">Self-Review</span>
+                <span class="skill-chip">Higher Standards</span>
+              </div>
+            </div>
+
+            <div class="countdown-block hidden" id="banner-countdown">
+              <div class="countdown-label">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Closes before Sun, 10 Jan</span>
+              </div>
+              <div class="countdown-grid">
+                <div class="cd-box"><div class="cd-num" data-cd="d">00</div><div class="cd-unit">Days</div></div>
+                <div class="cd-box"><div class="cd-num" data-cd="h">00</div><div class="cd-unit">Hours</div></div>
+                <div class="cd-box"><div class="cd-num" data-cd="m">00</div><div class="cd-unit">Min</div></div>
+                <div class="cd-box"><div class="cd-num" data-cd="s">00</div><div class="cd-unit">Sec</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glance-card">
+            <div class="glance-eyebrow">AT A GLANCE</div>
+
+            <ul class="glance-list">
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Sun, 10 Jan &middot; 9 AM to 12 noon IST</span>
+              </li>
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>3-hour interactive live session (includes QnA)</span>
+              </li>
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Live hot-seat mock meetings &amp; feedback</span>
+              </li>
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>No tutorials, AI shortcuts, or band-aid fixes</span>
+              </li>
+            </ul>
+
+            <div class="glance-divider">
+              <div class="glance-price-wrap tabular-nums">
+                <span class="price-strike-dark">₹299</span>
+                <span class="glance-price-now">Free</span>
+              </div>
+              <span class="glance-pill">Limited Seats</span>
+            </div>
+
+            <button type="button" class="cta-primary" style="width: 100%;" data-open-modal>
+              Book Your Free Seat
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-lockup">
+        <span class="brand-logo-badge"><img src="/assets/cctrl-logo.svg" alt="CCtrl" class="brand-logo-sm" width="60" height="23" /></span>
+        <span>Creative Control Workshop &middot; cctrl.in/workshop</span>
+      </div>
+      <div>&copy; 2026 CCtrl</div>
+    </div>
+  </footer>
+
+  <!-- FLOATING GLASSMORPHIC STICKY BAR -->
+  <div id="sticky-bar" class="sticky-bar" aria-hidden="true">
+    <div class="sticky-bar-inner">
+      <div class="sticky-left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div class="sticky-text tabular-nums">Sun, 10 Jan &middot; 3 Hours &middot; <span class="price-strike">₹299</span><span class="price-strong">Free</span></div>
+      </div>
+      <button type="button" class="cta-primary" data-open-modal>Book Your Free Seat</button>
+    </div>
+  </div>
+
+  <!-- MODAL: "DO I QUALIFY?" -> "YOU QUALIFY" -> EXACT 3-FIELD FORM -->
+  <div id="register-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <img src="/assets/cctrl-logo.svg" alt="CCtrl" class="brand-logo-sm" width="60" height="23" />
+          <span id="modal-step-label">Do I qualify?</span>
+        </div>
+        <button type="button" class="modal-close" id="close-modal-btn" aria-label="Close modal">
+          <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- STEP 0: "DO I QUALIFY?" -->
+      <div id="step-qual" class="modal-body">
+        <div class="seat-summary-bar">
+          <div>
+            <div class="seat-summary-title tabular-nums">Sun, 10 Jan &middot; <span class="price-strike">₹299</span><span class="price-strong">Free</span></div>
+            <div class="seat-summary-sub">3 Hours Live &middot; 9 AM to 12 noon IST</div>
+          </div>
+          <span class="hero-pill">Limited Seats</span>
+        </div>
+
+        <h3 id="modal-heading" class="modal-title">Do I qualify?</h3>
+        <p class="modal-sub">Seats are limited. A few quick questions to make sure this session is right for you.</p>
+
+        <div class="qual-list">
+          <div class="qual-item" data-qual-q="1">
+            <div class="qual-q">1. Do you start with a strong idea, only to watch a client or manager water it down until it barely resembles what you pitched?</div>
+            <div class="qual-choices">
+              <button type="button" class="qual-btn" data-val="yes">Yes</button>
+              <button type="button" class="qual-btn" data-val="no">No</button>
+            </div>
+          </div>
+
+          <div class="qual-item" data-qual-q="2">
+            <div class="qual-q">2. Do tight deadlines keep forcing you to play it safe instead of taking real creative risks you would stand behind?</div>
+            <div class="qual-choices">
+              <button type="button" class="qual-btn" data-val="yes">Yes</button>
+              <button type="button" class="qual-btn" data-val="no">No</button>
+            </div>
+          </div>
+
+          <div class="qual-item" data-qual-q="3">
+            <div class="qual-q">3. Do vague briefs and feedback leave you feeling unheard&mdash;like you are guessing instead of being trusted for your eye?</div>
+            <div class="qual-choices">
+              <button type="button" class="qual-btn" data-val="yes">Yes</button>
+              <button type="button" class="qual-btn" data-val="no">No</button>
+            </div>
+          </div>
+
+          <div class="qual-item" data-qual-q="4">
+            <div class="qual-q">4. Are shifting briefs and endless revision rounds draining your energy before the week is even halfway done?</div>
+            <div class="qual-choices">
+              <button type="button" class="qual-btn" data-val="yes">Yes</button>
+              <button type="button" class="qual-btn" data-val="no">No</button>
+            </div>
+          </div>
+
+          <div class="qual-item" data-qual-q="5">
+            <div class="qual-q">5. Do you realize quick fixes will not solve this&mdash;that real change takes patience, commitment, accountability, and a genuine mindset shift?</div>
+            <div class="qual-choices">
+              <button type="button" class="qual-btn" data-val="yes">Yes</button>
+              <button type="button" class="qual-btn" data-val="no">No</button>
+            </div>
+          </div>
+
+          <div class="qual-item" data-qual-q="6">
+            <div class="qual-q">6. Are you ready to give yourself one focused Sunday morning (9 AM to 12 noon) to break this loop and start steering your own work?</div>
+            <div class="qual-choices">
+              <button type="button" class="qual-btn" data-val="yes">Yes</button>
+              <button type="button" class="qual-btn" data-val="no">No</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="qual-feedback" class="qual-feedback hidden"></div>
+
+        <button type="button" id="qual-continue-btn" class="cta-primary" style="width: 100%; margin-top: 18px;">
+          Check If I Qualify
+        </button>
+      </div>
+
+      <!-- STEP 0B: REVIEW SPINNER -->
+      <div id="step-qual-check" class="processing-box hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3 class="modal-title">Checking Your Answers</h3>
+        <p class="section-subtitle">One moment...</p>
+      </div>
+
+      <!-- STEP 1: "YOU QUALIFY" + EXACT SPEC FORM -->
+      <div id="step-1" class="modal-body hidden">
+        <span class="qualify-badge">
+          <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>You Qualify</span>
+        </span>
+
+        <h3 class="modal-title">You qualify for a free seat.</h3>
+        <p class="modal-sub tabular-nums">
+          Ticket value <span class="price-strike">₹299</span><span class="price-strong">Free</span> &middot; Sun, 10 Jan (9 AM to 12 noon IST).
+        </p>
+
+        <form id="register-form" class="form-stack" novalidate>
+          <div>
+            <label for="f-name" class="field-label">Full Name</label>
+            <input id="f-name" type="text" class="field-input" required placeholder="Your full name" />
+          </div>
+
+          <div>
+            <label for="f-email" class="field-label">Email Address</label>
+            <input id="f-email" type="email" class="field-input" required placeholder="you@domain.com" />
+          </div>
+
+          <div>
+            <label for="f-whatsapp" class="field-label">WhatsApp Number</label>
+            <div class="phone-group">
+              <span class="phone-prefix">+91</span>
+              <input id="f-whatsapp" type="tel" inputmode="numeric" maxlength="10" class="phone-input" required placeholder="9876543210" />
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="f-opt-email" type="checkbox" checked />
+            <span>Send me email reminders and links</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input id="f-opt-wa" type="checkbox" checked />
+            <span>Send me WhatsApp reminders</span>
+          </label>
+
+          <div id="form-error" class="form-error hidden">
+            Please enter your full name, a valid email address, and a 10-digit WhatsApp number.
+          </div>
+
+          <button type="submit" class="cta-primary" style="width: 100%;">Book Your Free Seat</button>
+          <p class="pay-note">Live link shared before Sunday 9 AM IST</p>
+        </form>
+      </div>
+
+      <!-- STEP 2: CONFIRMING -->
+      <div id="step-2" class="processing-box hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3 class="modal-title">Reserving Your Seat</h3>
+        <p class="section-subtitle">Locking in your spot for Sun, 10 Jan...</p>
+      </div>
+
+      <!-- STEP 3: CONFIRMED -->
+      <div id="step-3" class="modal-body hidden">
+        <span class="qualify-badge">
+          <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Seat Confirmed</span>
+        </span>
+
+        <h3 class="modal-title">You're In. See You Sunday.</h3>
+
+        <div class="confirm-grid">
+          <div class="confirm-row">
+            <span style="color: var(--slate-500);">Seat Reference ID</span>
+            <strong id="c-ref" class="tabular-nums">CCTRL-WS-0000</strong>
+          </div>
+          <div class="confirm-row">
+            <span style="color: var(--slate-500);">Session</span>
+            <strong>Sun, 10 Jan &middot; 9 AM to 12 noon IST</strong>
+          </div>
+          <div class="confirm-row">
+            <span style="color: var(--slate-500);">Price</span>
+            <strong class="tabular-nums"><span class="price-strike">₹299</span><span class="price-strong">Free</span></strong>
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <button type="button" id="wa-join-btn" class="cta-primary" style="width: 100%;">
+            <span>Join Workshop WhatsApp Group</span>
+            <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div id="wa-note" class="wa-note hidden">
+            Preview Mode: paste your WhatsApp group invite URL into CONFIG.WHATSAPP_GROUP_URL to enable direct redirect.
+          </div>
+
+          <button type="button" id="ics-download-btn" class="ics-btn">
+            <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.5V10.5M8 10.5L4.8 7.3M8 10.5L11.2 7.3M2.5 13.5H13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Add 3-Hour Session to Calendar (.ics)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CONFIG = {
+        OFFER_TYPE: 'Workshop',
+        BATCH_TAB_ID: 'WS_01_Jan10', // Sunday, 10 Jan 2027 (every workshop runs on a Sunday)
+        PRICE_INR: 0,
+        LIST_PRICE_INR: 299,
+        APPS_SCRIPT_URL: '',
+        RAZORPAY_KEY_ID: '', // only used when PRICE_INR > 0
+        WHATSAPP_GROUP_URL: '',
+        YOUTUBE_VIDEO_ID: '',
+        MP4_VIDEO_URL: '',
+        ICS_SESSION_START_UTC: '20270110T033000Z', // Sunday, 10 Jan 2027, 9 AM IST
+        ICS_SESSION_END_UTC: '20270110T063000Z',   // Sunday, 10 Jan 2027, 12 noon IST (3 hours)
+      };
+
+      /* Live Countdown to CONFIG.ICS_SESSION_START_UTC */
+      try {
+        const parseIcsUtc = (s) => {
+          const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/.exec(s || '');
+          if (!m) return NaN;
+          return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+        };
+        const targetMs = parseIcsUtc(CONFIG.ICS_SESSION_START_UTC);
+        const topCd = document.getElementById('top-countdown');
+        const bannerCd = document.getElementById('banner-countdown');
+        const pad2 = (n) => String(n).padStart(2, '0');
+
+        const tickCountdown = () => {
+          const diff = targetMs - Date.now();
+          if (!Number.isFinite(targetMs) || diff <= 0) {
+            if (topCd) topCd.classList.add('hidden');
+            if (bannerCd) bannerCd.classList.add('hidden');
+            return false;
+          }
+          const totalSec = Math.floor(diff / 1000);
+          const d = Math.floor(totalSec / 86400);
+          const h = Math.floor((totalSec % 86400) / 3600);
+          const m = Math.floor((totalSec % 3600) / 60);
+          const s = totalSec % 60;
+
+          if (topCd) {
+            topCd.textContent = `${d}D ${pad2(h)}H ${pad2(m)}M ${pad2(s)}S`;
+            topCd.classList.remove('hidden');
+          }
+          if (bannerCd) {
+            bannerCd.classList.remove('hidden');
+            const set = (k, v) => {
+              const el = bannerCd.querySelector(`[data-cd="${k}"]`);
+              if (el) el.textContent = v;
+            };
+            set('d', pad2(d));
+            set('h', pad2(h));
+            set('m', pad2(m));
+            set('s', pad2(s));
+          }
+          return true;
+        };
+
+        if (tickCountdown()) {
+          const cdInterval = setInterval(() => {
+            if (!tickCountdown()) clearInterval(cdInterval);
+          }, 1000);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      /* Video Player */
+      try {
+        const playBtn = document.getElementById('play-video-btn');
+        const cover = document.getElementById('video-cover');
+        const mount = document.getElementById('video-mount');
+
+        if (playBtn && cover && mount) {
+          playBtn.addEventListener('click', () => {
+            cover.classList.add('hidden');
+            mount.classList.remove('hidden');
+
+            if (CONFIG.YOUTUBE_VIDEO_ID.trim()) {
+              const id = encodeURIComponent(CONFIG.YOUTUBE_VIDEO_ID.trim());
+              mount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="What is this workshop about?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            } else if (CONFIG.MP4_VIDEO_URL.trim()) {
+              mount.innerHTML = `<video controls autoplay playsinline><source src="${CONFIG.MP4_VIDEO_URL.trim()}" type="video/mp4" /></video>`;
+            } else {
+              mount.innerHTML = `
+                <div class="video-preview-msg">
+                  <span class="video-preview-badge">Video Slot Ready</span>
+                  <p class="video-preview-text">Add a 2&ndash;3 minute overview video ID to CONFIG.YOUTUBE_VIDEO_ID or an MP4 path to CONFIG.MP4_VIDEO_URL.</p>
+                  <button type="button" class="video-back-btn" id="video-back-btn">Back to Cover</button>
+                </div>
+              `;
+              const backBtn = document.getElementById('video-back-btn');
+              if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                  mount.innerHTML = '';
+                  mount.classList.add('hidden');
+                  cover.classList.remove('hidden');
+                });
+              }
+            }
+          });
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      /* FAQ Accordion */
+      try {
+        const items = document.querySelectorAll('#faq-list .faq-item');
+        items.forEach((item) => {
+          const btn = item.querySelector('.faq-trigger');
+          if (!btn) return;
+          btn.addEventListener('click', () => {
+            const willOpen = !item.classList.contains('is-open');
+            items.forEach((other) => {
+              other.classList.remove('is-open');
+              const b = other.querySelector('.faq-trigger');
+              if (b) b.setAttribute('aria-expanded', 'false');
+            });
+            if (willOpen) {
+              item.classList.add('is-open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+      } catch (e) {
+        console.error(e);
+      }
+
+      /* Sticky Bar + "Do I qualify?" Modal Flow */
+      try {
+        const stickyBar = document.getElementById('sticky-bar');
+        const heroSection = document.getElementById('hero-section');
+        const footerSection = document.getElementById('site-footer');
+
+        const modal = document.getElementById('register-modal');
+        const closeBtn = document.getElementById('close-modal-btn');
+        const stepQual = document.getElementById('step-qual');
+        const stepQualCheck = document.getElementById('step-qual-check');
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const step3 = document.getElementById('step-3');
+        const stepLabel = document.getElementById('modal-step-label');
+        const qualFeedback = document.getElementById('qual-feedback');
+        const qualContinueBtn = document.getElementById('qual-continue-btn');
+
+        const form = document.getElementById('register-form');
+        const errorBox = document.getElementById('form-error');
+        const cRef = document.getElementById('c-ref');
+        const waBtn = document.getElementById('wa-join-btn');
+        const waNote = document.getElementById('wa-note');
+        const icsBtn = document.getElementById('ics-download-btn');
+
+        let modalOpen = false;
+        let seatRef = 'CCTRL-WS-0000';
+        const qualAnswers = { '1': '', '2': '', '3': '', '4': '', '5': '', '6': '' };
+
+        const syncSticky = () => {
+          if (!stickyBar || !heroSection || !footerSection) return;
+          if (modalOpen) {
+            stickyBar.classList.remove('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'true');
+            return;
+          }
+          const hRect = heroSection.getBoundingClientRect();
+          const fRect = footerSection.getBoundingClientRect();
+          const pastHero = hRect.bottom < 80;
+          const footerVisible = fRect.top < window.innerHeight;
+
+          if (pastHero && !footerVisible) {
+            stickyBar.classList.add('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'false');
+          } else {
+            stickyBar.classList.remove('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'true');
+          }
+        };
+
+        window.addEventListener('scroll', syncSticky, { passive: true });
+        window.addEventListener('resize', syncSticky, { passive: true });
+
+        const hideAllSteps = () => {
+          stepQual.classList.add('hidden');
+          stepQualCheck.classList.add('hidden');
+          step1.classList.add('hidden');
+          step2.classList.add('hidden');
+          step3.classList.add('hidden');
+        };
+
+        const openModal = () => {
+          hideAllSteps();
+          stepQual.classList.remove('hidden');
+          stepLabel.textContent = 'Do I qualify?';
+          qualFeedback.classList.add('hidden');
+          qualFeedback.textContent = '';
+          errorBox.classList.add('hidden');
+          waNote.classList.add('hidden');
+          modalOpen = true;
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+          syncSticky();
+        };
+
+        const closeModal = () => {
+          modalOpen = false;
+          modal.classList.remove('is-open');
+          document.body.style.overflow = '';
+          syncSticky();
+        };
+
+        document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+          btn.addEventListener('click', openModal);
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modalOpen) closeModal();
+        });
+
+        document.querySelectorAll('.qual-item').forEach((item) => {
+          const qKey = item.getAttribute('data-qual-q');
+          const buttons = item.querySelectorAll('.qual-btn');
+          buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              buttons.forEach((b) => b.classList.remove('is-selected'));
+              btn.classList.add('is-selected');
+              qualAnswers[qKey] = btn.getAttribute('data-val');
+              qualFeedback.classList.add('hidden');
+            });
+          });
+        });
+
+        qualContinueBtn.addEventListener('click', () => {
+          const keys = Object.keys(qualAnswers);
+          if (keys.some((k) => !qualAnswers[k])) {
+            qualFeedback.textContent = 'Please answer all six questions to see if you qualify.';
+            qualFeedback.classList.remove('hidden');
+            return;
+          }
+          if (keys.some((k) => qualAnswers[k] !== 'yes')) {
+            qualFeedback.textContent = 'This session is built for creatives who recognize these frustrations and are ready for 3 focused hours from 9 AM to 12 noon this Sunday. Update your answers if that sounds like you.';
+            qualFeedback.classList.remove('hidden');
+            return;
+          }
+          qualFeedback.classList.add('hidden');
+          hideAllSteps();
+          stepQualCheck.classList.remove('hidden');
+          stepLabel.textContent = 'Checking';
+          setTimeout(() => {
+            hideAllSteps();
+            step1.classList.remove('hidden');
+            stepLabel.textContent = 'You Qualify';
+          }, 600);
+        });
+
+        const makeRef = (name, email) => {
+          const seed = (name + '|' + email + '|' + Date.now()).toLowerCase();
+          let hash = 0;
+          for (let i = 0; i < seed.length; i++) {
+            hash = (hash * 31 + seed.charCodeAt(i)) % 9000;
+          }
+          return 'CCTRL-WS-' + String(1000 + Math.abs(hash)).slice(0, 4);
+        };
+
+        const postLead = (payload) => {
+          if (!CONFIG.APPS_SCRIPT_URL.trim()) return;
+          fetch(CONFIG.APPS_SCRIPT_URL.trim(), {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          }).catch(() => {});
+        };
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('f-name').value.trim();
+          const email = document.getElementById('f-email').value.trim();
+          const phone = document.getElementById('f-whatsapp').value.replace(/\D/g, '');
+          const optEmail = document.getElementById('f-opt-email').checked;
+          const optWa = document.getElementById('f-opt-wa').checked;
+
+          if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.length !== 10) {
+            errorBox.classList.remove('hidden');
+            return;
+          }
+
+          errorBox.classList.add('hidden');
+          seatRef = makeRef(name, email);
+
+          postLead({
+            source: 'website_form',
+            offer_type: CONFIG.OFFER_TYPE,
+            batch_tab_id: CONFIG.BATCH_TAB_ID,
+            seat_ref_id: seatRef,
+            name,
+            email,
+            whatsapp: '+91' + phone,
+            seat_tier: 'Free',
+            email_optin: optEmail,
+            whatsapp_optin: optWa,
+            amount_inr: CONFIG.PRICE_INR,
+          });
+
+          hideAllSteps();
+          step2.classList.remove('hidden');
+          stepLabel.textContent = 'Confirming Seat';
+
+          setTimeout(() => {
+            cRef.textContent = seatRef;
+            hideAllSteps();
+            step3.classList.remove('hidden');
+            stepLabel.textContent = 'Seat Confirmed';
+          }, 800);
+        });
+
+        waBtn.addEventListener('click', () => {
+          if (CONFIG.WHATSAPP_GROUP_URL.trim()) {
+            window.open(CONFIG.WHATSAPP_GROUP_URL.trim(), '_blank', 'noopener,noreferrer');
+          } else {
+            waNote.classList.remove('hidden');
+          }
+        });
+
+        icsBtn.addEventListener('click', () => {
+          const now = new Date();
+          const pad = (v) => String(v).padStart(2, '0');
+          const stamp =
+            now.getUTCFullYear() +
+            pad(now.getUTCMonth() + 1) +
+            pad(now.getUTCDate()) + 'T' +
+            pad(now.getUTCHours()) +
+            pad(now.getUTCMinutes()) +
+            pad(now.getUTCSeconds()) + 'Z';
+
+          const ics = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//CCtrl//Creative Control Workshop//EN',
+            'CALSCALE:GREGORIAN',
+            'BEGIN:VEVENT',
+            `UID:${seatRef}@cctrl.in`,
+            `DTSTAMP:${stamp}`,
+            `DTSTART:${CONFIG.ICS_SESSION_START_UTC}`,
+            `DTEND:${CONFIG.ICS_SESSION_END_UTC}`,
+            'SUMMARY:Creative Control Workshop (CCtrl)',
+            `DESCRIPTION:3-hour live Sunday workshop (9 AM to 12 noon IST). Seat Reference: ${seatRef}.`,
+            'LOCATION:Live Room (Link shared via email and WhatsApp)',
+            'END:VEVENT',
+            'END:VCALENDAR',
+          ].join('\r\n');
+
+          const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.setAttribute('download', 'creative-control-workshop.ics');
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    })();
+  </script>
+</body>
+</html>

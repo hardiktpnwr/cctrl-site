@@ -1,0 +1,10 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# Never commit local scratch or secret env files
+.env
+.env.*

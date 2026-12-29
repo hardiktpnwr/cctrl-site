@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Control Community &mdash; cctrl</title>
+  <meta name="description" content="A quiet, high-standard space for working creatives focused on mindset, taste, and steady career momentum." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --obsidian: #0F171A;
+      --obsidian-card: #162126;
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --lime: #A3E635;
+      --lime-bright: #B7F34D;
+      --lime-wash: #D9F99D;
+      --lime-tint: #ECFCCB;
+      --lime-whisper: #F7FEE7;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--white);
+      color: var(--obsidian);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--obsidian);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    svg {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .hidden { display: none !important; }
+    .nowrap { white-space: nowrap; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    .section {
+      padding-top: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-top: 84px;
+        padding-bottom: 84px;
+      }
+    }
+
+    .bg-white { background-color: var(--white); }
+    .bg-slate { background-color: var(--slate-50); }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .section-title {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--obsidian);
+    }
+
+    @media (min-width: 640px) { .section-title { font-size: 36px; } }
+
+    .section-subtitle {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+
+    @media (min-width: 640px) { .section-subtitle { font-size: 16px; } }
+
+    .section-head { max-width: 660px; }
+
+    .section-head-center {
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #B7F34D 0%, #A3E635 100%);
+      color: #0F171A;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(163, 230, 53, 0.38);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(163, 230, 53, 0.52);
+    }
+
+    .cta-primary:active { transform: translateY(0); }
+
+    .icon-14 { width: 14px; height: 14px; }
+    .icon-18 { width: 18px; height: 18px; }
+    .icon-20 { width: 20px; height: 20px; }
+    .icon-22 { width: 22px; height: 22px; }
+
+    /* Sticky Top Utility Bar */
+    .utility-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .utility-bar-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: block;
+      height: 29px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-sm {
+      display: block;
+      height: 23px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background-color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .brand-divider {
+      display: none;
+      width: 1px;
+      height: 16px;
+      background-color: var(--slate-200);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) { .brand-divider { display: inline-block; } }
+
+    .brand-name {
+      display: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .brand-name { display: inline-block; }
+    }
+
+    .utility-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .utility-meta {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--slate-500);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 768px) { .utility-meta { display: inline-block; } }
+
+    /* Split Hero */
+    .hero-section {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding-top: 32px;
+      padding-bottom: 56px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-section {
+        padding-top: 56px;
+        padding-bottom: 80px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero-h1 {
+      margin-top: 16px;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--obsidian);
+    }
+
+    @media (min-width: 640px) { .hero-h1 { font-size: 46px; } }
+    @media (min-width: 1024px) { .hero-h1 { font-size: 52px; } }
+
+    .hero-sub {
+      margin-top: 14px;
+      font-size: 15.5px;
+      color: var(--slate-600);
+      line-height: 1.6;
+      max-width: 540px;
+    }
+
+    @media (min-width: 640px) { .hero-sub { font-size: 17px; } }
+
+    .hero-info-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    @media (min-width: 560px) {
+      .hero-info-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .hero-info-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+
+    .hero-info-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+    }
+
+    .hero-info-value {
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+      line-height: 1.35;
+    }
+
+    .hero-host-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .hero-host-text {
+      font-size: 13.5px;
+      color: var(--slate-600);
+      line-height: 1.4;
+    }
+
+    .hero-host-text strong {
+      color: var(--obsidian);
+      font-weight: 700;
+    }
+
+    .hero-cta-row {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .hero-cta-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+      }
+    }
+
+    .hero-price-note {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate-600);
+      text-align: center;
+    }
+
+    @media (min-width: 560px) { .hero-price-note { text-align: left; } }
+
+    /* Responsive Video Card */
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: 20px;
+      background-color: var(--obsidian);
+      overflow: hidden;
+      box-shadow: 0 20px 44px -16px rgba(15, 23, 26, 0.28);
+    }
+
+    @media (max-width: 768px) {
+      .video-frame {
+        height: 54svh;
+        max-height: 440px;
+        width: auto;
+        aspect-ratio: 9 / 16;
+        max-width: 76vw;
+        margin: 0 auto;
+      }
+    }
+
+    .video-cover {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 82% 18%, rgba(163, 230, 53, 0.16) 0%, rgba(15, 23, 26, 0) 52%),
+                  linear-gradient(180deg, #162126 0%, #0F171A 100%);
+    }
+
+    .video-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .video-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .video-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #B7F34D 0%, #A3E635 100%);
+      color: var(--obsidian);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(163, 230, 53, 0.45);
+      transition: transform 180ms ease;
+    }
+
+    .play-btn:hover { transform: scale(1.06); }
+
+    .video-headline {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .video-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .video-mount {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background-color: var(--obsidian);
+    }
+
+    .video-mount iframe,
+    .video-mount video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-preview-msg {
+      width: 100%;
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      gap: 12px;
+    }
+
+    .video-preview-badge {
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background-color: var(--lime);
+      color: var(--obsidian);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .video-preview-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 260px;
+      line-height: 1.5;
+    }
+
+    .video-back-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .grid-3 {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    .outcome-card {
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-card {
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feature-card .card-title { margin-top: 16px; }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .centered-cta-wrap {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    /* Discipline Pills */
+    .discipline-grid {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .discipline-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 18px;
+      border-radius: 9999px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .discipline-pill-highlight {
+      background-color: var(--lime-tint);
+      border-color: var(--lime-wash);
+    }
+
+    /* Host Card */
+    .host-section {
+      padding-top: 56px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .host-card {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 16px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .host-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    .host-photo-slot {
+      width: 100px;
+      height: 100px;
+      border-radius: 14px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .host-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .host-name {
+      margin-top: 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1.25;
+    }
+
+    .host-role {
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .host-bio {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    /* FAQ */
+    .faq-wrap { max-width: 760px; margin: 0 auto; }
+
+    .faq-list {
+      margin-top: 36px;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .faq-item { border-bottom: 1px solid var(--slate-200); }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 20px 0;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .faq-chevron {
+      color: var(--slate-600);
+      transition: transform 200ms ease;
+    }
+
+    .faq-item.is-open .faq-chevron { transform: rotate(180deg); }
+
+    .faq-body {
+      display: none;
+      padding-bottom: 20px;
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.65;
+    }
+
+    .faq-item.is-open .faq-body { display: block; }
+
+    /* Decision Banner */
+    .decision-banner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      border-radius: 24px;
+      background-color: var(--obsidian);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) { .decision-banner { padding: 44px 40px; } }
+
+    @media (min-width: 900px) {
+      .decision-banner {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+        padding: 52px 48px;
+      }
+    }
+
+    .decision-eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .decision-title {
+      margin-top: 12px;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--white);
+    }
+
+    @media (min-width: 640px) { .decision-title { font-size: 36px; } }
+
+    .decision-copy {
+      margin-top: 16px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.65;
+      max-width: 520px;
+    }
+
+    .glance-card {
+      background-color: var(--obsidian-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .glance-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+    }
+
+    .glance-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .glance-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.35;
+    }
+
+    .glance-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: rgba(163, 230, 53, 0.16);
+      color: var(--lime);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .glance-divider {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .glance-price-now {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .glance-pill {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background-color: rgba(163, 230, 53, 0.16);
+      color: var(--lime-wash);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--slate-200);
+      box-shadow: 0 -8px 24px -10px rgba(15, 23, 26, 0.12);
+      transform: translateY(120%);
+      transition: transform 240ms ease;
+      pointer-events: none;
+    }
+
+    .sticky-bar.is-visible {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .sticky-bar-inner {
+      padding-top: 12px;
+      padding-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--obsidian);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 560px) {
+      .sticky-text { display: none; }
+      .sticky-bar-inner { justify-content: center; }
+      .sticky-bar .cta-primary { width: 100%; }
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--obsidian);
+      color: rgba(255, 255, 255, 0.78);
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; } }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 23, 26, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 26, 0.45);
+    }
+
+    .modal-head {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background-color: var(--white);
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-body { padding: 24px 22px; }
+
+    .seat-summary-bar {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .seat-summary-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--obsidian);
+    }
+
+    .seat-summary-sub {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--obsidian);
+      line-height: 1.25;
+    }
+
+    .form-stack {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--obsidian);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background-color: var(--white);
+      color: var(--obsidian);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field-input:focus { border-color: var(--obsidian); }
+
+    .phone-group { display: flex; align-items: stretch; }
+
+    .phone-prefix {
+      padding: 11px 12px;
+      border: 1px solid var(--slate-200);
+      border-right: none;
+      border-radius: 8px 0 0 8px;
+      background-color: var(--slate-50);
+      color: var(--slate-600);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .phone-input {
+      flex: 1;
+      padding: 11px 13px;
+      border: 1px solid var(--slate-200);
+      border-radius: 0 8px 8px 0;
+      background-color: var(--white);
+      color: var(--obsidian);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .phone-input:focus { border-color: var(--obsidian); }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--slate-600);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .checkbox-row input {
+      margin-top: 3px;
+      accent-color: var(--obsidian);
+      width: 15px;
+      height: 15px;
+    }
+
+    .form-error {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--slate-100);
+      color: var(--obsidian);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .pay-note {
+      font-size: 11.5px;
+      color: var(--slate-500);
+      text-align: center;
+    }
+
+    .processing-box {
+      padding: 44px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      border: 3px solid var(--slate-200);
+      border-top-color: var(--lime);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .confirmed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .confirm-grid {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .confirm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .confirm-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wa-note {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--lime-whisper);
+      border: 1px solid var(--lime-wash);
+      font-size: 12px;
+      color: var(--obsidian);
+      text-align: center;
+    }
+
+    .done-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 12px;
+      background-color: var(--white);
+      color: var(--obsidian);
+      border: 1px solid var(--slate-200);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .done-btn:hover { background-color: var(--slate-50); }
+
+    /* Additive Conversion & Polish Enhancements */
+    .announce-bar {
+      background-color: var(--obsidian);
+      color: var(--white);
+      padding: 9px 16px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+
+    .announce-inner {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+
+    .announce-lead {
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .announce-text {
+      color: rgba(255, 255, 255, 0.88);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 639px) {
+      .announce-bar { font-size: 11px; padding: 8px 12px; }
+      .announce-text-desktop { display: none; }
+    }
+
+    .h1-mark {
+      background: linear-gradient(transparent 64%, var(--lime-tint) 64%);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      padding: 0 2px;
+    }
+
+    .trust-strip {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-600);
+      white-space: nowrap;
+    }
+
+    .trust-pill svg { color: var(--obsidian); }
+
+    .ba-wrap {
+      position: relative;
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .ba-wrap { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    }
+
+    .ba-card {
+      border-radius: 20px;
+      padding: 28px 24px;
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) { .ba-card { padding: 32px; } }
+    .ba-card-before { border: 1px solid var(--slate-200); }
+
+    .ba-card-after {
+      border: 2px solid var(--obsidian);
+      box-shadow: 0 18px 40px -18px rgba(15, 23, 26, 0.22);
+      padding-top: 36px;
+    }
+
+    @media (min-width: 768px) { .ba-card-after { padding-top: 32px; } }
+
+    .ba-vs-badge {
+      position: relative;
+      z-index: 3;
+      width: 48px;
+      height: 48px;
+      margin: -12px auto -18px;
+      border-radius: 9999px;
+      background-color: var(--obsidian);
+      color: var(--lime);
+      border: 3px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: 0 8px 20px rgba(15, 23, 26, 0.25);
+    }
+
+    @media (min-width: 768px) {
+      .ba-vs-badge {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        margin: 0;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .ba-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .ba-title { font-size: 19px; font-weight: 800; color: var(--obsidian); letter-spacing: -0.015em; }
+
+    .ba-chip {
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ba-chip-muted { background-color: var(--slate-100); color: var(--slate-500); }
+    .ba-chip-lime { background-color: var(--lime-tint); color: var(--obsidian); }
+    .ba-list { list-style: none; margin-top: 8px; display: flex; flex-direction: column; }
+
+    .ba-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--slate-100);
+      font-size: 14px;
+      color: var(--slate-600);
+      line-height: 1.5;
+    }
+
+    .ba-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .ba-card-after .ba-list li { color: var(--obsidian); font-weight: 600; }
+
+    .ba-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ba-icon-no { background-color: var(--slate-100); color: var(--slate-500); }
+    .ba-icon-yes { background-color: var(--lime-tint); color: var(--obsidian); }
+
+    .fit-grid { margin-top: 32px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .fit-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+
+    .fit-card { padding: 24px; border-radius: 16px; border: 1px solid var(--slate-200); background-color: var(--white); }
+    .fit-card-yes { background-color: var(--lime-whisper); border-color: var(--lime-wash); }
+    .fit-card-no { background-color: var(--slate-50); }
+    .fit-title { font-size: 15px; font-weight: 800; color: var(--obsidian); margin-bottom: 14px; }
+    .fit-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .fit-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--slate-600); line-height: 1.45; }
+    .fit-card-yes .fit-list li { color: var(--obsidian); font-weight: 600; }
+
+    .contrast-callout {
+      margin-top: 36px;
+      padding: 32px 24px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 86% 14%, rgba(163, 230, 53, 0.14) 0%, rgba(15, 23, 26, 0) 50%),
+                  var(--obsidian);
+      color: var(--white);
+      text-align: center;
+    }
+
+    @media (min-width: 640px) { .contrast-callout { padding: 40px 36px; } }
+    .contrast-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lime); }
+    .contrast-title { margin-top: 10px; font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--white); }
+    @media (min-width: 640px) { .contrast-title { font-size: 30px; } }
+    .contrast-accent { color: var(--lime); }
+    .contrast-copy { margin: 12px auto 0; max-width: 620px; font-size: 14.5px; color: rgba(255, 255, 255, 0.8); line-height: 1.6; }
+
+    .host-metrics {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--slate-200);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .host-metric-val { font-size: 17px; font-weight: 800; color: var(--obsidian); line-height: 1.15; letter-spacing: -0.015em; }
+    .host-metric-lbl { margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--slate-500); line-height: 1.3; }
+
+    .editorial-quote-wrap { max-width: 760px; margin: 40px auto 0; }
+
+    .editorial-quote {
+      padding: 28px 24px 26px 28px;
+      border-radius: 16px;
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--obsidian);
+    }
+
+    @media (min-width: 640px) { .editorial-quote { padding: 32px 34px; } }
+
+    .editorial-quote-mark {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background-color: var(--lime-tint);
+      color: var(--obsidian);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .editorial-quote-text { font-size: 17px; font-weight: 700; color: var(--obsidian); line-height: 1.5; letter-spacing: -0.01em; }
+    @media (min-width: 640px) { .editorial-quote-text { font-size: 19px; } }
+    .editorial-quote-by { margin-top: 16px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--slate-600); }
+    .editorial-quote-avatar { width: 30px; height: 30px; border-radius: 9999px; object-fit: cover; object-position: center 20%; border: 1px solid var(--slate-200); flex-shrink: 0; }
+
+    .banner-status-strip { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .banner-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--lime);
+      flex-shrink: 0;
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .sticky-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    @media (max-width: 560px) { .sticky-left { display: none; } }
+    .icon-12 { width: 12px; height: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="announce-bar">
+    <div class="announce-inner">
+      <span class="announce-lead">Waitlist Open</span>
+      <span class="announce-text announce-text-desktop">&middot; Priority Notice When Doors Open &middot; Limited Seats</span>
+    </div>
+  </div>
+
+  <header class="utility-bar">
+    <div class="container utility-bar-inner">
+      <div class="brand-lockup">
+        <img src="/assets/cctrl-logo.svg" alt="cctrl" class="brand-logo" width="76" height="29" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">Creative Control Community</span>
+      </div>
+
+      <div class="utility-right">
+        <span class="utility-meta">Waitlist Open &middot; Limited Seats</span>
+        <button type="button" class="cta-primary" data-open-modal>Join the Waitlist</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SPLIT HERO -->
+    <section id="hero-section" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-pill">Private Peer Room &middot; Waitlist Open</span>
+
+            <h1 class="hero-h1">Stay Sharp Around <span class="h1-mark">Creatives Who Care.</span></h1>
+
+            <p class="hero-sub">
+              A quiet, high-standard peer room for working creatives committed to keeping their mindset, taste, and momentum strong.
+            </p>
+
+            <div class="hero-info-grid">
+              <div class="hero-info-box">
+                <div class="hero-info-label">STATUS</div>
+                <div class="hero-info-value">Waitlist Open</div>
+              </div>
+              <div class="hero-info-box">
+                <div class="hero-info-label">ENVIRONMENT</div>
+                <div class="hero-info-value">Quiet &amp; High-Signal</div>
+              </div>
+              <div class="hero-info-box">
+                <div class="hero-info-label">WHO IT'S FOR</div>
+                <div class="hero-info-value">Working Creatives Only</div>
+              </div>
+              <div class="hero-info-box">
+                <div class="hero-info-label">ENTRY</div>
+                <div class="hero-info-value">Limited Seats</div>
+              </div>
+            </div>
+
+            <div class="hero-host-row">
+              <div class="hero-avatar">
+                <img src="/assets/hardik-portrait.jpg" alt="Hardik Tippannawar" width="40" height="40" />
+              </div>
+              <p class="hero-host-text">
+                Curated by <strong>Hardik Tippannawar</strong> &middot; Multidisciplinary Creative &middot; 8+ Years Experience
+              </p>
+            </div>
+
+            <div class="hero-cta-row">
+              <button type="button" class="cta-primary" data-open-modal>Join the Waitlist</button>
+              <div class="hero-price-note">First notice when doors open</div>
+            </div>
+
+            <div class="trust-strip">
+              <span class="trust-pill">
+                <svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Free Waitlist</span>
+              </span>
+              <span class="trust-pill">
+                <svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>No Social Spam</span>
+              </span>
+              <span class="trust-pill">
+                <svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>Working Creatives Only</span>
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <div class="video-frame" id="hero-video-frame">
+              <div class="video-cover" id="video-cover">
+                <div class="video-top-row">
+                  <span class="video-tag">Community Intro &middot; 01:00</span>
+                  <span class="brand-logo-badge"><img src="/assets/cctrl-logo.svg" alt="cctrl" class="brand-logo-sm" width="60" height="23" /></span>
+                </div>
+
+                <div class="video-center">
+                  <button type="button" class="play-btn" id="play-video-btn" aria-label="Play Community Intro video">
+                    <svg class="icon-22" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+                    </svg>
+                  </button>
+                  <div class="video-headline">Watch 60-sec Community Intro</div>
+                </div>
+
+                <div class="video-footer">
+                  <span>Hardik Tippannawar</span>
+                  <span>Waitlist Open</span>
+                </div>
+              </div>
+
+              <div class="video-mount hidden" id="video-mount"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY THIS ROOM EXISTS -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">WHY THIS ROOM</div>
+          <h2 class="section-title">Good standards are easier to hold in the right company.</h2>
+          <p class="section-subtitle">
+            Designed for full-time working creatives and independent freelancers alike.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="9" cy="8.5" r="3" stroke="currentColor" stroke-width="2" />
+                <path d="M4 18.5C4 15.8 6.2 14 9 14C11.8 14 14 15.8 14 18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle cx="16.5" cy="9.5" r="2.2" stroke="currentColor" stroke-width="2" />
+                <path d="M16 14.3C18.2 14.5 20 16.1 20 18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Real Peer Accountability</h3>
+              <p class="card-desc">
+                Stay around working creatives who take their craft seriously and keep showing up consistently.
+              </p>
+            </div>
+          </div>
+
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L14.6 9.4L21 12L14.6 14.6L12 21L9.4 14.6L3 12L9.4 9.4L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Higher Creative Bar</h3>
+              <p class="card-desc">
+                Trade noisy trend-chasing for sharp, honest perspectives from peers doing real client work.
+              </p>
+            </div>
+          </div>
+
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L4.5 6.5V12C4.5 16.4 7.7 20.2 12 21.3C16.3 20.2 19.5 16.4 19.5 12V6.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Zero Social Clutter</h3>
+              <p class="card-desc">
+                No loud feeds, self-promotion spam, or endless threads draining your creative focus.
+              </p>
+            </div>
+          </div>
+
+          <div class="outcome-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 17L9 12L13 15L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M15 7H20V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="card-title">Steady Career Momentum</h3>
+              <p class="card-desc">
+                Keep your energy and judgment sharp long after short bursts of motivation wear off.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="centered-cta-wrap">
+          <button type="button" class="cta-primary" data-open-modal>Join the Waitlist</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER COMPARISON -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="section-head-center">
+          <div class="eyebrow">THE DIFFERENCE</div>
+          <h2 class="section-title">The room around you shapes your standards.</h2>
+          <p class="section-subtitle">
+            Trade isolating work weeks and noisy feeds for grounded creative company.
+          </p>
+        </div>
+
+        <div class="ba-wrap">
+          <div class="ba-card ba-card-before">
+            <div class="ba-head">
+              <h3 class="ba-title">On your own</h3>
+              <span class="ba-chip ba-chip-muted">Noisy</span>
+            </div>
+            <ul class="ba-list">
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Working in a silo with nobody honest to challenge your thinking</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Scrolling loud social groups packed with self-promotion</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Losing momentum whenever busy client weeks take over</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>Settling for surface-level praise instead of sharp perspective</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ba-vs-badge" aria-hidden="true">VS</div>
+
+          <div class="ba-card ba-card-after">
+            <div class="ba-head">
+              <h3 class="ba-title">Inside the room</h3>
+              <span class="ba-chip ba-chip-lime">Focused</span>
+            </div>
+            <ul class="ba-list">
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Grounded peers actively shipping high-standard creative work</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>A quiet, spam-free environment built to respect your focus</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Steady creative energy that holds up through demanding weeks</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Candid, practical feedback free from ego or performative noise</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="centered-cta-wrap">
+          <button type="button" class="cta-primary" data-open-modal>Join the Waitlist</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO IT'S FOR -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">WHO IT'S FOR</div>
+          <h2 class="section-title">Built for working creatives across disciplines.</h2>
+        </div>
+
+        <div class="discipline-grid">
+          <span class="discipline-pill">Graphic Designers</span>
+          <span class="discipline-pill">Motion Graphics Artists</span>
+          <span class="discipline-pill">Video Editors</span>
+          <span class="discipline-pill">Web Designers</span>
+          <span class="discipline-pill">UI/UX Designers</span>
+          <span class="discipline-pill">Copywriters</span>
+          <span class="discipline-pill discipline-pill-highlight">Creative Professionals of Any Kind</span>
+        </div>
+
+        <div class="fit-grid">
+          <div class="fit-card fit-card-yes">
+            <h3 class="fit-title">This community is for you if</h3>
+            <ul class="fit-list">
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You care deeply about craft and long-term creative standards</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You value thoughtful peers over loud online chatter</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-yes"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>You want to stay consistent alongside serious working creatives</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="fit-card fit-card-no">
+            <h3 class="fit-title">This community is not for you if</h3>
+            <ul class="fit-list">
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>You are looking for a link-dump or self-promotion channel</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>You want endless casual threads competing for your workday</span>
+              </li>
+              <li>
+                <span class="ba-icon ba-icon-no"><svg class="icon-12" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg></span>
+                <span>You are unwilling to respect simple, clear room standards</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW THE ROOM STAYS STRONG -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">HOW IT WORKS</div>
+          <h2 class="section-title">Intentionally small. Built for working people, not lurkers.</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2" />
+                <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3 class="card-title">Curated Member Room</h3>
+            <p class="card-desc">
+              Kept limited so talks stay relevant, candid, and respectful.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4.5 6H19.5V15.5H10L6 19V15.5H4.5V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3 class="card-title">Candid Peer Perspective</h3>
+            <p class="card-desc">
+              Share real work hurdles and hear practical views without ego.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <span class="icon-badge">
+              <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" />
+                <path d="M12 8V12L14.8 13.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3 class="card-title">Simple Clear Rules</h3>
+            <p class="card-desc">
+              Clear standards protect focus and keep daily noise outside.
+            </p>
+          </div>
+        </div>
+
+        <div class="contrast-callout">
+          <div class="contrast-eyebrow">SIGNAL OVER NOISE</div>
+          <h3 class="contrast-title">Built for creatives who value <span class="contrast-accent">quiet, high standards.</span></h3>
+          <p class="contrast-copy">
+            No endless feeds, loud self-promotion, or algorithm chasing. Just a steady room of working peers who care about craft.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT ABOUT THE HOST -->
+    <section class="host-section bg-white">
+      <div class="container">
+        <div class="host-card">
+          <div class="host-photo-slot">
+            <img src="/assets/hardik-portrait.jpg" alt="Hardik Tippannawar" width="100" height="100" />
+          </div>
+
+          <div>
+            <div class="eyebrow">CURATED BY</div>
+            <h3 class="host-name">Hardik Tippannawar</h3>
+            <div class="host-role">Multidisciplinary Creative &middot; 8+ Years Experience</div>
+            <p class="host-bio">
+              Eight years working across Indian and international clients, leading and mentoring creative teams. Built this room so serious working creatives have a grounded circle that protects their focus and raises their bar.
+            </p>
+            <div class="host-metrics">
+              <div>
+                <div class="host-metric-val">8+ Years</div>
+                <div class="host-metric-lbl">Hands-on experience</div>
+              </div>
+              <div>
+                <div class="host-metric-val">India &amp; Global</div>
+                <div class="host-metric-lbl">Client engagements</div>
+              </div>
+              <div>
+                <div class="host-metric-val">Teams Led</div>
+                <div class="host-metric-lbl">Mentored creatives</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE CCTRL STANDARD -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="section-head-center">
+          <div class="eyebrow">THE CCTRL STANDARD</div>
+          <h2 class="section-title">Calm, focused, and built for real work.</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature-card">
+            <span class="step-badge">01</span>
+            <h3 class="card-title">Signal Over Noise</h3>
+            <p class="card-desc">
+              Spaces stay uncluttered to support focus, never compete with it.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <span class="step-badge">02</span>
+            <h3 class="card-title">Working Creatives Only</h3>
+            <p class="card-desc">
+              Peers actively shipping work, deciding, and growing careers.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <span class="step-badge">03</span>
+            <h3 class="card-title">Doors Open Selectively</h3>
+            <p class="card-desc">
+              Limited openings keep the room sharp, calm, and dependable.
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-quote-wrap">
+          <div class="editorial-quote">
+            <span class="editorial-quote-mark">Why keep it small</span>
+            <p class="editorial-quote-text">
+              &ldquo;Stronger creative standards rarely happen in isolation&mdash;and they never survive inside loud, crowded feeds. The right small room changes everything.&rdquo;
+            </p>
+            <div class="editorial-quote-by">
+              <img src="/assets/hardik-portrait.jpg" alt="Hardik Tippannawar" class="editorial-quote-avatar" width="30" height="30" />
+              <span>Hardik Tippannawar &middot; Curator, cctrl</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="faq-wrap">
+          <div class="section-head-center">
+            <div class="eyebrow">QUESTIONS</div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>What happens when I join the waitlist?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                You get priority notice via email or WhatsApp when the next wave of seats opens, along with full details before joining.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Does joining the waitlist cost anything?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                No. Joining the waitlist is completely free and carries no obligation.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Who is this community built for?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                Graphic designers, motion graphics artists, video editors, web designers, UI/UX designers, copywriters, and creative professionals of any kind.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Is this another noisy chat group?</span>
+                <svg class="faq-chevron icon-18" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="faq-body">
+                No. It is deliberately structured to stay low-noise, high-signal, and respectful of your workday and attention.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING DECISION BANNER -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="decision-banner">
+          <div>
+            <div class="decision-eyebrow">WAITLIST OPEN</div>
+            <h2 class="decision-title">
+              Be first to know when doors open next.
+            </h2>
+            <p class="decision-copy">
+              Seats stay intentionally limited to protect the room. Join the waitlist now so you hear directly as soon as new spots open.
+            </p>
+            <div class="banner-status-strip">
+              <span class="banner-status-pill"><span class="pulse-dot" aria-hidden="true"></span><span>Waitlist Open</span></span>
+              <span class="banner-status-pill">Zero Obligation</span>
+              <span class="banner-status-pill">Limited Seats</span>
+            </div>
+          </div>
+
+          <div class="glance-card">
+            <div class="glance-eyebrow">AT A GLANCE</div>
+
+            <ul class="glance-list">
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Quiet, high-signal creative room</span>
+              </li>
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Working creatives across disciplines</span>
+              </li>
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Free waitlist with zero obligation</span>
+              </li>
+              <li>
+                <span class="glance-check"><svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                <span>Priority alert when seats open</span>
+              </li>
+            </ul>
+
+            <div class="glance-divider">
+              <div class="glance-price-now">Waitlist</div>
+              <span class="glance-pill">Limited Seats</span>
+            </div>
+
+            <button type="button" class="cta-primary" style="width: 100%;" data-open-modal>
+              Join the Waitlist
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-lockup">
+        <span class="brand-logo-badge"><img src="/assets/cctrl-logo.svg" alt="cctrl" class="brand-logo-sm" width="60" height="23" /></span>
+        <span>Creative Control Community &middot; cctrl.in/community</span>
+      </div>
+      <div>&copy; 2026 cctrl</div>
+    </div>
+  </footer>
+
+  <div id="sticky-bar" class="sticky-bar" aria-hidden="true">
+    <div class="container sticky-bar-inner">
+      <div class="sticky-left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div class="sticky-text">Creative Control Community &middot; Waitlist Open &middot; Limited Seats</div>
+      </div>
+      <button type="button" class="cta-primary" data-open-modal>Join the Waitlist</button>
+    </div>
+  </div>
+
+  <!-- 3-STEP WAITLIST MODAL -->
+  <div id="waitlist-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <img src="/assets/cctrl-logo.svg" alt="cctrl" class="brand-logo-sm" width="60" height="23" />
+          <span id="modal-step-label">Waitlist Signup</span>
+        </div>
+        <button type="button" class="modal-close" id="close-modal-btn" aria-label="Close modal">
+          <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="step-1" class="modal-body">
+        <div class="seat-summary-bar">
+          <div>
+            <div class="seat-summary-title">Community Waitlist</div>
+            <div class="seat-summary-sub">First notice when doors open</div>
+          </div>
+          <span class="hero-pill">Limited Seats</span>
+        </div>
+
+        <h3 id="modal-heading" class="modal-title">Enter Your Details</h3>
+
+        <form id="waitlist-form" class="form-stack" novalidate>
+          <div>
+            <label for="f-name" class="field-label">Full Name</label>
+            <input id="f-name" type="text" class="field-input" required placeholder="Your full name" />
+          </div>
+
+          <div>
+            <label for="f-email" class="field-label">Email Address</label>
+            <input id="f-email" type="email" class="field-input" required placeholder="you@domain.com" />
+          </div>
+
+          <div>
+            <label for="f-whatsapp" class="field-label">WhatsApp Number</label>
+            <div class="phone-group">
+              <span class="phone-prefix">+91</span>
+              <input id="f-whatsapp" type="tel" inputmode="numeric" maxlength="10" class="phone-input" required placeholder="9876543210" />
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="f-opt-email" type="checkbox" checked />
+            <span>Send me email reminders and links</span>
+          </label>
+
+          <label class="checkbox-row">
+            <input id="f-opt-wa" type="checkbox" checked />
+            <span>Send me WhatsApp reminders</span>
+          </label>
+
+          <div id="form-error" class="form-error hidden">
+            Please enter your full name, a valid email address, and a 10-digit WhatsApp number.
+          </div>
+
+          <button type="submit" class="cta-primary" style="width: 100%;">Join the Waitlist</button>
+          <p class="pay-note">Free waitlist &middot; No spam &middot; Limited seats</p>
+        </form>
+      </div>
+
+      <div id="step-2" class="processing-box hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3 class="modal-title">Adding You to the Waitlist</h3>
+        <p class="section-subtitle">Saving your spot for the next opening...</p>
+      </div>
+
+      <div id="step-3" class="modal-body hidden">
+        <span class="confirmed-pill">
+          <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>On the Waitlist</span>
+        </span>
+
+        <h3 class="modal-title">You're on the List.</h3>
+
+        <div class="confirm-grid">
+          <div class="confirm-row">
+            <span style="color: var(--slate-500);">Reference ID</span>
+            <strong id="c-ref" class="tabular-nums">CCTRL-CM-0000</strong>
+          </div>
+          <div class="confirm-row">
+            <span style="color: var(--slate-500);">Status</span>
+            <strong>Waitlist</strong>
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <button type="button" id="wa-join-btn" class="cta-primary" style="width: 100%;">
+            <span>Join Waitlist Updates on WhatsApp</span>
+            <svg class="icon-14" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div id="wa-note" class="wa-note hidden">
+            Preview Mode: paste your WhatsApp invite URL into CONFIG.WHATSAPP_GROUP_URL to enable direct redirect.
+          </div>
+
+          <button type="button" id="done-btn" class="done-btn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CONFIG = {
+        OFFER_TYPE: 'Community',
+        BATCH_TAB_ID: 'Community',
+        PRICE_INR: 0,
+        APPS_SCRIPT_URL: '',
+        RAZORPAY_KEY_ID: '', // only used when PRICE_INR > 0
+        WHATSAPP_GROUP_URL: '',
+        YOUTUBE_VIDEO_ID: '',
+        MP4_VIDEO_URL: '',
+      };
+
+      /* Video Player */
+      try {
+        const playBtn = document.getElementById('play-video-btn');
+        const cover = document.getElementById('video-cover');
+        const mount = document.getElementById('video-mount');
+
+        if (playBtn && cover && mount) {
+          playBtn.addEventListener('click', () => {
+            cover.classList.add('hidden');
+            mount.classList.remove('hidden');
+
+            if (CONFIG.YOUTUBE_VIDEO_ID.trim()) {
+              const id = encodeURIComponent(CONFIG.YOUTUBE_VIDEO_ID.trim());
+              mount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Community Intro" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            } else if (CONFIG.MP4_VIDEO_URL.trim()) {
+              mount.innerHTML = `<video controls autoplay playsinline><source src="${CONFIG.MP4_VIDEO_URL.trim()}" type="video/mp4" /></video>`;
+            } else {
+              mount.innerHTML = `
+                <div class="video-preview-msg">
+                  <span class="video-preview-badge">Video Slot Ready</span>
+                  <p class="video-preview-text">Add a YouTube video ID to CONFIG.YOUTUBE_VIDEO_ID or an MP4 path to CONFIG.MP4_VIDEO_URL to play your intro video here.</p>
+                  <button type="button" class="video-back-btn" id="video-back-btn">Back to Cover</button>
+                </div>
+              `;
+              const backBtn = document.getElementById('video-back-btn');
+              if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                  mount.innerHTML = '';
+                  mount.classList.add('hidden');
+                  cover.classList.remove('hidden');
+                });
+              }
+            }
+          });
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      /* FAQ Accordion */
+      try {
+        const items = document.querySelectorAll('#faq-list .faq-item');
+        items.forEach((item) => {
+          const btn = item.querySelector('.faq-trigger');
+          if (!btn) return;
+          btn.addEventListener('click', () => {
+            const willOpen = !item.classList.contains('is-open');
+            items.forEach((other) => {
+              other.classList.remove('is-open');
+              const b = other.querySelector('.faq-trigger');
+              if (b) b.setAttribute('aria-expanded', 'false');
+            });
+            if (willOpen) {
+              item.classList.add('is-open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+      } catch (e) {
+        console.error(e);
+      }
+
+      /* Sticky Bar & Waitlist Modal */
+      try {
+        const stickyBar = document.getElementById('sticky-bar');
+        const heroSection = document.getElementById('hero-section');
+        const footerSection = document.getElementById('site-footer');
+
+        const modal = document.getElementById('waitlist-modal');
+        const closeBtn = document.getElementById('close-modal-btn');
+        const doneBtn = document.getElementById('done-btn');
+        const step1 = document.getElementById('step-1');
+        const step2 = document.getElementById('step-2');
+        const step3 = document.getElementById('step-3');
+        const stepLabel = document.getElementById('modal-step-label');
+        const form = document.getElementById('waitlist-form');
+        const errorBox = document.getElementById('form-error');
+        const cRef = document.getElementById('c-ref');
+        const waBtn = document.getElementById('wa-join-btn');
+        const waNote = document.getElementById('wa-note');
+
+        let modalOpen = false;
+
+        const syncSticky = () => {
+          if (!stickyBar || !heroSection || !footerSection) return;
+          if (modalOpen) {
+            stickyBar.classList.remove('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'true');
+            return;
+          }
+          const hRect = heroSection.getBoundingClientRect();
+          const fRect = footerSection.getBoundingClientRect();
+          const pastHero = hRect.bottom < 80;
+          const footerVisible = fRect.top < window.innerHeight;
+
+          if (pastHero && !footerVisible) {
+            stickyBar.classList.add('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'false');
+          } else {
+            stickyBar.classList.remove('is-visible');
+            stickyBar.setAttribute('aria-hidden', 'true');
+          }
+        };
+
+        window.addEventListener('scroll', syncSticky, { passive: true });
+        window.addEventListener('resize', syncSticky, { passive: true });
+
+        const openModal = () => {
+          stepLabel.textContent = 'Waitlist Signup';
+          errorBox.classList.add('hidden');
+          waNote.classList.add('hidden');
+          step1.classList.remove('hidden');
+          step2.classList.add('hidden');
+          step3.classList.add('hidden');
+          modalOpen = true;
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+          syncSticky();
+        };
+
+        const closeModal = () => {
+          modalOpen = false;
+          modal.classList.remove('is-open');
+          document.body.style.overflow = '';
+          syncSticky();
+        };
+
+        document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+          btn.addEventListener('click', openModal);
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+        doneBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modalOpen) closeModal();
+        });
+
+        const makeRef = (name, email) => {
+          const seed = (name + '|' + email + '|' + Date.now()).toLowerCase();
+          let hash = 0;
+          for (let i = 0; i < seed.length; i++) {
+            hash = (hash * 31 + seed.charCodeAt(i)) % 9000;
+          }
+          return 'CCTRL-CM-' + String(1000 + Math.abs(hash)).slice(0, 4);
+        };
+
+        const postLead = (payload) => {
+          if (!CONFIG.APPS_SCRIPT_URL.trim()) return;
+          fetch(CONFIG.APPS_SCRIPT_URL.trim(), {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          }).catch(() => {});
+        };
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('f-name').value.trim();
+          const email = document.getElementById('f-email').value.trim();
+          const phone = document.getElementById('f-whatsapp').value.replace(/\D/g, '');
+          const optEmail = document.getElementById('f-opt-email').checked;
+          const optWa = document.getElementById('f-opt-wa').checked;
+
+          if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.length !== 10) {
+            errorBox.classList.remove('hidden');
+            return;
+          }
+
+          errorBox.classList.add('hidden');
+          const seatRef = makeRef(name, email);
+
+          postLead({
+            source: 'website_form',
+            offer_type: CONFIG.OFFER_TYPE,
+            batch_tab_id: CONFIG.BATCH_TAB_ID,
+            seat_ref_id: seatRef,
+            name,
+            email,
+            whatsapp: '+91' + phone,
+            seat_tier: 'Waitlist',
+            email_optin: optEmail,
+            whatsapp_optin: optWa,
+            amount_inr: CONFIG.PRICE_INR,
+          });
+
+          step1.classList.add('hidden');
+          step2.classList.remove('hidden');
+          stepLabel.textContent = 'Saving Spot';
+
+          setTimeout(() => {
+            cRef.textContent = seatRef;
+            step2.classList.add('hidden');
+            step3.classList.remove('hidden');
+            stepLabel.textContent = 'On the Waitlist';
+          }, 900);
+        });
+
+        waBtn.addEventListener('click', () => {
+          if (CONFIG.WHATSAPP_GROUP_URL.trim()) {
+            window.open(CONFIG.WHATSAPP_GROUP_URL.trim(), '_blank', 'noopener,noreferrer');
+          } else {
+            waNote.classList.remove('hidden');
+          }
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    })();
+  </script>
+</body>
+</html>
