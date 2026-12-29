@@ -200,11 +200,7 @@ function sendConfirmationEmail(settings, lead, reserve) {
   if (lead.offerType === 'Workshop') {
     const title = settings.WS_TITLE || 'Creative Control Workshop';
     const dateLabel = settings.WS_DATE_LABEL || 'Sun, 10 Jan · 9 AM to 12 noon IST';
-    const dateParts = dateLabel.split(/[·|]/).map((s) => s.trim()).filter(Boolean);
-    const dateOnly = dateParts[0] || dateLabel;
-    const timeOnly = dateParts[1]
-      ? (dateParts[1].toLowerCase().includes('hr') ? dateParts[1] : `${dateParts[1]} (3 hrs)`)
-      : '9 AM to 12 noon IST (3 hrs)';
+    const { dateOnly, timeOnly } = parseDateLabel(dateLabel);
     const waUrl = (settings.WHATSAPP_WS_URL || '').trim();
     const liveLink = (settings.WS_LIVE_LINK || '').trim();
 
@@ -355,10 +351,12 @@ function sendConfirmationEmail(settings, lead, reserve) {
 
 /** Branded, email-client-safe inline HTML layout matching CCtrl's live palette */
 function buildConfirmationHtml(cfg) {
-  const rowsHtml = cfg.rows.map((r, idx) => {
-    const border = idx < cfg.rows.length - 1 ? 'border-bottom:1px solid #E2E8F0;' : '';
-    const valHtml = r.valueHtml ? r.valueHtml : escHtml(r.value || '');
-    return `
+  const rowsTableHtml = (cfg.rows && cfg.rows.length > 0) ? `
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;">
+                ${cfg.rows.map((r, idx) => {
+                  const border = idx < cfg.rows.length - 1 ? 'border-bottom:1px solid #E2E8F0;' : '';
+                  const valHtml = r.valueHtml ? r.valueHtml : escHtml(r.value || '');
+                  return `
       <tr>
         <td style="padding:14px 18px;${border}">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -369,14 +367,15 @@ function buildConfirmationHtml(cfg) {
           </table>
         </td>
       </tr>`;
-  }).join('');
+                }).join('')}
+              </table>` : '';
 
   const ctaHtml = (cfg.ctaText && cfg.ctaUrl) ? `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
       <tr>
         <td align="center" bgcolor="#A3E635" style="border-radius:10px;">
           <a href="${escHtml(cfg.ctaUrl)}" target="_blank" style="display:block;padding:15px 24px;font-size:15px;font-weight:800;color:#0F171A;text-decoration:none;border-radius:10px;line-height:1.2;">
-            ${escHtml(cfg.ctaText)}
+            ${escHtml(cfg.ctaText).replace(/ →$/, '&nbsp;&rarr;')}
           </a>
         </td>
       </tr>
@@ -442,9 +441,7 @@ function buildConfirmationHtml(cfg) {
               <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#475569;">
                 ${cfg.introHtml}
               </p>
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;">
-                ${rowsHtml}
-              </table>
+              ${rowsTableHtml}
               ${ctaHtml}
               ${ctaSub}
               ${stepsHtml}
@@ -504,6 +501,148 @@ function buildWorkshopIcs(settings, seatRefId, title) {
   }
 }
 
+/** Shared builder for the 24h reminder, 1h reminder, and follow-up emails */
+function buildWorkshopReminderEmail(mode, settings, firstName) {
+  const title = settings.WS_TITLE || 'Creative Control Workshop';
+  const dateLabel = settings.WS_DATE_LABEL || 'Sun, 10 Jan · 9 AM to 12 noon IST';
+  const { dateOnly, timeOnly } = parseDateLabel(dateLabel);
+  const liveLink = (settings.WS_LIVE_LINK || '').trim();
+  const waUrl = (settings.WHATSAPP_WS_URL || '').trim();
+  const replyEmail = (settings.ADMIN_EMAIL || 'hardiktippannawar@gmail.com').trim();
+
+  if (mode === '24H') {
+    const ctaText = liveLink ? 'Join Live Room Tomorrow →' : (waUrl ? 'Open WhatsApp Announcement Group →' : '');
+    const ctaUrl = liveLink || waUrl;
+    const ctaSubHtml = liveLink
+      ? (waUrl ? `Also in the <a href="${escHtml(waUrl)}" style="color:#0F171A;font-weight:700;text-decoration:underline;">WhatsApp Announcement Group</a> for live updates.` : '')
+      : 'The live room link will be shared here and by email before we go live.';
+
+    return {
+      subject: `Tomorrow: ${title} — ${dateOnly}`,
+      body: [
+        `Hi ${firstName},`,
+        ``,
+        `Quick reminder — your seat for the ${title} is set for tomorrow (${dateLabel}).`,
+        liveLink ? `Live Room Link: ${liveLink}` : `Live Room Link: check your inbox or the WhatsApp Announcement Group shortly.`,
+        waUrl ? `WhatsApp Announcement Group: ${waUrl}` : null,
+        ``,
+        `Tonight's quick prep:`,
+        `1. Clear 9 AM to 12 noon tomorrow — mute notifications.`,
+        `2. Keep a notepad and pen ready before we start.`,
+        `3. Log in 5 minutes early so you catch the opening.`,
+        ``,
+        `See you tomorrow morning,`,
+        `Hardik Tippannawar`,
+        `Host, CCtrl`
+      ].filter((l) => l !== null).join('\n'),
+      htmlBody: buildConfirmationHtml({
+        preheader: `We go live tomorrow (${dateLabel}). Block the morning and keep a notepad ready.`,
+        topLabel: '24-Hour Reminder',
+        pill: `Tomorrow · ${dateOnly}`,
+        headline: `Tomorrow morning, ${firstName}.`,
+        introHtml: `Quick reminder that your seat for the <strong style="color:#0F171A;">${escHtml(title)}</strong> is set for tomorrow. Clear the morning so you can stay locked in for the full three hours.`,
+        rows: [
+          { label: 'Date', value: dateOnly },
+          { label: 'Time', value: timeOnly },
+          { label: 'Format', value: 'Interactive live session' },
+          { label: 'Live Link', valueHtml: liveLink ? `<a href="${escHtml(liveLink)}" style="color:#0F171A;font-weight:700;text-decoration:underline;">Open Live Room</a>` : '<span style="color:#475569;font-weight:600;">Shared before Sunday 9 AM</span>' }
+        ],
+        ctaText: ctaText,
+        ctaUrl: ctaUrl,
+        ctaSubHtml: ctaSubHtml,
+        stepsHeading: "Tonight's Quick Prep",
+        steps: [
+          'Clear 9 AM to 12 noon tomorrow — mute notifications.',
+          'Keep a notepad and pen ready before we start.',
+          'Log in 5 minutes early so you catch the opening.'
+        ],
+        signoffLead: 'See you tomorrow morning,',
+        footerNote: 'You received this reminder because you booked a seat for the Creative Control Workshop. Reply directly to this email if you have any question.'
+      })
+    };
+  }
+
+  if (mode === '1H') {
+    const ctaText = liveLink ? 'Enter Live Room →' : (waUrl ? 'Open WhatsApp Group →' : '');
+    const ctaUrl = liveLink || waUrl;
+    const ctaSubHtml = liveLink
+      ? (waUrl ? `Need help? Check the <a href="${escHtml(waUrl)}" style="color:#0F171A;font-weight:700;text-decoration:underline;">WhatsApp Announcement Group</a>.` : 'Open this link 5 minutes early so you are set.')
+      : 'The live room link is posted in the WhatsApp Announcement Group.';
+
+    return {
+      subject: `Starting in 1 hour: ${title}`,
+      body: [
+        `Hi ${firstName},`,
+        ``,
+        `We go live in about an hour (${dateLabel}).`,
+        liveLink ? `Join here: ${liveLink}` : `Check the WhatsApp Announcement Group for the live room link.`,
+        waUrl && liveLink ? `WhatsApp Group: ${waUrl}` : null,
+        ``,
+        `Grab your coffee and a notepad. See you inside.`,
+        ``,
+        `Hardik Tippannawar`,
+        `Host, CCtrl`
+      ].filter((l) => l !== null).join('\n'),
+      htmlBody: buildConfirmationHtml({
+        preheader: `Starting in about an hour (${dateLabel}). Grab your notepad and join early.`,
+        topLabel: 'Starting Soon',
+        pill: 'Live in ~1 Hour',
+        headline: `We start soon, ${firstName}.`,
+        introHtml: `Grab your coffee and a notepad. Doors open shortly for the <strong style="color:#0F171A;">${escHtml(title)}</strong> &mdash; three sharp hours starting on the dot.`,
+        rows: [
+          { label: 'Date', value: dateOnly },
+          { label: 'Time', value: timeOnly },
+          { label: 'Access', valueHtml: liveLink ? `<a href="${escHtml(liveLink)}" style="color:#0F171A;font-weight:700;text-decoration:underline;">Open Live Room</a>` : '<span style="color:#475569;font-weight:600;">In WhatsApp group</span>' }
+        ],
+        ctaText: ctaText,
+        ctaUrl: ctaUrl,
+        ctaSubHtml: ctaSubHtml,
+        stepsHeading: '',
+        steps: [],
+        signoffLead: 'See you inside,',
+        footerNote: 'You received this reminder because you booked a seat for the Creative Control Workshop. Reply directly to this email if you have any trouble joining.'
+      })
+    };
+  }
+
+  return {
+    subject: `Thanks for showing up — ${title}`,
+    body: [
+      `Hi ${firstName},`,
+      ``,
+      `Thank you for giving three uninterrupted hours to the ${title}. Most people never pause long enough to examine how they actually work — you did.`,
+      ``,
+      `Do this while it's fresh:`,
+      `1. Write down the one shift from today that hit you hardest.`,
+      `2. Pick one habit from your workday you are retiring this week.`,
+      `3. Hit reply and send me both — I read every single reply.`,
+      ``,
+      `Until next time,`,
+      `Hardik Tippannawar`,
+      `Host, CCtrl`
+    ].join('\n'),
+    htmlBody: buildConfirmationHtml({
+      preheader: `Three uninterrupted hours — here is how to make today stick.`,
+      topLabel: 'Post-Session Note',
+      pill: 'Session Complete',
+      headline: `Good work today, ${firstName}.`,
+      introHtml: `Thank you for giving three uninterrupted hours to the <strong style="color:#0F171A;">${escHtml(title)}</strong>. Most people never pause long enough to examine how they actually work &mdash; you did.`,
+      rows: [],
+      ctaText: 'Reply With Your Takeaway →',
+      ctaUrl: `mailto:${replyEmail}?subject=${encodeURIComponent('My Workshop Takeaway')}`,
+      ctaSubHtml: 'Or simply hit reply to this email &mdash; I read every response personally.',
+      stepsHeading: "Do This While It's Fresh",
+      steps: [
+        'Write down the one shift from today that hit you hardest.',
+        'Pick one habit from your workday you are retiring this week.',
+        'Send me both — putting it in writing makes it stick.'
+      ],
+      signoffLead: 'Until next time,',
+      footerNote: 'You received this because you registered for the Creative Control Workshop. Reply directly to this email anytime.'
+    })
+  };
+}
+
 /**
  * Hourly Time-Driven Trigger:
  * Checks active WS_BATCH_TAB_ID against Settings!WS_START_ISO and sends 24h / 1h / follow-up emails.
@@ -539,10 +678,6 @@ function sendScheduledReminders() {
 
     const values = sheet.getRange(2, 1, lastRow - 1, WORKSHOP_HEADERS.length).getValues();
     const reserve = Math.max(0, Number(settings.DAILY_EMAIL_RESERVE || 10));
-    const title = settings.WS_TITLE || 'Creative Control Workshop';
-    const dateLabel = settings.WS_DATE_LABEL || 'Sun, 10 Jan · 9 AM to 12 noon IST';
-    const liveLink = (settings.WS_LIVE_LINK || '').trim();
-    const waUrl = (settings.WHATSAPP_WS_URL || '').trim();
     const senderName = settings.SENDER_NAME || 'CCtrl';
     const colSent = mode === '24H' ? 10 : (mode === '1H' ? 11 : 12);
 
@@ -562,50 +697,16 @@ function sendScheduledReminders() {
         break;
       }
 
-      let subject = '';
-      let body = '';
-      if (mode === '24H') {
-        subject = `Tomorrow: ${title} (${dateLabel})`;
-        body = [
-          `Hi ${firstName},`,
-          ``,
-          `Quick reminder — we go live tomorrow: ${dateLabel}.`,
-          liveLink ? `Live Room Link: ${liveLink}` : `Live Room Link: check your inbox or the WhatsApp group shortly.`,
-          waUrl ? `WhatsApp Group: ${waUrl}` : null,
-          ``,
-          `Block the full 3 hours without distractions.`,
-          ``,
-          `— Hardik Tippannawar`,
-          `CCtrl`
-        ].filter((l) => l !== null).join('\n');
-      } else if (mode === '1H') {
-        subject = `Starting soon: ${title}`;
-        body = [
-          `Hi ${firstName},`,
-          ``,
-          `We start in about an hour (${dateLabel}).`,
-          liveLink ? `Join here: ${liveLink}` : `Check the WhatsApp group for the live room link.`,
-          ``,
-          `See you inside.`,
-          ``,
-          `— Hardik Tippannawar`,
-          `CCtrl`
-        ].join('\n');
-      } else {
-        subject = `Thanks for showing up — ${title}`;
-        body = [
-          `Hi ${firstName},`,
-          ``,
-          `Thanks for spending 3 focused hours live on Sunday.`,
-          `Reply to this email if you want to share your biggest takeaway from the session.`,
-          ``,
-          `— Hardik Tippannawar`,
-          `CCtrl`
-        ].join('\n');
-      }
+      const msg = buildWorkshopReminderEmail(mode, settings, firstName);
 
       try {
-        MailApp.sendEmail({ to: email, name: senderName, subject: subject, body: body });
+        MailApp.sendEmail({
+          to: email,
+          name: senderName,
+          subject: msg.subject,
+          body: msg.body,
+          htmlBody: msg.htmlBody
+        });
         sheet.getRange(i + 2, colSent).setValue('YES');
       } catch (err) {
         sheet.getRange(i + 2, colSent).setValue('ERR');
@@ -616,6 +717,26 @@ function sendScheduledReminders() {
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Optional quick preview test: sends the 24h, 1h, and follow-up HTML emails to ADMIN_EMAIL */
+function sendTestRemindersToAdmin() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const settings = loadSettings(ss);
+  const to = settings.ADMIN_EMAIL || 'hardiktippannawar@gmail.com';
+  const senderName = settings.SENDER_NAME || 'CCtrl';
+  ['24H', '1H', 'FOLLOWUP'].forEach((mode) => {
+    const msg = buildWorkshopReminderEmail(mode, settings, 'Hardik');
+    MailApp.sendEmail({
+      to: to,
+      name: senderName,
+      subject: `[TEST ${mode}] ${msg.subject}`,
+      body: msg.body,
+      htmlBody: msg.htmlBody
+    });
+  });
+  updateQuotaCell(safeRemainingQuota());
+  Logger.log('Sent 24H, 1H, and FOLLOWUP test emails to ' + to);
 }
 
 /** Run ONCE manually inside Apps Script to install the hourly reminder timer */
@@ -705,6 +826,15 @@ function emailExistsInSheet(sheet, emailCol1Based, email) {
     if (String(col[i][0] || '').trim().toLowerCase() === email) return true;
   }
   return false;
+}
+
+function parseDateLabel(dateLabel) {
+  const parts = String(dateLabel || '').split(/[·|]/).map((s) => s.trim()).filter(Boolean);
+  const dateOnly = parts[0] || String(dateLabel || 'Sun, 10 Jan');
+  const timeOnly = parts[1]
+    ? (parts[1].toLowerCase().includes('hr') ? parts[1] : `${parts[1]} (3 hrs)`)
+    : '9 AM to 12 noon IST (3 hrs)';
+  return { dateOnly, timeOnly };
 }
 
 function getFirstName(fullName) {

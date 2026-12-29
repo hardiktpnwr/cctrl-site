@@ -18,7 +18,7 @@
 ## Updating `Code.gs` Later (Keep the Same `/exec` URL!)
 Do **NOT** click *New deployment* after initial setup — that creates a brand-new URL. Instead:
 1. Open the Apps Script editor, select all inside `Code.gs`, paste the updated `apps-script/Code.gs`, and press **Ctrl+S** to save.
-2. *(Optional preview test)* In the top dropdown next to **Run**, pick **`sendTestConfirmationToAdmin`** and click **Run** to send yourself the live HTML confirmation email + `.ics` calendar invite in Gmail.
+2. *(Optional preview test)* In the top dropdown next to **Run**, pick **`sendTestConfirmationToAdmin`** (confirmation + `.ics`) or **`sendTestRemindersToAdmin`** (24h, 1h, and follow-up) and click **Run** to inspect the live HTML emails inside Gmail.
 3. Click **Deploy → Manage deployments**.
 4. Click the **Edit (pencil)** icon on the active Web app deployment.
 5. Change **Version** to **New version** and click **Deploy**.

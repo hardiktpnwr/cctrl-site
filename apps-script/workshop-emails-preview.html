@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview: All 4 Workshop Emails — CCtrl</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F1F5F9;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #0F171A;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      text-align: center;
+      border-bottom: 1px solid #162126;
+    }
+    .preview-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid #475569;
+      background: #162126;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #A3E635;
+      border-color: #A3E635;
+      color: #0F171A;
+    }
+    .preview-meta {
+      font-size: 12px;
+      color: #E2E8F0;
+      line-height: 1.4;
+    }
+    .preview-meta strong { color: #FFFFFF; }
+    .preview-meta .accent { color: #A3E635; font-weight: 800; }
+    .email-panel { display: none; }
+    .email-panel.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="preview-tabs" role="tablist" aria-label="Workshop email templates">
+      <button type="button" class="tab-btn active" data-tab="confirm">1. Confirmation</button>
+      <button type="button" class="tab-btn" data-tab="rem24">2. 24h Reminder</button>
+      <button type="button" class="tab-btn" data-tab="rem1">3. 1h Reminder</button>
+      <button type="button" class="tab-btn" data-tab="followup">4. Follow-Up</button>
+    </div>
+    <div class="preview-meta" id="metaText">
+      <span class="accent">CONFIRMATION</span> &nbsp;&middot;&nbsp; Subject: <strong>You're in: Creative Control Workshop &mdash; Sun, 10 Jan</strong> &nbsp;&middot;&nbsp; Attachment: <strong>creative-control-workshop.ics</strong>
+    </div>
+  </div>
+
+  <!-- 1. CONFIRMATION -->
+  <div class="email-panel active" id="panel-confirm">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1F5F9;padding:32px 14px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="padding:24px 28px 20px;border-bottom:1px solid #E2E8F0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="left" valign="middle">
+                      <span style="display:inline-block;background-color:#0F171A;color:#FFFFFF;font-size:15px;font-weight:800;letter-spacing:-0.02em;padding:6px 13px;border-radius:7px;line-height:1;">
+                        <span style="color:#A3E635;">&#9679;</span>&nbsp;CCtrl
+                      </span>
+                    </td>
+                    <td align="right" valign="middle" style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;">
+                      Seat Confirmed
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:30px 28px 28px;">
+                <span style="display:inline-block;background-color:#ECFCCB;color:#0F171A;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;line-height:1.2;">
+                  Confirmed &middot; Sun, 10 Jan
+                </span>
+                <h1 style="margin:16px 0 0;font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-0.025em;color:#0F171A;">
+                  You're in, Hardik.
+                </h1>
+                <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#475569;">
+                  Your free seat for the <strong style="color:#0F171A;">Creative Control Workshop</strong> is locked in. Three focused hours on Sunday to change how you think, decide, and handle your work.
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;">
+                  <tr><td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Date</td><td align="right" style="font-size:13.5px;font-weight:700;color:#0F171A;">Sun, 10 Jan</td></tr></table></td></tr>
+                  <tr><td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Time</td><td align="right" style="font-size:13.5px;font-weight:700;color:#0F171A;">9 AM to 12 noon IST (3 hrs)</td></tr></table></td></tr>
+                  <tr><td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Format</td><td align="right" style="font-size:13.5px;font-weight:700;color:#0F171A;">Interactive live session</td></tr></table></td></tr>
+                  <tr><td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Ticket</td><td align="right" style="font-size:13.5px;font-weight:800;color:#0F171A;"><span style="text-decoration:line-through;color:#64748B;font-weight:600;margin-right:6px;">&#8377;299</span>Free</td></tr></table></td></tr>
+                  <tr><td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Reference ID</td><td align="right" style="font-size:13.5px;font-weight:800;color:#0F171A;">CCTRL-WS-4578</td></tr></table></td></tr>
+                  <tr><td style="padding:14px 18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Live Link</td><td align="right" style="font-size:13px;font-weight:600;color:#475569;">Sent before Sunday 9 AM</td></tr></table></td></tr>
+                </table>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
+                  <tr><td align="center" bgcolor="#A3E635" style="border-radius:10px;"><a href="https://chat.whatsapp.com/EnlLyHy0L1n7wTeVAkASBj" target="_blank" style="display:block;padding:15px 24px;font-size:15px;font-weight:800;color:#0F171A;text-decoration:none;border-radius:10px;line-height:1.2;">Join WhatsApp Announcement Group&nbsp;&rarr;</a></td></tr>
+                </table>
+                <p style="margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#64748B;text-align:center;">
+                  A calendar invite (<strong style="color:#0F171A;">.ics</strong>) is attached &mdash; open it to lock Sunday morning in your calendar.
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 22px;"><tr><td style="border-top:1px solid #E2E8F0;font-size:1px;line-height:1px;">&nbsp;</td></tr></table>
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#64748B;margin-bottom:12px;">Before Sunday Morning</div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr><td width="24" valign="top" style="padding:0 0 10px;"><span style="display:inline-block;width:18px;height:18px;border-radius:999px;background-color:#ECFCCB;color:#0F171A;font-size:11px;font-weight:800;text-align:center;line-height:18px;">1</span></td><td valign="top" style="padding:0 0 10px 4px;font-size:14px;line-height:1.45;color:#0F171A;font-weight:600;">Block 9 AM to 12 noon with zero multitasking.</td></tr>
+                  <tr><td width="24" valign="top" style="padding:0 0 10px;"><span style="display:inline-block;width:18px;height:18px;border-radius:999px;background-color:#ECFCCB;color:#0F171A;font-size:11px;font-weight:800;text-align:center;line-height:18px;">2</span></td><td valign="top" style="padding:0 0 10px 4px;font-size:14px;line-height:1.45;color:#0F171A;font-weight:600;">Join 5 minutes early so you don't miss the opening.</td></tr>
+                  <tr><td width="24" valign="top"><span style="display:inline-block;width:18px;height:18px;border-radius:999px;background-color:#ECFCCB;color:#0F171A;font-size:11px;font-weight:800;text-align:center;line-height:18px;">3</span></td><td valign="top" style="padding:0 0 0 4px;font-size:14px;line-height:1.45;color:#0F171A;font-weight:600;">Keep a notepad close &mdash; come ready to think, not just watch.</td></tr>
+                </table>
+                <p style="margin:26px 0 0;font-size:14.5px;line-height:1.6;color:#475569;">See you Sunday,<br /><strong style="color:#0F171A;">Hardik Tippannawar</strong><br /><span style="font-size:12.5px;color:#64748B;">Host, CCtrl</span></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:18px 28px;font-size:12px;line-height:1.55;color:#64748B;">
+                You received this because you booked a seat for the Creative Control Workshop. Reply directly to this email if you have any question.<br />
+                <span style="color:#0F171A;font-weight:700;">&copy; 2026 CCtrl</span> &nbsp;&middot;&nbsp; cctrl.in
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 2. 24H REMINDER -->
+  <div class="email-panel" id="panel-rem24">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1F5F9;padding:32px 14px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="padding:24px 28px 20px;border-bottom:1px solid #E2E8F0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="left" valign="middle">
+                      <span style="display:inline-block;background-color:#0F171A;color:#FFFFFF;font-size:15px;font-weight:800;letter-spacing:-0.02em;padding:6px 13px;border-radius:7px;line-height:1;">
+                        <span style="color:#A3E635;">&#9679;</span>&nbsp;CCtrl
+                      </span>
+                    </td>
+                    <td align="right" valign="middle" style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;">
+                      24-Hour Reminder
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:30px 28px 28px;">
+                <span style="display:inline-block;background-color:#ECFCCB;color:#0F171A;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;line-height:1.2;">
+                  Tomorrow &middot; Sun, 10 Jan
+                </span>
+                <h1 style="margin:16px 0 0;font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-0.025em;color:#0F171A;">
+                  Tomorrow morning, Hardik.
+                </h1>
+                <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#475569;">
+                  Quick reminder that your seat for the <strong style="color:#0F171A;">Creative Control Workshop</strong> is set for tomorrow. Clear the morning so you can stay locked in for the full three hours.
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;">
+                  <tr><td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Date</td><td align="right" style="font-size:13.5px;font-weight:700;color:#0F171A;">Sun, 10 Jan</td></tr></table></td></tr>
+                  <tr><td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Time</td><td align="right" style="font-size:13.5px;font-weight:700;color:#0F171A;">9 AM to 12 noon IST (3 hrs)</td></tr></table></td></tr>
+                  <tr><td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Format</td><td align="right" style="font-size:13.5px;font-weight:700;color:#0F171A;">Interactive live session</td></tr></table></td></tr>
+                  <tr><td style="padding:14px 18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Live Link</td><td align="right" style="font-size:13px;font-weight:600;color:#475569;">Shared before Sunday 9 AM</td></tr></table></td></tr>
+                </table>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
+                  <tr><td align="center" bgcolor="#A3E635" style="border-radius:10px;"><a href="https://chat.whatsapp.com/EnlLyHy0L1n7wTeVAkASBj" target="_blank" style="display:block;padding:15px 24px;font-size:15px;font-weight:800;color:#0F171A;text-decoration:none;border-radius:10px;line-height:1.2;">Open WhatsApp Announcement Group&nbsp;&rarr;</a></td></tr>
+                </table>
+                <p style="margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#64748B;text-align:center;">
+                  The live room link will be shared here and by email before we go live.
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 22px;"><tr><td style="border-top:1px solid #E2E8F0;font-size:1px;line-height:1px;">&nbsp;</td></tr></table>
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#64748B;margin-bottom:12px;">Tonight's Quick Prep</div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr><td width="24" valign="top" style="padding:0 0 10px;"><span style="display:inline-block;width:18px;height:18px;border-radius:999px;background-color:#ECFCCB;color:#0F171A;font-size:11px;font-weight:800;text-align:center;line-height:18px;">1</span></td><td valign="top" style="padding:0 0 10px 4px;font-size:14px;line-height:1.45;color:#0F171A;font-weight:600;">Clear 9 AM to 12 noon tomorrow &mdash; mute notifications.</td></tr>
+                  <tr><td width="24" valign="top" style="padding:0 0 10px;"><span style="display:inline-block;width:18px;height:18px;border-radius:999px;background-color:#ECFCCB;color:#0F171A;font-size:11px;font-weight:800;text-align:center;line-height:18px;">2</span></td><td valign="top" style="padding:0 0 10px 4px;font-size:14px;line-height:1.45;color:#0F171A;font-weight:600;">Keep a notepad and pen ready before we start.</td></tr>
+                  <tr><td width="24" valign="top"><span style="display:inline-block;width:18px;height:18px;border-radius:999px;background-color:#ECFCCB;color:#0F171A;font-size:11px;font-weight:800;text-align:center;line-height:18px;">3</span></td><td valign="top" style="padding:0 0 0 4px;font-size:14px;line-height:1.45;color:#0F171A;font-weight:600;">Log in 5 minutes early so you catch the opening.</td></tr>
+                </table>
+                <p style="margin:26px 0 0;font-size:14.5px;line-height:1.6;color:#475569;">See you tomorrow morning,<br /><strong style="color:#0F171A;">Hardik Tippannawar</strong><br /><span style="font-size:12.5px;color:#64748B;">Host, CCtrl</span></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:18px 28px;font-size:12px;line-height:1.55;color:#64748B;">
+                You received this reminder because you booked a seat for the Creative Control Workshop. Reply directly to this email if you have any question.<br />
+                <span style="color:#0F171A;font-weight:700;">&copy; 2026 CCtrl</span> &nbsp;&middot;&nbsp; cctrl.in
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 3. 1H REMINDER -->
+  <div class="email-panel" id="panel-rem1">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1F5F9;padding:32px 14px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="padding:24px 28px 20px;border-bottom:1px solid #E2E8F0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="left" valign="middle">
+                      <span style="display:inline-block;background-color:#0F171A;color:#FFFFFF;font-size:15px;font-weight:800;letter-spacing:-0.02em;padding:6px 13px;border-radius:7px;line-height:1;">
+                        <span style="color:#A3E635;">&#9679;</span>&nbsp;CCtrl
+                      </span>
+                    </td>
+                    <td align="right" valign="middle" style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;">
+                      Starting Soon
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:30px 28px 28px;">
+                <span style="display:inline-block;background-color:#ECFCCB;color:#0F171A;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;line-height:1.2;">
+                  Live in ~1 Hour
+                </span>
+                <h1 style="margin:16px 0 0;font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-0.025em;color:#0F171A;">
+                  We start soon, Hardik.
+                </h1>
+                <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#475569;">
+                  Grab your coffee and a notepad. Doors open shortly for the <strong style="color:#0F171A;">Creative Control Workshop</strong> &mdash; three sharp hours starting on the dot.
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;">
+                  <tr><td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Date</td><td align="right" style="font-size:13.5px;font-weight:700;color:#0F171A;">Sun, 10 Jan</td></tr></table></td></tr>
+                  <tr><td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Time</td><td align="right" style="font-size:13.5px;font-weight:700;color:#0F171A;">9 AM to 12 noon IST (3 hrs)</td></tr></table></td></tr>
+                  <tr><td style="padding:14px 18px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-size:12.5px;font-weight:600;color:#64748B;">Access</td><td align="right" style="font-size:13px;font-weight:600;color:#475569;">In WhatsApp group</td></tr></table></td></tr>
+                </table>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
+                  <tr><td align="center" bgcolor="#A3E635" style="border-radius:10px;"><a href="https://chat.whatsapp.com/EnlLyHy0L1n7wTeVAkASBj" target="_blank" style="display:block;padding:15px 24px;font-size:15px;font-weight:800;color:#0F171A;text-decoration:none;border-radius:10px;line-height:1.2;">Open WhatsApp Group&nbsp;&rarr;</a></td></tr>
+                </table>
+                <p style="margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#64748B;text-align:center;">
+                  The live room link is posted in the WhatsApp Announcement Group.
+                </p>
+                <p style="margin:26px 0 0;font-size:14.5px;line-height:1.6;color:#475569;">See you inside,<br /><strong style="color:#0F171A;">Hardik Tippannawar</strong><br /><span style="font-size:12.5px;color:#64748B;">Host, CCtrl</span></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:18px 28px;font-size:12px;line-height:1.55;color:#64748B;">
+                You received this reminder because you booked a seat for the Creative Control Workshop. Reply directly to this email if you have any trouble joining.<br />
+                <span style="color:#0F171A;font-weight:700;">&copy; 2026 CCtrl</span> &nbsp;&middot;&nbsp; cctrl.in
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 4. FOLLOW-UP -->
+  <div class="email-panel" id="panel-followup">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F1F5F9;padding:32px 14px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="padding:24px 28px 20px;border-bottom:1px solid #E2E8F0;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="left" valign="middle">
+                      <span style="display:inline-block;background-color:#0F171A;color:#FFFFFF;font-size:15px;font-weight:800;letter-spacing:-0.02em;padding:6px 13px;border-radius:7px;line-height:1;">
+                        <span style="color:#A3E635;">&#9679;</span>&nbsp;CCtrl
+                      </span>
+                    </td>
+                    <td align="right" valign="middle" style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;">
+                      Post-Session Note
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:30px 28px 28px;">
+                <span style="display:inline-block;background-color:#ECFCCB;color:#0F171A;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;line-height:1.2;">
+                  Session Complete
+                </span>
+                <h1 style="margin:16px 0 0;font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-0.025em;color:#0F171A;">
+                  Good work today, Hardik.
+                </h1>
+                <p style="margin:12px 0 0;font-size:15px;line-height:1.6;color:#475569;">
+                  Thank you for giving three uninterrupted hours to the <strong style="color:#0F171A;">Creative Control Workshop</strong>. Most people never pause long enough to examine how they actually work &mdash; you did.
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
+                  <tr><td align="center" bgcolor="#A3E635" style="border-radius:10px;"><a href="mailto:hardiktippannawar@gmail.com?subject=My%20Workshop%20Takeaway" style="display:block;padding:15px 24px;font-size:15px;font-weight:800;color:#0F171A;text-decoration:none;border-radius:10px;line-height:1.2;">Reply With Your Takeaway&nbsp;&rarr;</a></td></tr>
+                </table>
+                <p style="margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#64748B;text-align:center;">
+                  Or simply hit reply to this email &mdash; I read every response personally.
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 22px;"><tr><td style="border-top:1px solid #E2E8F0;font-size:1px;line-height:1px;">&nbsp;</td></tr></table>
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#64748B;margin-bottom:12px;">Do This While It's Fresh</div>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr><td width="24" valign="top" style="padding:0 0 10px;"><span style="display:inline-block;width:18px;height:18px;border-radius:999px;background-color:#ECFCCB;color:#0F171A;font-size:11px;font-weight:800;text-align:center;line-height:18px;">1</span></td><td valign="top" style="padding:0 0 10px 4px;font-size:14px;line-height:1.45;color:#0F171A;font-weight:600;">Write down the one shift from today that hit you hardest.</td></tr>
+                  <tr><td width="24" valign="top" style="padding:0 0 10px;"><span style="display:inline-block;width:18px;height:18px;border-radius:999px;background-color:#ECFCCB;color:#0F171A;font-size:11px;font-weight:800;text-align:center;line-height:18px;">2</span></td><td valign="top" style="padding:0 0 10px 4px;font-size:14px;line-height:1.45;color:#0F171A;font-weight:600;">Pick one habit from your workday you are retiring this week.</td></tr>
+                  <tr><td width="24" valign="top"><span style="display:inline-block;width:18px;height:18px;border-radius:999px;background-color:#ECFCCB;color:#0F171A;font-size:11px;font-weight:800;text-align:center;line-height:18px;">3</span></td><td valign="top" style="padding:0 0 0 4px;font-size:14px;line-height:1.45;color:#0F171A;font-weight:600;">Send me both &mdash; putting it in writing makes it stick.</td></tr>
+                </table>
+                <p style="margin:26px 0 0;font-size:14.5px;line-height:1.6;color:#475569;">Until next time,<br /><strong style="color:#0F171A;">Hardik Tippannawar</strong><br /><span style="font-size:12.5px;color:#64748B;">Host, CCtrl</span></p>
+              </td>
+            </tr>
+            <tr>
+              <td style="background-color:#F8FAFC;border-top:1px solid #E2E8F0;padding:18px 28px;font-size:12px;line-height:1.55;color:#64748B;">
+                You received this because you registered for the Creative Control Workshop. Reply directly to this email anytime.<br />
+                <span style="color:#0F171A;font-weight:700;">&copy; 2026 CCtrl</span> &nbsp;&middot;&nbsp; cctrl.in
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <script>
+    const META = {
+      confirm: '<span class="accent">CONFIRMATION</span> &nbsp;&middot;&nbsp; Subject: <strong>You\'re in: Creative Control Workshop &mdash; Sun, 10 Jan</strong> &nbsp;&middot;&nbsp; Attachment: <strong>creative-control-workshop.ics</strong>',
+      rem24: '<span class="accent">24H REMINDER</span> &nbsp;&middot;&nbsp; Subject: <strong>Tomorrow: Creative Control Workshop &mdash; Sun, 10 Jan</strong> &nbsp;&middot;&nbsp; Trigger: ~24h before start',
+      rem1: '<span class="accent">1H REMINDER</span> &nbsp;&middot;&nbsp; Subject: <strong>Starting in 1 hour: Creative Control Workshop</strong> &nbsp;&middot;&nbsp; Trigger: ~1h before start',
+      followup: '<span class="accent">FOLLOW-UP</span> &nbsp;&middot;&nbsp; Subject: <strong>Thanks for showing up &mdash; Creative Control Workshop</strong> &nbsp;&middot;&nbsp; Trigger: Settings!SEND_FOLLOWUP_EMAIL = TRUE'
+    };
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.email-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + key));
+        document.getElementById('metaText').innerHTML = META[key];
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
