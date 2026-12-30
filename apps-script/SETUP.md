@@ -24,6 +24,19 @@ Do **NOT** click *New deployment* after initial setup — that creates a brand-n
 5. Change **Version** to **New version** and click **Deploy**.
 6. Your existing `/exec` URL stays identical — no website edits needed.
 
+## Sending From `hello@cctrl.in` (Spacemail SMTP → Gmail Alias)
+1. Open **Gmail** (`hardiktippannawar@gmail.com`) → **Settings (gear)** → **See all settings** → **Accounts and import**.
+2. Under **Send mail as**, click **Add another email address**.
+3. Enter **Name:** `CCtrl` and **Email address:** `hello@cctrl.in` → **Next Step**. *(Leave "Treat as an alias" checked or unchecked — SMTP settings on the next screen control sending.)*
+4. Fill in Spacemail SMTP:
+   - **SMTP Server:** `smtp.spacemail.com`
+   - **Port:** `465`
+   - **Username:** `hello@cctrl.in`
+   - **Password:** your Spacemail mailbox password
+   - Select **Secured connection using SSL** → **Add Account**.
+5. Open your **Spacemail inbox** (`Log in` next to `hello@cctrl.in` in Spaceship Spacemail Manager) and click Gmail's verification link (or paste the code).
+6. In Apps Script, paste the updated `Code.gs`, save, run **`verifySenderAlias`** (approve the new Gmail sending permission once), confirm the test email arrives **from `hello@cctrl.in`**, then **Deploy → Manage deployments → Edit → Version: New version → Deploy**.
+
 ## Day-to-Day Control (No Code Needed)
 Edit the **`Settings`** tab inside your Google Sheet anytime:
 - `WS_LIVE_LINK` — paste your Zoom/Meet link before Saturday morning so the 24h and 1h reminders include it automatically.

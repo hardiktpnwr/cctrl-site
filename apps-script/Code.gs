@@ -144,7 +144,7 @@ function doPost(e) {
       const remaining = safeRemainingQuota();
       if (remaining > 2) {
         try {
-          MailApp.sendEmail({
+          dispatchEmail({
             to: settings.ADMIN_EMAIL,
             subject: `[CCtrl] New ${offerType} Lead: ${name} (${seatTier})`,
             body: [
@@ -160,7 +160,7 @@ function doPost(e) {
               `Confirm Email: ${confirmStatus}`,
               `Remaining Daily Email Quota: ${remaining - 1}`
             ].join('\n')
-          });
+          }, settings);
         } catch (err) {
           console.error('Admin alert failed:', err);
         }
@@ -334,16 +334,15 @@ function sendConfirmationEmail(settings, lead, reserve) {
   }
 
   try {
-    const mailOpts = {
+    const via = dispatchEmail({
       to: lead.email,
       name: senderName,
       subject: subject,
       body: plainBody,
-      htmlBody: htmlBody
-    };
-    if (attachments.length > 0) mailOpts.attachments = attachments;
-    MailApp.sendEmail(mailOpts);
-    return 'SENT';
+      htmlBody: htmlBody,
+      attachments: attachments
+    }, settings);
+    return via === 'ALIAS' ? 'SENT' : 'SENT_NO_ALIAS';
   } catch (err) {
     return 'ERROR: ' + String(err).slice(0, 80);
   }
@@ -508,7 +507,7 @@ function buildWorkshopReminderEmail(mode, settings, firstName) {
   const { dateOnly, timeOnly } = parseDateLabel(dateLabel);
   const liveLink = (settings.WS_LIVE_LINK || '').trim();
   const waUrl = (settings.WHATSAPP_WS_URL || '').trim();
-  const replyEmail = (settings.ADMIN_EMAIL || 'hardiktippannawar@gmail.com').trim();
+  const replyEmail = (settings.SENDER_EMAIL || settings.ADMIN_EMAIL || 'hello@cctrl.in').trim();
 
   if (mode === '24H') {
     const ctaText = liveLink ? 'Join Live Room Tomorrow →' : (waUrl ? 'Open WhatsApp Announcement Group →' : '');
@@ -700,13 +699,13 @@ function sendScheduledReminders() {
       const msg = buildWorkshopReminderEmail(mode, settings, firstName);
 
       try {
-        MailApp.sendEmail({
+        dispatchEmail({
           to: email,
           name: senderName,
           subject: msg.subject,
           body: msg.body,
           htmlBody: msg.htmlBody
-        });
+        }, settings);
         sheet.getRange(i + 2, colSent).setValue('YES');
       } catch (err) {
         sheet.getRange(i + 2, colSent).setValue('ERR');
@@ -727,16 +726,93 @@ function sendTestRemindersToAdmin() {
   const senderName = settings.SENDER_NAME || 'CCtrl';
   ['24H', '1H', 'FOLLOWUP'].forEach((mode) => {
     const msg = buildWorkshopReminderEmail(mode, settings, 'Hardik');
-    MailApp.sendEmail({
+    dispatchEmail({
       to: to,
       name: senderName,
       subject: `[TEST ${mode}] ${msg.subject}`,
       body: msg.body,
       htmlBody: msg.htmlBody
-    });
+    }, settings);
   });
   updateQuotaCell(safeRemainingQuota());
   Logger.log('Sent 24H, 1H, and FOLLOWUP test emails to ' + to);
+}
+
+/** Run after linking hello@cctrl.in in Gmail -> Send mail as to authorize & test sending */
+function verifySenderAlias() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const settings = loadSettings(ss);
+  const senderEmail = String(settings.SENDER_EMAIL || '').trim().toLowerCase();
+  const to = settings.ADMIN_EMAIL || 'hardiktippannawar@gmail.com';
+  const aliases = GmailApp.getAliases().map((a) => String(a).trim().toLowerCase());
+  Logger.log('Configured SENDER_EMAIL: ' + senderEmail);
+  Logger.log('Verified Gmail aliases: ' + JSON.stringify(aliases));
+  if (!senderEmail || aliases.indexOf(senderEmail) === -1) {
+    Logger.log('NOT READY: Add ' + senderEmail + ' in Gmail Settings -> Accounts and import -> Send mail as (smtp.spacemail.com, port 465, SSL).');
+    return;
+  }
+  const via = dispatchEmail({
+    to: to,
+    name: settings.SENDER_NAME || 'CCtrl',
+    subject: 'CCtrl sender test — ' + senderEmail,
+    body: 'If this email arrived FROM ' + senderEmail + ' with no gmail.com shown, your custom sender is live.',
+    htmlBody: buildConfirmationHtml({
+      preheader: 'Sender alias verification passed.',
+      topLabel: 'Sender Verified',
+      pill: senderEmail,
+      headline: 'Custom sender is live.',
+      introHtml: 'This test email was sent directly from <strong style="color:#0F171A;">' + escHtml(senderEmail) + '</strong> through Spacemail SMTP. Confirmations, reminders, and follow-ups will now go out from this address.',
+      rows: [],
+      ctaText: '',
+      ctaUrl: '',
+      ctaSubHtml: '',
+      stepsHeading: '',
+      steps: [],
+      signoffLead: 'All set,',
+      footerNote: 'Internal sender check for CCtrl.'
+    })
+  }, settings);
+  Logger.log('Test send mode: ' + via);
+}
+
+/**
+ * Sends via GmailApp using Settings!SENDER_EMAIL (e.g. hello@cctrl.in) once added as a
+ * verified "Send mail as" SMTP alias in Gmail. Falls back to MailApp (with replyTo set)
+ * if the alias is not linked yet, returning 'MAILAPP_FALLBACK' so the Sheet flags it.
+ */
+function dispatchEmail(opts, settings) {
+  const senderEmail = String((settings && settings.SENDER_EMAIL) || '').trim().toLowerCase();
+  const senderName = opts.name || (settings && settings.SENDER_NAME) || 'CCtrl';
+  if (senderEmail) {
+    try {
+      const aliases = GmailApp.getAliases().map((a) => String(a).trim().toLowerCase());
+      if (aliases.indexOf(senderEmail) !== -1) {
+        const gOpts = {
+          from: senderEmail,
+          replyTo: senderEmail,
+          name: senderName
+        };
+        if (opts.htmlBody) gOpts.htmlBody = opts.htmlBody;
+        if (opts.attachments && opts.attachments.length > 0) gOpts.attachments = opts.attachments;
+        GmailApp.sendEmail(opts.to, opts.subject, opts.body || '', gOpts);
+        return 'ALIAS';
+      }
+      console.warn('SENDER_EMAIL alias not verified in Gmail yet: ' + senderEmail + ' (available: ' + aliases.join(', ') + ')');
+    } catch (err) {
+      console.error('GmailApp alias send failed:', err);
+    }
+  }
+  const mOpts = {
+    to: opts.to,
+    name: senderName,
+    subject: opts.subject,
+    body: opts.body || ''
+  };
+  if (senderEmail) mOpts.replyTo = senderEmail;
+  if (opts.htmlBody) mOpts.htmlBody = opts.htmlBody;
+  if (opts.attachments && opts.attachments.length > 0) mOpts.attachments = opts.attachments;
+  MailApp.sendEmail(mOpts);
+  return 'MAILAPP_FALLBACK';
 }
 
 /** Run ONCE manually inside Apps Script to install the hourly reminder timer */
