@@ -748,7 +748,7 @@ function verifySenderAlias() {
   Logger.log('Configured SENDER_EMAIL: ' + senderEmail);
   Logger.log('Verified Gmail aliases: ' + JSON.stringify(aliases));
   if (!senderEmail || aliases.indexOf(senderEmail) === -1) {
-    Logger.log('NOT READY: Add ' + senderEmail + ' in Gmail Settings -> Accounts and import -> Send mail as (smtp.spacemail.com, port 465, SSL).');
+    Logger.log('NOT READY: Add ' + senderEmail + ' in Gmail Settings -> Accounts and import -> Send mail as (mail.spacemail.com, port 465, SSL).');
     return;
   }
   const via = dispatchEmail({

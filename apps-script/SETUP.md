@@ -29,7 +29,7 @@ Do **NOT** click *New deployment* after initial setup — that creates a brand-n
 2. Under **Send mail as**, click **Add another email address**.
 3. Enter **Name:** `CCtrl` and **Email address:** `hello@cctrl.in` → **Next Step**. *(Leave "Treat as an alias" checked or unchecked — SMTP settings on the next screen control sending.)*
 4. Fill in Spacemail SMTP:
-   - **SMTP Server:** `smtp.spacemail.com`
+   - **SMTP Server:** `mail.spacemail.com`
    - **Port:** `465`
    - **Username:** `hello@cctrl.in`
    - **Password:** your Spacemail mailbox password
