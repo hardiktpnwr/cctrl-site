@@ -725,6 +725,12 @@
       flex-shrink: 0;
     }
 
+    .icon-badge-neg {
+      background-color: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+    }
+
     .feature-card {
       padding: 26px;
       border-radius: 20px;
@@ -2733,7 +2739,7 @@
 
         <div class="grid-2">
           <div class="outcome-card">
-            <span class="icon-badge">
+            <span class="icon-badge icon-badge-neg">
               <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" />
                 <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -2748,9 +2754,11 @@
           </div>
 
           <div class="outcome-card">
-            <span class="icon-badge">
+            <span class="icon-badge icon-badge-neg">
               <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 3L14.6 9.4L21 12L14.6 14.6L12 21L9.4 14.6L3 12L9.4 9.4L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M3 12C5.2 7.8 8.3 5.8 12 5.8C15.7 5.8 18.8 7.8 21 12C18.8 16.2 15.7 18.2 12 18.2C8.3 18.2 5.2 16.2 3 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="2" />
+                <path d="M4 4L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               </svg>
             </span>
             <div>
@@ -2762,10 +2770,12 @@
           </div>
 
           <div class="outcome-card">
-            <span class="icon-badge">
+            <span class="icon-badge icon-badge-neg">
               <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 3L4.5 6.5V12C4.5 16.4 7.7 20.2 12 21.3C16.3 20.2 19.5 16.4 19.5 12V6.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-                <path d="M8.8 12.2L11 14.4L15.6 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M20 11A8 8 0 0 0 6.3 5.3L4 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 3.5V7.5H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 13A8 8 0 0 0 17.7 18.7L20 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M20 20.5V16.5H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
             <div>
@@ -2777,10 +2787,10 @@
           </div>
 
           <div class="outcome-card">
-            <span class="icon-badge">
+            <span class="icon-badge icon-badge-neg">
               <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M4 17L9 12L13 15L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M15 7H20V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 7L9.5 12.5L13.5 8.5L20 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M15 15H20V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
             <div>
@@ -3183,8 +3193,8 @@
           <div class="feature-card">
             <span class="icon-badge">
               <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" />
-                <path d="M12 8V12L14.8 13.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" />
+                <path d="M16 16L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               </svg>
             </span>
             <h3 class="card-title">Spot What Blocks You</h3>
@@ -3196,8 +3206,8 @@
           <div class="feature-card">
             <span class="icon-badge">
               <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3.5" y="5" width="17" height="14" rx="2.5" stroke="currentColor" stroke-width="2" />
-                <path d="M8 3V6.5M16 3V6.5M3.5 10H20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <rect x="9" y="3.5" width="6" height="10.5" rx="3" stroke="currentColor" stroke-width="2" />
+                <path d="M5.5 11.5A6.5 6.5 0 0 0 18.5 11.5M12 18V21M8.5 21H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
               </svg>
             </span>
             <h3 class="card-title">Live Hot Seat</h3>
@@ -3209,10 +3219,11 @@
           <div class="feature-card">
             <span class="icon-badge">
               <svg class="icon-20" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M4.5 6H19.5V15.5H10L6 19V15.5H4.5V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M4 5.5H15.5V13.5H8.5L5 16.5V13.5H4V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M18 9.5H20V16.5H19V19.5L15.8 16.5H10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-            <h3 class="card-title">Big-Picture QnA</h3>
+            <h3 class="card-title">QnA</h3>
             <p class="card-desc">
               Get answers you can reuse across every project, not one-off fixes.
             </p>
@@ -3245,7 +3256,8 @@
               <div class="summary-pillar">
                 <span class="summary-icon">
                   <svg class="icon-18" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M13 3L5 14H12L11 21L19 10H12L13 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    <rect x="3" y="6" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="2" />
+                    <path d="M16 10L21 7V17L16 14V10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
                   </svg>
                 </span>
                 <div>
@@ -3257,7 +3269,8 @@
               <div class="summary-pillar">
                 <span class="summary-icon">
                   <svg class="icon-18" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M12 3L14.6 9.4L21 12L14.6 14.6L12 21L9.4 14.6L3 12L9.4 9.4L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2" />
+                    <path d="M15.8 8.2L13.6 13.6L8.2 15.8L10.4 10.4L15.8 8.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
                   </svg>
                 </span>
                 <div>
